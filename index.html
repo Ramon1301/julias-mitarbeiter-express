@@ -213,6 +213,17 @@ main{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .pin-other{background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;padding:10px;margin-top:4px}
 .tp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:11px 13px;text-align:left;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
 .tp.unset{color:var(--muted);font-weight:500}
+.scan-btn{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;cursor:pointer;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.scan-btn i{font-style:normal;font-size:26px;line-height:1}
+.scan-btn small{display:block;font-weight:500;opacity:.9;font-size:12.5px;margin-top:2px}
+.scan-btn::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:rgba(255,255,255,.28);z-index:-1;transition:width .35s ease}
+.scan-btn::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--p,0%);background:#fff;transition:width .35s ease;border-radius:0 4px 4px 0}
+.scan-btn.done::before,.scan-btn.done::after{opacity:0;transition:opacity .6s ease .5s}
+.scan-btn.busy{pointer-events:none}
+.scan-btn.busy i{animation:scanpulse 1.2s ease-in-out infinite}
+@keyframes scanpulse{50%{transform:scale(.85);opacity:.7}}
+#e-scantxt{font-variant-numeric:tabular-nums}
+.join-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;background:#5b5fc7;color:#fff;font-weight:800;text-decoration:none;margin-top:16px}
 .ev-when{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden}
 .ev-when-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;min-height:52px}
 .ev-when-row+.ev-when-row{border-top:1px solid var(--border)}
@@ -439,6 +450,7 @@ canvas#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-event
 }
 @media (max-width:480px){
   .modal-foot{display:grid;grid-template-columns:1fr 1fr}
+  #ev-ics{grid-column:1/-1;order:-1}
   .modal-foot .act,.modal-foot #d-reopen{grid-column:1/-1;order:-1}
   .modal-foot .btn-link{margin-right:0;border:1px solid var(--border)}
   .modal-foot .btn-primary{grid-column:1/-1}
@@ -549,7 +561,7 @@ if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261127-215619';
+const BUILD = '20261220-184510';
 
 const PEOPLE = ['Julia', 'Joris', 'Ramon'];
 const PRIOS = {
@@ -1402,6 +1414,291 @@ function openTimePicker(title, value, onDone, clearLabel) {
   });
 }
 
+/* ===================== Einladung scannen (Texterkennung läuft komplett auf dem Handy) ===================== */
+const cleanLink = v => { v = (v || '').trim().replace(/\s+/g, ''); if (!v) return ''; if (!/^https?:\/\//i.test(v)) v = 'https://' + v; return safeLink(v) ? v : ''; };
+const safeLink = v => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
+let ocrWorker = null, ocrLog = null;
+function loadOcr() {
+  if (ocrWorker) return ocrWorker;
+  ocrWorker = new Promise((ok, bad) => {
+    const go = () => Tesseract.createWorker(['deu', 'eng'], 1, {
+      workerPath: 'ocr/worker.min.js', corePath: 'ocr', langPath: 'ocr', gzip: true, workerBlobURL: false,
+      logger: m => { if (ocrLog) ocrLog(m); },
+    }).then(ok, bad);
+    if (window.Tesseract) return go();
+    const sc = document.createElement('script'); sc.src = 'ocr/tesseract.min.js'; sc.onload = go; sc.onerror = bad;
+    document.head.appendChild(sc);
+  });
+  ocrWorker.catch(() => { ocrWorker = null; });
+  return ocrWorker;
+}
+// Bild vorbereiten: passende Größe, Graustufen, dunkle Screenshots (Dark Mode) umdrehen
+const loadImg = blob => new Promise((ok, bad) => { const url = URL.createObjectURL(blob), i = new Image();
+  i.onload = () => { URL.revokeObjectURL(url); ok(i); }; i.onerror = () => { URL.revokeObjectURL(url); bad(Object.assign(new Error('format'), { format: true })); }; i.src = url; });
+function loadHeic() { // nur nötig, wenn der Browser iPhone-Fotos (HEIC) nicht selbst öffnen kann
+  if (window.libheif) return Promise.resolve();
+  return new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = 'ocr/libheif.js'; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); });
+}
+async function heicToCanvas(file) {
+  await loadHeic();
+  const lh = window.libheifMod || (window.libheifMod = typeof libheif === 'function' ? libheif() : libheif);
+  const im = new lh.HeifDecoder().decode(new Uint8Array(await file.arrayBuffer()))[0];
+  if (!im) throw new Error('heic leer');
+  const w = im.get_width(), h = im.get_height();
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), id = g.createImageData(w, h);
+  await new Promise((ok, bad) => im.display(id, r => r ? ok() : bad(new Error('heic'))));
+  g.putImageData(id, 0, 0); im.free?.();
+  return c;
+}
+async function prepImage(file) {
+  const photo = !/png|gif|webp/i.test(file.type);
+  {
+    let img;
+    try { img = await loadImg(file); }
+    catch (err) { // z. B. HEIC in Chrome → selbst entschlüsseln
+      try { img = await heicToCanvas(file); } catch (e2) { console.warn('HEIC-Umwandlung', e2); throw err; }
+    }
+    let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    const k = Math.min(3200 / Math.max(w, h), w < 900 ? 2 : 1);
+    w = Math.round(w * k); h = Math.round(h * k);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h), px = d.data, n = w * h, Y = new Float32Array(n); let dark = 0;
+    for (let i = 0, j = 0; j < n; i += 4, j++) { Y[j] = .299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2]; if (Y[j] < 80) dark++; }
+    if (dark / n > 0.5) for (let j = 0; j < n; j++) Y[j] = 255 - Y[j]; // Dark Mode → helle Schrift umdrehen
+    // Schatten ausgleichen (nur bei Fotos): jedes Pixel mit seiner Umgebung vergleichen (Summenbild)
+    if (!photo) { for (let i = 0, j = 0; j < n; i += 4, j++) px[i] = px[i + 1] = px[i + 2] = Y[j]; g.putImageData(d, 0, 0); return c; }
+    const S = new Float64Array((w + 1) * (h + 1));
+    for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += Y[y * w + x]; S[(y + 1) * (w + 1) + x + 1] = S[y * (w + 1) + x + 1] + row; } }
+    const r = Math.max(8, Math.round(Math.max(w, h) / 60));
+    for (let y = 0; y < h; y++) {
+      const y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
+      for (let x = 0; x < w; x++) {
+        const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1);
+        const mean = (S[y1 * (w + 1) + x1] - S[y0 * (w + 1) + x1] - S[y1 * (w + 1) + x0] + S[y0 * (w + 1) + x0]) / ((y1 - y0) * (x1 - x0));
+        const v = Y[y * w + x] < mean * 0.88 - 4 ? 0 : 255, i = (y * w + x) * 4;
+        px[i] = px[i + 1] = px[i + 2] = v; px[i + 3] = 255;
+      }
+    }
+    g.putImageData(d, 0, 0);
+    return c;
+  }
+}
+function scaleCanvas(src, max) {
+  const k = Math.min(1, max / Math.max(src.width, src.height)); if (k === 1) return src;
+  const c = document.createElement('canvas'); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c;
+}
+function rotCanvas(src, deg) {
+  const c = document.createElement('canvas'), q = deg % 180 !== 0;
+  c.width = q ? src.height : src.width; c.height = q ? src.width : src.height;
+  const g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.rotate(deg * Math.PI / 180);
+  g.drawImage(src, -src.width / 2, -src.height / 2); return c;
+}
+// Liegt der Text waagerecht (h) oder senkrecht (v)? Zeilen erzeugen ein starkes Auf und Ab in den Zeilensummen.
+function textAxis(src) {
+  const c = scaleCanvas(src, 800), w = c.width, h = c.height;
+  const px = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  const R = new Float32Array(h), C = new Float32Array(w);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4] < 128) { R[y]++; C[x]++; }
+  const wiggle = A => { let d = 0, s = 0; for (let i = 1; i < A.length; i++) { d += Math.abs(A[i] - A[i - 1]); s += A[i]; } return s ? d / s : 0; };
+  return wiggle(C) > wiggle(R) * 1.2 ? 'v' : 'h';
+}
+function cropMiddle(src, frac) {
+  const c = document.createElement('canvas'); c.width = Math.round(src.width * frac); c.height = Math.round(src.height * frac);
+  c.getContext('2d').drawImage(src, (src.width - c.width) / 2, (src.height - c.height) / 2, c.width, c.height, 0, 0, c.width, c.height); return c;
+}
+// Liest den Text. onp(prozent, schritt) bekommt eine gleichmäßig steigende Gesamtanzeige (springt nie zurück).
+async function ocrImage(file, onp) {
+  let shown = 0, range = [0, 0], label = '';
+  const show = (frac, lbl) => {
+    if (lbl) label = lbl;
+    const v = Math.min(99, Math.round(range[0] + (range[1] - range[0]) * Math.max(0, Math.min(1, frac))));
+    if (v > shown || lbl) { shown = Math.max(shown, v); onp(shown, label); }
+  };
+  const stage = (a, b, lbl) => { range = [a, b]; show(0, lbl); };
+  const ready = !!(ocrWorker && window.Tesseract);
+  stage(0, ready ? 8 : 20, ready ? 'Bild wird vorbereitet' : 'Lese-Programm wird geladen');
+  ocrLog = m => { if (/loading|initializ/.test(m.status) && !ready) show(m.progress); else if (m.status === 'recognizing text') show(m.progress); };
+  try {
+    const [w, canvas] = await Promise.all([loadOcr(), prepImage(file)]);
+    const photo = !/png|gif|webp/i.test(file.type);
+    let deg = 0;
+    if (photo) { // Fotos können quer oder kopfüber sein
+      stage(shown, 35, 'Richtung wird erkannt');
+      const cands = textAxis(canvas) === 'v' ? [90, 270] : [0, 180];
+      const probe = cropMiddle(scaleCanvas(canvas, 1600), 0.55);
+      let best = null;
+      for (const [i, d] of cands.entries()) {
+        range = [shown, shown + (35 - shown) / (cands.length - i)];
+        const { data } = await w.recognize(d ? rotCanvas(probe, d) : probe);
+        const words = (data.text.match(/[A-Za-zÄÖÜäöüß]{3,}/g) || []).length;
+        const score = data.confidence + Math.min(words, 30);
+        if (!best || score > best.score) best = { score, d };
+        if (data.confidence >= 75 && words >= 6) break; // eindeutig richtig herum
+      }
+      deg = best.d;
+    }
+    stage(Math.max(shown, photo ? 35 : 8), 99, 'Text wird gelesen');
+    const img = canvas; // volle Auflösung: kostet kaum Zeit, liest aber Uhrzeiten und Orte sicherer
+    const { data } = await w.recognize(deg ? rotCanvas(img, deg) : img);
+    return data.text || '';
+  } finally { ocrLog = null; }
+}
+// Text einer Einladung (Outlook, Teams, Gmail, Apple Mail – deutsch oder englisch) in Termin-Felder umwandeln
+function parseInvite(raw) {
+  const MON = { jan: 1, januar: 1, january: 1, jän: 1, feb: 2, februar: 2, february: 2, mär: 3, mar: 3, märz: 3, maerz: 3, march: 3, apr: 4, april: 4, mai: 5, may: 5, jun: 6, juni: 6, june: 6, jul: 7, juli: 7, july: 7, aug: 8, august: 8, sep: 9, sept: 9, september: 9, okt: 10, oct: 10, oktober: 10, october: 10, nov: 11, november: 11, dez: 12, dec: 12, dezember: 12, december: 12 };
+  const monRe = Object.keys(MON).sort((a, b) => b.length - a.length).join('|');
+  const text = raw.replace(/\r/g, '').replace(/([Ss])tra[BR8]e\b/g, '$1traße').replace(/[–—−]/g, '-').replace(/\b(?:UTC|GMT)\s*[+-]\s*\d{1,2}(?::?\d{2})?/gi, ' ');
+  const clean = l => { // Lese-Krümel am Zeilenrand entfernen (Ränder des Fotos, Schatten, Hintergrund)
+    const t = l.replace(/\s+/g, ' ').trim().split(' ').filter(x => /^[-–—]+$/.test(x) || !/^[^\wäöüÄÖÜß€@§]+$/.test(x)); // Bindestriche bleiben (10:00 - 11:00)
+    const SHORT = /^(am|um|im|in|an|zu|ab|at|on|to|of|by)$/i;
+    const keepNum = /(straße|str\.?|weg|platz|allee|gasse|ring|raum|zimmer|saal|gebäude|haus|etage|stock|nr\.?|top)$/i;
+    const junk = (x, i) => {
+      const bare = x.replace(/[^\wäöüÄÖÜß§]/g, '');
+      if (/^[A-Za-zÄÖÜäöü]{2,}:$/.test(x)) return false;                                   // Wo:, An:, Cc:
+      if (/^\d+[.)]+\)?$|^\d+\.\d+\)?$|^\d{1,2}\.$/.test(x)) return false;            // 1.) 4.1) 07.
+      if (/^\d$/.test(bare) && !/[.:)]/.test(x)) return !(i > 0 && keepNum.test(t[i - 1])); // lose Ziffer (außer "Raum 4")
+      if (bare === '§') return i === t.length - 1;                                          // § am Zeilenende gehört zur nächsten Zeile
+      if (bare.length <= 2 && !/\d/.test(bare) && !SHORT.test(bare)) return true;
+      if (/^[A-ZÄÖÜ]{2,5}$/.test(bare) && bare !== 'TOP' && x === bare) return true; // FREE, LT, CS
+      return false;
+    };
+    let a = 0, b = t.length;
+    while (a < b && junk(t[a], a)) a++;
+    while (b > a && junk(t[b - 1], b - 1)) b--;
+    return t.slice(a, b).join(' ');
+  };
+  const lines = text.split('\n').map(clean).filter(Boolean);
+  const today = new Date(); const pad = n => String(n).padStart(2, '0');
+  const mkDate = (d, m, y) => {
+    d = +d; m = +m; if (!(d >= 1 && d <= 31 && m >= 1 && m <= 12)) return '';
+    if (!y) { y = today.getFullYear(); if (new Date(y, m - 1, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1)) y++; }
+    else { y = +y; if (y < 100) y += 2000; }
+    if (y < 2000 || y > 2100) return '';
+    return `${y}-${pad(m)}-${pad(d)}`;
+  };
+  const findDates = l => {
+    const out = []; let m;
+    const r1 = new RegExp(`\\b(\\d{1,2})\\.?\\s*(${monRe})(?![a-zäöü])\\.?,?\\s*(\\d{4})?`, 'gi');     // 21. Dezember 2026 / 21 Dec 2026
+    while ((m = r1.exec(l))) { const v = mkDate(m[1], MON[m[2].toLowerCase()], m[3]); if (v) out.push({ i: m.index, v }); }
+    const r2 = new RegExp(`\\b(${monRe})(?![a-zäöü])\\.?\\s+(\\d{1,2})(?![\\d:]|\\.\\d)(?:st|nd|rd|th)?,?\\s*(\\d{4})?`, 'gi'); // December 21, 2026
+    while ((m = r2.exec(l))) { const v = mkDate(m[2], MON[m[1].toLowerCase()], m[3]); if (v) out.push({ i: m.index, v }); }
+    const r3 = /\b(\d{1,2})\.(\d{1,2})\.(\d{2,4})?(?!\d)/g;                                       // 21.12.2026 / 21.12.
+    while ((m = r3.exec(l))) { const v = mkDate(m[1], m[2], m[3]); if (v) out.push({ i: m.index, v }); }
+    const r4 = /\b(20\d\d)-(\d{2})-(\d{2})\b/g;                                                  // 2026-12-21
+    while ((m = r4.exec(l))) { const v = mkDate(m[3], m[2], m[1]); if (v) out.push({ i: m.index, v }); }
+    return out.sort((a, b) => a.i - b.i);
+  };
+  const to24 = (h, mi, ap) => { h = +h; mi = +(mi || 0); ap = (ap || '').toLowerCase();
+    if (ap.startsWith('p') && h < 12) h += 12; if (ap.startsWith('a') && h === 12) h = 0;
+    return h < 24 && mi < 60 ? `${pad(h)}:${pad(mi)}` : ''; };
+  const findTimes = l => {
+    const out = []; let m;
+    const r = /\b(\d{1,2})(?::(\d{2})|\.(\d{2})(?=\s*(?:uhr|-|bis)))\s*(a\.?m\.?|p\.?m\.?)?|\b(\d{1,2})\s*(a\.?m\.?|p\.?m\.?|uhr)\b/gi;
+    while ((m = r.exec(l))) {
+      const t = m[1] ? to24(m[1], m[2] || m[3], m[4]) : to24(m[5], 0, /uhr/i.test(m[6]) ? '' : m[6]);
+      if (t) out.push(t);
+    }
+    return out;
+  };
+  const skip = /^(gesendet|sent|von|from|an|to|cc|empfangen|received|erstellt|created)\b\s*:/i;
+  const whenKey = /\b(wann|when|zeit|time|beginn|start|termin)\b|\bam\s+(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/i;
+  const letterDate = /^(datum|date)\b/i;
+  // passende Zeile für Datum/Uhrzeit suchen
+  let best = null;
+  lines.forEach((l, i) => {
+    if (skip.test(l)) return;
+    const ds = findDates(l); if (!ds.length) return;
+    const near = findTimes(l).length ? findTimes(l) : findTimes((lines[i + 1] || '') + ' ' + (lines[i + 2] || ''));
+    const score = (whenKey.test(l) ? 4 : 0) + (near.length ? 3 : 0) + (ds.length > 1 ? 1 : 0) - (letterDate.test(l) && !near.length ? 5 : 0) - (/\bbis\b/i.test(l) && !near.length ? 2 : 0) - i * 0.01;
+    if (!best || score > best.score) best = { score, ds, near, i };
+  });
+  const r = { title: '', date: '', endDate: '', start: '', end: '', location: '', link: '', note: '' };
+  if (best) {
+    r.date = best.ds[0].v; r.endDate = best.ds.length > 1 && best.ds[1].v > r.date ? best.ds[1].v : r.date;
+    if (best.near[0]) { r.start = best.near[0]; r.end = best.near[1] || ''; }
+    if (r.end && r.endDate === r.date && r.end <= r.start) r.end = '';
+  }
+  // Titel
+  const tidy = t => t.replace(/^(?:(?:aw|wg|fw|fwd|re|einladung|invitation|aktualisierte einladung|updated invitation|neue besprechung|besprechung|meeting|termin|abgesagt|canceled)\s*:\s*)+/i, '')
+    .replace(/\s+@\s+.*$/, '').replace(/\s*[|·]\s*.*$/, '').trim();
+  const subj = lines.find(l => /^(betreff|subject|titel|title|thema|topic)\s*:/i.test(l));
+  if (subj) r.title = tidy(subj.replace(/^[^:]+:\s*/, ''));
+  if (!r.title) {
+    const inv = lines.find(l => /^(einladung|invitation|aktualisierte einladung|updated invitation)\s*:/i.test(l));
+    if (inv) r.title = tidy(inv);
+  }
+  if (!r.title) { // Brief: "Einladung" allein, darunter worum es geht
+    const k = lines.findIndex(l => /(^|\s)(einladung|invitation)\W*$/i.test(l) && l.split(' ').length <= 3 || /^(einladung|invitation)\b/i.test(l));
+    if (k >= 0 && /^(einladung|invitation)\s+(zur|zum|zu|to|for)\s+\S/i.test(lines[k])) { const t = lines[k].replace(/^\S+\s+(zur|zum|zu|to the|to|for)\s+/i, ''); r.title = t.charAt(0).toUpperCase() + t.slice(1); }
+    else
+    if (k >= 0 && lines[k + 1]) { const t = lines[k + 1].replace(/^(?:\S{1,3}\s+){0,2}?(zur|zum|zu|to the|to|for)\s+/i, ''); r.title = t.charAt(0).toUpperCase() + t.slice(1); }
+  }
+  if (!r.title) {
+    const noise = /(teams|zoom|webex|besprechungs|meeting id|passcode|kennung|beitreten|join|http|www\.|@|\bvon\b|\bfrom\b|\bto\b|\ban\b:|uhr\b|\d{1,2}:\d{2})/i;
+    const cand = lines.find(l => l.length >= 4 && l.length <= 80 && !noise.test(l) && !skip.test(l) && !findDates(l).length && /[a-zäöüß]{3,}/i.test(l) && (l.match(/[a-zäöüß ]/gi) || []).length / l.length > 0.7);
+    if (cand) r.title = tidy(cand);
+  }
+  r.title = r.title.slice(0, 120);
+  // Ort
+  const loc = lines.find(l => /^(ort|location|where|wo|raum|room|adresse|address)\s*:/i.test(l));
+  if (loc) r.location = loc.replace(/^[^:]+:\s*/, '').slice(0, 160);
+  if (!r.location && best) { // Brief: "in der Aula …, Lutherstraße 2, 66538 Neunkirchen"
+    for (let j = best.i; j <= best.i + 3 && j < lines.length; j++) {
+      const m = lines[j].match(/^(?:[Ii]n der|[Ii]n dem|[Ii]m|[Ii]n|[Bb]ei|[Aa]t)\s+([A-ZÄÖÜ].*)$/);
+      if (m && !findTimes(m[1]).length) {
+        let v = m[1];
+        const nx = lines[j + 1] || '';
+        if (/\b\d{5}\b|stra(ß|ss)e|str\.|weg\b|platz\b/i.test(nx) && !/\d{5}\s+\S+$/.test(v)) v += ' ' + nx;
+        r.location = v.replace(/\s*,\s*/g, ', ').replace(/[,.\s]+$/, '').slice(0, 160); break;
+      }
+    }
+  }
+  // Link
+  const urls = (text.match(/https?:\/\/[^\s<>"')]+/gi) || []).concat(text.match(/\b(?:teams\.microsoft\.com|teams\.live\.com|[\w-]+\.zoom\.us|meet\.google\.com|[\w-]+\.webex\.com)\/[^\s<>"')]+/gi) || []);
+  const meet = urls.find(u => /teams\.(microsoft|live)\.com|zoom\.us|meet\.google\.com|webex\.com/i.test(u));
+  r.link = cleanLink(meet || '');
+  const kind = /microsoft teams|teams\.microsoft|teams-besprechung|teams meeting/i.test(text) ? 'Microsoft Teams'
+    : /zoom/i.test(text) ? 'Zoom' : /google meet|meet\.google/i.test(text) ? 'Google Meet' : /webex/i.test(text) ? 'Webex' : '';
+  if (!r.location && kind) r.location = kind + ' (online)';
+  // Zugangsdaten in die Notiz
+  const id = text.match(/(?:besprechungs-?id|meeting id|meeting-id|konferenz-?id)\s*:?\s*([\d ]{6,})/i);
+  const pw = text.match(/(?:kennung|passcode|password|passwort|kenncode)\s*:?\s*(\S{3,})/i);
+  // Wichtiges in Stichpunkten für die Notiz
+  const pts = [];
+  if (kind && !r.link) pts.push(`${kind} – Beitritts-Link steht in der Einladungs-Mail`);
+  if (id) pts.push('Besprechungs-ID: ' + id[1].trim());
+  if (pw) pts.push('Kennung: ' + pw[1]);
+  let ag = lines.findIndex(l => /^(tagesordnung|agenda|programm|ablauf|themen)\b/i.test(l));
+  if (ag < 0) { // Überschrift nicht gelesen → nummerierte Liste ab "1." erkennen
+    const one = lines.findIndex((l, j) => /^(?:TOP\s*)?1[.)]/i.test(l) && lines.slice(j + 1, j + 4).some(x => /^(?:TOP\s*)?2[.)]/i.test(x)));
+    if (one >= 0) ag = one - 1;
+  }
+  if (ag >= 0) { // Tagesordnung: nummerierte Punkte darunter
+    const items = [];
+    for (let j = ag + 1; j < lines.length && items.length < 8; j++) {
+      const m = lines[j].match(/^(?:TOP\s*)?\d{1,2}(?:\.\d)?[.)]+\)?\s*(.{3,})$/i);
+      if (m) { if (!/^\d\.\d/.test(lines[j])) items.push(m[1].replace(/[,;]$/, '')); }
+      else if (items.length && lines[j].split(' ').length < 6) { if (!/^\d\.\d/.test(lines[j - 1] || '')) items[items.length - 1] += ' ' + lines[j]; } // umgebrochene Zeile
+      else if (items.length) break; // Ende der Liste
+    }
+    if (items.length) pts.push('Tagesordnung:\n' + items.map((x, i) => `   ${i + 1}. ${x}`).join('\n'));
+  }
+  const want = /(\bbring\w*\b.{0,40}\bmit\b|bitte\s+(?:bringen|mitbringen|melden|geben|antworten|bestätigen|beachten|seien)|mitzubringen|mitbringen|anmeld|rückmeld|zu-?\s?\/?\s?absage|teilnahme.*(?:bis|bestätig)|frist\b|spätestens|kosten|eintritt|beitrag\b|parkpl|parken|dresscode|kleidung|verpflegung|imbiss|essen\b|getränke|einlass|treffpunkt|raum\s*\d|zimmer\s*\d|please\s+(?:bring|rsvp|register|confirm)|rsvp|register by|parking)/i;
+  for (let j = 0; j < lines.length && pts.length < 7; j++) {
+    const l = lines[j]; if (!want.test(l) || l.length < 12) continue;
+    let t = l; if (!/[.!?]$/.test(t) && lines[j + 1] && /^[a-zäöü]/.test(lines[j + 1])) t += ' ' + lines[j + 1]; // Satz geht weiter
+    t = t.replace(/\s+/g, ' ').slice(0, 140);
+    if (!pts.some(x => x.includes(t.slice(0, 30)))) pts.push(t);
+  }
+  const tel = text.match(/(?:tel(?:efon)?\.?|fon|phone)\s*:?\s*(\+?[\d][\d /()-]{6,}\d)/i);
+  if (tel && pts.length < 7) pts.push('Telefon: ' + tel[1].trim());
+  r.note = pts.map(x => '• ' + x).join('\n');
+  return r;
+}
+
 function openEventEditor(ev) {
   const isNew = !ev;
   const e = ev ? { ...ev, people: [...ev.people] } : { title: '', date: calSel, endDate: calSel, start: '', end: '', location: '', note: '', people: [me] };
@@ -1410,6 +1707,7 @@ function openEventEditor(ev) {
     <form class="modal" id="evEditor" autocomplete="off">
       <div class="modal-head"><h3>${isNew ? 'Neuer Termin' : 'Termin bearbeiten'}</h3><button type="button" class="x-btn" data-closebtn aria-label="Schließen">${xSvg}</button></div>
       <div class="modal-body">
+        ${isNew ? `<label class="scan-btn" id="e-scanbtn"><i>📷</i><span><span id="e-scantxt">Einladung scannen</span><small>Foto machen oder Screenshot wählen – füllt alles aus</small></span><input type="file" accept="image/*" id="e-scan" hidden></label>` : ''}
         <div class="field"><label for="e-title">Name des Termins</label><input id="e-title" required maxlength="120" placeholder="z. B. Teammeeting" value="${esc(e.title)}"></div>
         <div class="field"><label>Wann?</label><div class="ev-when">
           <div class="ev-when-row"><span>Ganztägig</span><button type="button" class="switch" id="e-allday" aria-label="Ganztägig"></button></div>
@@ -1417,6 +1715,7 @@ function openEventEditor(ev) {
           <div class="ev-when-row"><span>Ende</span><div class="ev-when-btns"><button type="button" class="tp date" id="e-d2">${calSvg}<span></span></button><button type="button" class="tp time" id="e-t2"></button></div></div>
         </div></div>
         <div class="field"><label for="e-loc">Ort</label><input id="e-loc" maxlength="160" placeholder="z. B. Laden, Hauptstraße 12" value="${esc(e.location)}"></div>
+        <div class="field"><label for="e-link">Online-Meeting-Link <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional, z. B. Teams)</span></label><input id="e-link" type="url" inputmode="url" maxlength="2000" placeholder="https://teams.microsoft.com/…" value="${esc(e.link || '')}"></div>
         <div class="field"><label for="e-note">Notiz <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label><textarea id="e-note" style="min-height:70px" placeholder="Was sollte man wissen?">${esc(e.note)}</textarea></div>
         <div class="field"><label>Wer nimmt teil? <span style="text-transform:none;letter-spacing:0;font-weight:500">(auch mehrere möglich)</span></label><div class="pick" id="e-who">
           ${PEOPLE.map(p => `<button type="button" data-p="${p}" data-who="${p}" class="${e.people.includes(p) ? 'on' : ''}">${avatar(p)}${p}</button>`).join('')}
@@ -1471,7 +1770,7 @@ function openEventEditor(ev) {
   $('#evEditor').onsubmit = ev2 => {
     ev2.preventDefault();
     fix();
-    const patch = { title: $('#e-title').value.trim(), date: e.date, endDate: e.endDate, start: e.start, end: e.end, location: $('#e-loc').value.trim(), note: $('#e-note').value.trim(), people: e.people };
+    const patch = { title: $('#e-title').value.trim(), date: e.date, endDate: e.endDate, start: e.start, end: e.end, location: $('#e-loc').value.trim(), link: cleanLink($('#e-link').value), note: $('#e-note').value.trim(), people: e.people };
     if (!patch.title || !patch.date) return;
     if (patch.end && !patch.start) patch.end = '';
     calSel = patch.date; calMonth = new Date(patch.date + 'T12:00:00'); calMonth.setDate(1);
@@ -1487,6 +1786,45 @@ function openEventEditor(ev) {
       toast('Gespeichert ✓');
     }
     closeModal();
+  };
+  if ($('#e-scanbtn')) $('#e-scanbtn').addEventListener('click', () => loadOcr(), { once: true }); // schon laden, während das Bild gewählt wird
+  if ($('#e-scan')) $('#e-scan').onchange = async ev3 => {
+    const file = ev3.target.files[0]; ev3.target.value = '';
+    if (!file) return;
+    const btn = $('#e-scanbtn'), txt = $('#e-scantxt');
+    btn.classList.remove('done'); btn.classList.add('busy'); btn.style.setProperty('--p', '0%'); txt.textContent = 'Wird gestartet …';
+    const t0 = performance.now();
+    try {
+      // Zahl läuft weich hoch statt zu springen
+      let goal = 0, cur = 0, step = '', raf = 0;
+      const tick = () => {
+        cur = Math.min(goal, cur + Math.max(0.4, (goal - cur) * 0.12));
+        if ($('#e-scantxt')) { $('#e-scantxt').textContent = `${step} … ${Math.floor(cur)} %`; btn.style.setProperty('--p', cur + '%'); }
+        raf = cur < goal ? requestAnimationFrame(tick) : 0;
+      };
+      const text = await ocrImage(file, (p, st) => { goal = p; step = st; if (!raf) raf = requestAnimationFrame(tick); });
+      cancelAnimationFrame(raf);
+      btn.style.setProperty('--p', '100%'); btn.classList.add('done'); // Balken läuft voll und blendet aus
+      console.info('Scan fertig in', Math.round(performance.now() - t0), 'ms');
+      const r = parseInvite(text);
+      if (!$('#evEditor')) return; // Fenster inzwischen zu
+      let n = 0;
+      if (r.title) { $('#e-title').value = r.title; n++; }
+      if (r.date) { e.date = r.date; e.endDate = r.endDate || r.date; n++;
+        if (r.start) { e.start = r.start; e.end = r.end || addMin(r.start, 60); } else { e.start = ''; e.end = ''; }
+        fix(); drawWhen(); }
+      if (r.location) { $('#e-loc').value = r.location; n++; }
+      if (r.link) { $('#e-link').value = r.link; n++; }
+      if (r.note && !$('#e-note').value.trim()) $('#e-note').value = r.note;
+      txt.textContent = n ? 'Fertig ✓ – bitte kurz prüfen' : 'Nichts erkannt – nochmal versuchen';
+      toast(n ? 'Ausgefüllt ✓ Bitte kurz prüfen' : 'Konnte nichts lesen – bitte schärferes Bild');
+    } catch (err) {
+      btn.style.setProperty('--p', '0%');
+      console.error('Scan fehlgeschlagen', file.name, file.type, file.size, err);
+      file.slice(0, 16).arrayBuffer().then(b => console.warn('Scan-Datei Anfang', [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(' ')));
+      if ($('#e-scantxt')) $('#e-scantxt').textContent = err && err.format ? 'Bild nicht lesbar – anderes Bild wählen' : 'Hat nicht geklappt – nochmal tippen';
+      toast(err && err.format ? 'Dieses Bildformat kann der Browser nicht öffnen – bitte Screenshot (PNG/JPG) nehmen' : 'Lesen hat nicht geklappt – bitte nochmal');
+    } finally { btn.classList.remove('busy'); }
   };
   setTimeout(() => $('#e-title')?.focus(), 60);
 }
@@ -1508,6 +1846,7 @@ function openEvent(id) {
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${e.people.map(p => { const a = answer(e, p); return `<span class="pill person rs-${a || 'open'}" data-p="${esc(p)}"${p === me ? ` data-pill="${e.id}"` : ''} title="${a === 'yes' ? 'zugesagt' : a === 'no' ? 'abgesagt' : 'noch keine Antwort'}">${avatar(p)}${esc(p)} <i class="rs">${icon[a] || '?'}</i></span>`; }).join('')}</div>
           <div style="display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px">${avatar(e.createdBy)}<span>Eingetragen von <b style="color:var(--text)">${esc(e.createdBy)}</b></span></div>
         </div>
+        ${safeLink(e.link) ? `<a class="join-btn" href="${esc(safeLink(e.link))}" target="_blank" rel="noopener">🎥 Online beitreten</a>` : ''}
         ${e.note ? `<div class="field" style="margin-top:16px"><label>Notiz</label><div class="desc">${esc(e.note)}</div></div>` : ''}
         ${invited ? `<div class="field" style="margin-top:16px"><label>Deine Antwort</label><div class="rsvp-btns">
           <button class="rsvp yes ${mineA === 'yes' ? 'on' : ''}" data-rsvp="${e.id}" data-s="yes">✓ Zusagen</button>
@@ -1515,11 +1854,13 @@ function openEvent(id) {
       </div>
       <div class="modal-foot">
         <button class="btn btn-link" id="ev-del">🗑 Löschen</button>
+        <button class="btn" id="ev-ics">📅 Zu Apple Kalender</button>
         <button class="btn" id="ev-edit">✏️ Bearbeiten</button>
       </div>
     </div>
   </div>`;
   $('#ev-edit').onclick = () => openEventEditor(e);
+  $('#ev-ics').onclick = () => addToCalendar(e);
   $('#ev-del').onclick = () => {
     if (!confirm(`Termin „${e.title}“ wirklich löschen?`)) return;
     closeModal();
@@ -1588,6 +1929,40 @@ function setRsvp(id, s) {
     s === 'yes' ? `hat bei „${e.title}“ zugesagt ✅` : `hat bei „${e.title}“ abgesagt ❌`);
   paintRsvp(id, s);
   if (invitesOpen) drawInvites();
+}
+
+/* ===================== Termin in den eigenen Kalender ===================== */
+// lange Zeilen nach 73 Zeichen umbrechen (Folgezeile beginnt mit Leerzeichen), ohne Emojis zu zerschneiden
+const fold = l => { const c = [...l], out = []; for (let i = 0; i < c.length; i += 73) out.push((i ? ' ' : '') + c.slice(i, i + 73).join('')); return out.join('\r\n'); };
+function icsText(e) {
+  const esc2 = t => String(t || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, m => '\\' + m);
+  const d8 = d => d.replaceAll('-', '');
+  const plusDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return ymd(x); };
+  const end = e.endDate || e.date;
+  let when;
+  if (!e.start) when = [`DTSTART;VALUE=DATE:${d8(e.date)}`, `DTEND;VALUE=DATE:${d8(plusDays(end, 1))}`];   // ganztägig
+  else {
+    const t = s => s.replace(':', '') + '00';
+    let endT = e.end;
+    if (!endT) { const [h, m] = e.start.split(':').map(Number); endT = `${String(Math.min(h + 1, 23)).padStart(2, '0')}:${String(h >= 23 ? 59 : m).padStart(2, '0')}`; }
+    when = [`DTSTART:${d8(e.date)}T${t(e.start)}`, `DTEND:${d8(end)}T${t(endT)}`];
+  }
+  const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GIG Express//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:${e.id}@gig-express`, `DTSTAMP:${now}`, ...when, `SUMMARY:${esc2(e.title)}`,
+    e.location ? `LOCATION:${esc2(e.location)}` : '', `DESCRIPTION:${esc2([e.note, 'Mit: ' + e.people.join(', ')].filter(Boolean).join('\n'))}`,
+    'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(fold).join('\r\n');
+}
+function addToCalendar(e) {
+  // Kalender-Datei (.ics) herunterladen: iPhone/iPad zeigen dann „Zum Kalender hinzufügen“,
+  // am Mac öffnet ein Doppelklick die Kalender-App. Kein Wechsel der Seite (data:-Links brechen die Homescreen-App).
+  const ics = icsText(e);
+  const file = (e.title.replace(/[^\wäöüÄÖÜß -]/g, '').trim() || 'Termin') + '.ics';
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = file; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast('📅 Kalender-Datei geöffnet – „Hinzufügen“ tippen');
 }
 
 /* ===================== Konfetti ===================== */
