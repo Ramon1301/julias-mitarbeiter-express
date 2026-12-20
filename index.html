@@ -197,20 +197,32 @@ main{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 @keyframes glitch{0%,88%,100%{transform:none}90%{transform:translate(-3px,1px) skewX(-6deg)}93%{transform:translate(3px,-1px)}96%{transform:translate(-1px,0) skewX(4deg)}}
 @keyframes pulse{50%{transform:scale(1.12)}}
 /* Code-Sperre */
-.pin-back{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));animation:fade .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.pin-back .avatar{width:64px;height:64px;font-size:26px}
-.pin-back h2{margin:0;font-size:20px;font-weight:800}
-.pin-dots{display:flex;gap:16px;height:18px;margin:4px 0 10px}
-.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);transition:background .1s,border-color .1s}
-.pin-dots i.on{background:var(--text);border-color:var(--text)}
-.pin-dots.bad{animation:pinShake .35s}
-.pin-dots.bad i{border-color:var(--p3)}
-@keyframes pinShake{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}90%{transform:translateX(3px)}}
-.pin-keys{display:grid;grid-template-columns:repeat(3,min(72px,22vw));gap:12px}
-.pin-keys button{aspect-ratio:1;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:26px;font-weight:600;-webkit-tap-highlight-color:transparent}
-.pin-keys button:active{background:var(--surface-2)}
-.pin-keys .pin-del{background:none;border:0;font-size:22px}
-.pin-other{background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;padding:10px;margin-top:4px}
+.pin-back{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 70% at 50% 0%,rgba(168,85,247,.20),transparent 60%),radial-gradient(90% 60% at 50% 100%,rgba(249,115,22,.10),transparent 60%),var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));animation:fade .15s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain}
+.pin-back .avatar{width:72px;height:72px;font-size:28px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px rgba(255,255,255,.18)}
+.pin-back h2{margin:6px 0 0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.pin-hint{margin:0;color:var(--muted);font-size:15px;text-align:center;min-height:20px;max-width:300px;line-height:1.35}
+.pin-dots{display:flex;gap:14px;height:16px;margin:12px 0 22px}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.38);transition:transform .12s,background .12s,border-color .12s}
+.pin-dots i.on{background:#fff;border-color:#fff;transform:scale(1.08)}
+.pin-dots.bad{animation:pinShake .4s}
+.pin-dots.bad i{border-color:#ff4d6d;background:#ff4d6d}
+.pin-dots.good i{border-color:#34d399;background:#34d399}
+@keyframes pinShake{20%{transform:translateX(-10px)}45%{transform:translateX(9px)}70%{transform:translateX(-6px)}90%{transform:translateX(3px)}}
+.pin-keys{--k:min(78px,22vw,10.5vh);display:grid;grid-template-columns:repeat(3,var(--k));gap:min(16px,2vh) 24px}
+.pin-key{width:var(--k);height:var(--k);border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.10);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 calc(var(--k) * .4)/1 inherit;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;touch-action:none;transition:background .3s,transform .3s;cursor:pointer;outline:none}
+.pin-key small{font-size:10px;letter-spacing:2.5px;font-weight:700;opacity:.6;margin-top:4px;height:10px}
+.pin-key.down{background:rgba(255,255,255,.34);transform:scale(.93);transition:none}
+.pin-key.plain{background:none}
+.pin-key.plain.down{background:rgba(255,255,255,.12)}
+.pin-key.hide{visibility:hidden;pointer-events:none}
+.pin-key svg{width:32px;height:32px}
+.pin-key:focus-visible{box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.pin-other{background:none;border:0;color:var(--muted);font-weight:700;font-size:15px;padding:12px 16px;margin-top:6px;-webkit-tap-highlight-color:transparent}
+.pin-offer{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.pin-offer .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-size:17px;border-radius:16px}
+.pin-offer .pin-big{width:92px;height:92px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.08);margin-bottom:8px}
+.pin-offer .pin-big svg{width:54px;height:54px}
+.pin-back .hidden{display:none!important}
 .tp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:11px 13px;text-align:left;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
 .tp.unset{color:var(--muted);font-weight:500}
 .scan-btn{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;cursor:pointer;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -561,7 +573,7 @@ if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261220-184510';
+const BUILD = '20261220-190234';
 
 const PEOPLE = ['Julia', 'Joris', 'Ramon'];
 const PRIOS = {
@@ -1982,48 +1994,175 @@ function confetti() {
 
 /* ===================== Code-Sperre für einzelne Profile =====================
    Sichtschutz gegen versehentliches Wechseln, kein echtes Schloss: die Seite hat keinen Server. */
-const PINS = { Ramon: { salt: 'e1a7389bb421fac7', hash: '3674576e92c6fe2e98792b142a645d27407937274b0d02a02766b74103093bb9' } };
+const LOCKED = ['Julia', 'Joris', 'Ramon'];                   // alle Profile haben eine Sperre (Code und Face ID)
+const PIN_LEN = 6;
 const PIN_IDLE = 5 * 60000;                                   // so lange bleibt ein Profil nach dem Weglegen offen
 let pinOpen = false;
-const pinValid = p => { const u = load('todo.unlock', null); return !PINS[p] || (!!u && u.who === p && Date.now() - u.at < PIN_IDLE); };
-const pinOk = async (p, code) => {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(PINS[p].salt + code));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('') === PINS[p].hash;
-};
+let pins = load('todo.pins', null);                           // { Name: { salt, hash } } – liegt unter <key>-pins, nie im Code
+const pinsUrl = () => STORE_URL + '-pins';
+async function loadPins() {
+  try { const t = await (await fetch(pinsUrl() + '?t=' + Date.now(), { cache: 'no-store' })).text(); pins = t.trim() ? JSON.parse(t) : {}; save('todo.pins', pins); } catch {}
+  return pins;
+}
+const pinValid = p => { const u = load('todo.unlock', null); return !LOCKED.includes(p) || (!!u && u.who === p && Date.now() - u.at < PIN_IDLE); };
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const hashPin = async (salt, code) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + code)));
+const hasPin = p => !!(pins && pins[p] && pins[p].len === PIN_LEN);   // alte 4-stellige Codes gelten nicht mehr
+const pinOk = async (p, code) => hasPin(p) && await hashPin(pins[p].salt, code) === pins[p].hash;
+async function savePin(p, code) {
+  await loadPins();
+  const salt = hex(crypto.getRandomValues(new Uint8Array(8)));
+  const d = { ...(pins || {}), [p]: { salt, hash: await hashPin(salt, code), len: PIN_LEN, at: Date.now() } };
+  const r = await fetch(pinsUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) });
+  if (!r.ok) throw new Error('save ' + r.status);
+  pins = d; save('todo.pins', d);
+}
+// Face ID / Touch ID über einen Passkey dieses Geräts (das Gesicht sieht die Seite nie, nur "passt")
+const faceIds = () => load('todo.faceid', {}) || {};
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const toB64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const canFaceId = async () => { try { return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; } };
+const faceName = /iPhone|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 ? 'Face ID' : 'Touch ID';
+async function faceIdSetup(p) {
+  const c = await navigator.credentials.create({ publicKey: {
+    challenge: rnd(32), rp: { name: 'GIG Mitarbeiter Express', id: location.hostname },
+    user: { id: rnd(16), name: p + ' · GIG Express', displayName: p },
+    pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+    timeout: 60000, attestation: 'none' } });
+  save('todo.faceid', { ...faceIds(), [p]: toB64u(c.rawId) });
+}
+async function faceIdCheck(p) {
+  const id = faceIds()[p]; if (!id) return false;
+  const a = await navigator.credentials.get({ publicKey: { challenge: rnd(32), rpId: location.hostname, allowCredentials: [{ type: 'public-key', id: b64u(id) }], userVerification: 'required', timeout: 60000 } });
+  const flags = new Uint8Array(a.response.authenticatorData)[32];
+  return toB64u(a.rawId) === id && !!(flags & 4);          // Bit 2 = Nutzer wurde per Face ID/Touch ID bestätigt
+}
+// Kurzes Antippen spüren: Android vibriert, iPhone (ab iOS 18) über einen unsichtbaren Schalter
+const haptic = (() => {
+  let lbl = null;
+  return () => {
+    if (navigator.vibrate) { navigator.vibrate(8); return; }
+    try {
+      if (!lbl) { lbl = document.createElement('label'); lbl.setAttribute('aria-hidden', 'true'); lbl.style.cssText = 'position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';
+        const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; lbl.appendChild(i); document.body.appendChild(lbl); }
+      lbl.click();
+    } catch {}
+  };
+})();
 // Nur ein noch gültiges Entsperren verlängern, ein abgelaufenes nie wiederbeleben
-const pinSeen = () => { if (me && PINS[me] && !pinOpen && pinValid(me)) save('todo.unlock', { who: me, at: Date.now() }); };
+const pinSeen = () => { if (me && LOCKED.includes(me) && !pinOpen && pinValid(me)) save('todo.unlock', { who: me, at: Date.now() }); };
+const faceSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1.5M15 9v1.5M12 9v4h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg>';
+const delSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m16 9-5 6M11 9l5 6"/></svg>';
+const KEY_ABC = ['', '', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'];
 function askPin(p, onOk, onCancel, cancelLabel) {
   pinOpen = true;
-  let code = '', busy = false;
+  let code = '', first = '', mode = 'wait', checking = false;   // mode: wait | check | set | repeat | offer
   const el = document.createElement('div');
   el.className = 'pin-back'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Code eingeben');
-  el.innerHTML = `${avatar(p)}<h2>${esc(p)}</h2><div class="pin-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="pin-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join('')}<span></span><button type="button" data-k="0">0</button><button type="button" class="pin-del" data-del aria-label="Löschen">⌫</button></div>
-    <button type="button" class="pin-other">${esc(cancelLabel)}</button>`;
-  const dots = el.querySelector('.pin-dots');
-  const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i < code.length));
-  const close = () => { pinOpen = false; removeEventListener('keydown', onKey); el.remove(); };
-  const press = async k => {
-    if (busy || code.length >= 4) return;
-    code += k; dots.classList.remove('bad'); paint();
-    if (code.length < 4) return;
-    busy = true;
-    if (await pinOk(p, code)) { save('todo.unlock', { who: p, at: Date.now() }); close(); onOk(); return; }
-    navigator.vibrate?.(60); void dots.offsetWidth; dots.classList.add('bad');
-    setTimeout(() => { code = ''; busy = false; paint(); }, 350);
+  const key = n => `<button type="button" class="pin-key" data-k="${n}" aria-label="${n}">${n}<small>${KEY_ABC[n]}</small></button>`;
+  el.innerHTML = `${avatar(p)}<h2>${esc(p)}</h2><p class="pin-hint">&nbsp;</p>
+    <div class="pin-dots" aria-hidden="true">${'<i></i>'.repeat(PIN_LEN)}</div>
+    <div class="pin-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(key).join('')}
+      <button type="button" class="pin-key plain hide" data-face aria-label="${faceName}">${faceSvg}</button>${key(0)}
+      <button type="button" class="pin-key plain hide" data-del aria-label="Löschen">${delSvg}</button></div>
+    <div class="pin-offer hidden"><div class="pin-big">${faceSvg}</div><button type="button" class="btn btn-primary" data-face-on>${faceName} aktivieren</button></div>
+    <button type="button" class="pin-other" data-cancel>${esc(cancelLabel)}</button>`;
+  const $$ = q => el.querySelector(q);
+  const dots = $$('.pin-dots'), hint = $$('.pin-hint');
+  const paint = () => {
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i < code.length));
+    $$('[data-del]').classList.toggle('hide', !code.length);
   };
+  const close = () => { pinOpen = false; removeEventListener('keydown', onKey); el.remove(); };
+  const done = () => { save('todo.unlock', { who: p, at: Date.now() }); close(); onOk(); };
+  const bad = msg => {                                          // falsch: rot wackeln, Eingabe sofort wieder frei
+    navigator.vibrate?.([30, 40, 30]); dots.classList.remove('bad', 'good'); void dots.offsetWidth; dots.classList.add('bad');
+    if (msg) hint.textContent = msg;
+    code = ''; setTimeout(paint, 250);
+  };
+  const setMode = (m, txt) => {
+    mode = m; hint.textContent = txt || '\u00a0';
+    const offer = m === 'offer';
+    dots.classList.toggle('hidden', offer); $$('.pin-keys').classList.toggle('hidden', offer);
+    $$('.pin-offer').classList.toggle('hidden', !offer); $$('[data-cancel]').classList.toggle('hidden', offer);
+    $$('[data-face]').classList.toggle('hide', !(m === 'check' && faceIds()[p]));
+    dots.classList.remove('good'); code = ''; paint();
+  };
+  let faceBusy = false;                                        // Face ID blockiert das Tastenfeld nie
+  const tryFace = async () => {
+    if (!faceIds()[p] || faceBusy) return;
+    faceBusy = true;
+    try { if (await faceIdCheck(p) && el.isConnected && mode === 'check') done(); } catch {}
+    faceBusy = false;
+  };
+  // Nach dem Code: Face ID einrichten, wenn das Gerät es kann und es hier noch fehlt
+  const afterCode = async () => {
+    dots.classList.add('good');
+    if (!faceIds()[p] && await canFaceId()) return setTimeout(() => setMode('offer', `Ab jetzt entsperrst du mit ${faceName} – ohne Code.`), 250);
+    setTimeout(done, 180);
+  };
+  const full = async () => {
+    const c = code;
+    if (mode === 'set') { first = c; setTimeout(() => setMode('repeat', 'Code zur Bestätigung wiederholen'), 160); return; }
+    if (mode === 'repeat') {
+      if (c !== first) { bad(); setTimeout(() => setMode('set', 'Stimmt nicht überein – neuen Code wählen'), 420); return; }
+      checking = true;
+      try { await savePin(p, c); afterCode(); }
+      catch { toast('Speichern ging nicht – Internet prüfen'); setMode('set', `Neuen ${PIN_LEN}-stelligen Code festlegen`); }
+      checking = false; return;
+    }
+    checking = true;
+    const ok = await pinOk(p, c);
+    checking = false;
+    if (ok) return afterCode();
+    bad(pins ? 'Falscher Code' : 'Keine Verbindung – Code kann nicht geprüft werden');
+  };
+  const press = k => {                                          // jede Taste zählt sofort (beim Aufsetzen des Fingers)
+    if (checking || code.length >= PIN_LEN || !['check', 'set', 'repeat'].includes(mode)) return;
+    if (dots.classList.contains('bad')) dots.classList.remove('bad');
+    code += k; paint();
+    if (code.length === PIN_LEN) full();
+  };
+  const back = () => { if (!checking && code.length) { code = code.slice(0, -1); paint(); } };
   const onKey = e => {
     if (/^[0-9]$/.test(e.key)) press(e.key);
-    else if (e.key === 'Backspace' && !busy) { code = code.slice(0, -1); paint(); }
+    else if (e.key === 'Backspace') back();
   };
-  el.addEventListener('click', e => {
+  // Tasten reagieren auf das Aufsetzen (pointerdown) – kein Warten auf "click", keine verschluckten Tipper
+  const up = () => el.querySelectorAll('.pin-key.down').forEach(b => b.classList.remove('down'));
+  el.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.pin-key'); if (!b || b.classList.contains('hide')) return;
+    e.preventDefault();
+    b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 160);
+    if (b.dataset.k != null) press(b.dataset.k);
+    else if (b.hasAttribute('data-del')) back();
+    if (e.pointerType === 'mouse') haptic();
+  });
+  el.addEventListener('pointerup', e => { up(); if (e.pointerType !== 'mouse' && e.target.closest('.pin-key')) haptic(); });
+  el.addEventListener('pointercancel', up);
+  el.addEventListener('click', async e => {
     e.stopPropagation();
-    const key = e.target.closest('[data-k]'); if (key) return void press(key.dataset.k);
-    if (e.target.closest('[data-del]')) { if (!busy) { code = code.slice(0, -1); paint(); } return; }
-    if (e.target.closest('.pin-other')) { close(); onCancel(); }
+    if (e.target.closest('[data-face]')) return void tryFace();          // Face ID braucht einen echten Tipp
+    if (e.target.closest('[data-face-on]')) {
+      try { await faceIdSetup(p); toast(`${faceName} ist aktiv ✓`); }
+      catch { toast(`${faceName} wurde nicht eingerichtet – beim nächsten Mal nochmal`); }
+      return done();
+    }
+    if (e.target.closest('[data-cancel]')) { close(); onCancel(); }
   });
   addEventListener('keydown', onKey);
   document.body.appendChild(el);
+  const ready = () => {
+    if (pins && !hasPin(p)) return setMode('set', `Neuen ${PIN_LEN}-stelligen Code festlegen`);
+    setMode('check', faceIds()[p] ? `Mit ${faceName} entsperren oder Code eingeben` : 'Code eingeben');
+    if (faceIds()[p]) tryFace();
+  };
+  if (hasPin(p)) ready(); else setMode('wait', 'Einen Moment …');   // gemerkter Code → sofort bereit
+  loadPins().then(() => {
+    if (!el.isConnected) return;
+    if (mode === 'wait' || mode === 'check' && !hasPin(p) && !code.length) ready();
+  });
 }
 function lockIfNeeded() {
   if (!me || pinOpen || pinValid(me)) return;
@@ -2120,7 +2259,7 @@ function codeRain(el, secs, setRaf, head, textAt) {
 document.addEventListener('click', e => {
   const el = e.target;
   const login = el.closest('[data-login]');
-  if (login) { const p = login.dataset.login, enter = () => { me = p; save('todo.me', me); render(); }; if (PINS[p]) askPin(p, enter, () => {}, 'Abbrechen'); else enter(); return; }
+  if (login) { const p = login.dataset.login, enter = () => { me = p; save('todo.me', me); render(); }; if (LOCKED.includes(p) && !pinValid(p)) askPin(p, enter, () => {}, 'Abbrechen'); else enter(); return; }
   if (el.closest('[data-closebtn]') || el.matches('[data-close]')) { closeModal(); return; }
   const rs = el.closest('[data-rsvp]'); if (rs) { setRsvp(rs.dataset.rsvp, rs.dataset.s); return; }
   if (el.closest('[data-invites]')) { openInvites_(); return; }
