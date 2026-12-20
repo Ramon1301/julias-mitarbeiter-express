@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://textdb.dev; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0a1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -561,6 +563,7 @@ canvas#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-event
 <canvas id="confetti"></canvas>
 
 <script>
+try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; }
 function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 
@@ -573,7 +576,7 @@ if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261220-190234';
+const BUILD = '20261220-194645';
 
 const PEOPLE = ['Julia', 'Joris', 'Ramon'];
 const PRIOS = {
@@ -841,7 +844,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 // Profilbilder liegen (wie die Aufgaben) hinter dem geheimen Schlüssel, nicht öffentlich auf GitHub.
 // Fehlt ein Bild, wird der Anfangsbuchstabe gezeigt.
 let PHOTOS = load('todo.photos', {});
-const avatar = p => `<span class="avatar" data-p="${p ? esc(p) : 'none'}">${p ? esc(p[0]) : '?'}${PHOTOS[p] ? `<img src="${PHOTOS[p]}" alt="">` : ''}</span>`;
+const avatar = p => `<span class="avatar" data-p="${p ? esc(p) : 'none'}">${p ? esc(p[0]) : '?'}${PHOTOS[p] ? `<img src="${esc(PHOTOS[p])}" alt="">` : ''}</span>`;
 const prioPill = n => `<span class="pill prio" style="--pc:var(--p${n})">${PRIOS[n].emo} ${PRIOS[n].label}</span>`;
 const chatSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
 const calSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
@@ -1854,11 +1857,11 @@ function openEvent(id) {
       <div class="modal-body">
         <div class="kv-list" style="display:flex;flex-direction:column;gap:10px;font-size:15px">
           <div style="display:flex;gap:10px;align-items:center">${calSvg}<span>${esc(rangeText(e))}</span></div>
-          ${e.location ? `<div style="display:flex;gap:10px;align-items:center">${pinSvg}<a class="loc-link" href="${maps}" target="_blank" rel="noopener">${esc(e.location)}</a></div>` : ''}
+          ${e.location ? `<div style="display:flex;gap:10px;align-items:center">${pinSvg}<a class="loc-link" href="${maps}" target="_blank" rel="noopener noreferrer">${esc(e.location)}</a></div>` : ''}
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${e.people.map(p => { const a = answer(e, p); return `<span class="pill person rs-${a || 'open'}" data-p="${esc(p)}"${p === me ? ` data-pill="${e.id}"` : ''} title="${a === 'yes' ? 'zugesagt' : a === 'no' ? 'abgesagt' : 'noch keine Antwort'}">${avatar(p)}${esc(p)} <i class="rs">${icon[a] || '?'}</i></span>`; }).join('')}</div>
           <div style="display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px">${avatar(e.createdBy)}<span>Eingetragen von <b style="color:var(--text)">${esc(e.createdBy)}</b></span></div>
         </div>
-        ${safeLink(e.link) ? `<a class="join-btn" href="${esc(safeLink(e.link))}" target="_blank" rel="noopener">🎥 Online beitreten</a>` : ''}
+        ${safeLink(e.link) ? `<a class="join-btn" href="${esc(safeLink(e.link))}" target="_blank" rel="noopener noreferrer">🎥 Online beitreten</a>` : ''}
         ${e.note ? `<div class="field" style="margin-top:16px"><label>Notiz</label><div class="desc">${esc(e.note)}</div></div>` : ''}
         ${invited ? `<div class="field" style="margin-top:16px"><label>Deine Antwort</label><div class="rsvp-btns">
           <button class="rsvp yes ${mineA === 'yes' ? 'on' : ''}" data-rsvp="${e.id}" data-s="yes">✓ Zusagen</button>
