@@ -666,7 +666,7 @@ if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261221-164053';
+const BUILD = '20261221-164810';
 
 const GIG_PEOPLE = ['Julia', 'Joris', 'Ramon'], SOC_PEOPLE = ['Julia', 'Mazen'];
 let PEOPLE = SOC_ONLY ? SOC_PEOPLE : GIG_PEOPLE;               // wer im aktuellen Bereich mitmacht
@@ -2524,7 +2524,7 @@ function renderSoc() {
   for (const id of ['dashView', 'todoView', 'calView', 'socView', 'planView', 'ideasView']) $('#' + id).classList.toggle('hidden', id !== views[view]);
   $('#fab').classList.toggle('hidden', view !== 'plan');
   $('#fab').setAttribute('aria-label', 'Neuer Content');
-  if (view === 'cal') { $('#calView .hello p').innerHTML = 'Tippe auf einen Tag. <b class="post-legend">📣 Leuchtend gelb</b> = Veröffentlichung – bis dahin muss der Content fertig sein.'; renderCal(); if (invitesOpen) drawInvites(); return; }
+  if (view === 'cal') { $('#calView .hello p').textContent = 'Tippe auf einen Tag, um seine Termine zu sehen.'; renderCal(); if (invitesOpen) drawInvites(); return; }
   if (view === 'plan') return renderPlan();
   if (view === 'ideas') return renderIdeas();
   const t = todayStr();
