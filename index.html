@@ -666,7 +666,7 @@ if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261221-163842';
+const BUILD = '20261221-164053';
 
 const GIG_PEOPLE = ['Julia', 'Joris', 'Ramon'], SOC_PEOPLE = ['Julia', 'Mazen'];
 let PEOPLE = SOC_ONLY ? SOC_PEOPLE : GIG_PEOPLE;               // wer im aktuellen Bereich mitmacht
@@ -1140,7 +1140,7 @@ function forPill(list) {
 
 function renderLogin() {
   document.body.classList.toggle('soc', SOC_ONLY);
-  if (SOC_ONLY) document.querySelector('.login-card .gig').textContent = 'SOCIAL';
+  if (SOC_ONLY) { document.querySelector('.login-card .gig').textContent = 'SOCIAL'; $('#peoplePick').style.cssText = 'grid-template-columns:minmax(0,220px);justify-content:center'; }
   $('#peoplePick').innerHTML = LOGIN_PEOPLE.map(p => {
     const n = data.tasks.filter(t => isFor(t, p) && t.status !== 'done' && !t.dones.includes(p)).length;
     return `<button class="person-btn" data-p="${p}" data-login="${p}">${avatar(p)}<strong>${p}</strong><small>${SOC_ONLY ? 'Social Media' : n + ' offen'}</small></button>`;
