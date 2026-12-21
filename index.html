@@ -25,6 +25,7 @@
   --ramon:#38bdf8; --ramon-2:#0ea5e9;
   --joris:#4ade80; --joris-2:#22c55e;
   --julia:#f472b6; --julia-2:#ec4899;
+  --mazen:#fbbf24; --mazen-2:#f59e0b;
   --p1:#4ade80; --p2:#facc15; --p3:#f43f5e;
   --ok:#4ade80;
   --doing:#a78bfa;
@@ -45,9 +46,85 @@ button{cursor:pointer;touch-action:manipulation}
 [data-p="Ramon"]{--c:var(--ramon);--c2:var(--ramon-2)}
 [data-p="Joris"]{--c:var(--joris);--c2:var(--joris-2)}
 [data-p="Julia"]{--c:var(--julia);--c2:var(--julia-2)}
+[data-p="Mazen"]{--c:var(--mazen);--c2:var(--mazen-2)}
 [data-p="none"]{--c:#8b85b5;--c2:#5b557f}
 .avatar{position:relative;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));color:#0c0a1d;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none;width:26px;height:26px;font-size:12px}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+
+/* ---------- Bereiche & Social Media ---------- */
+body.soc .gig{background:linear-gradient(135deg,#06b6d4,#8b5cf6 55%,#ec4899)}
+.spaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.space-btn{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:26px;padding:26px 22px 22px;min-height:230px;text-align:left;display:flex;flex-direction:column;gap:10px;color:var(--text);
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--surface);box-shadow:0 20px 40px -28px rgba(0,0,0,.9);transition:transform .15s,border-color .15s}
+.space-btn:active{transform:scale(.98)}
+.space-btn::before{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;border-radius:50%;background:var(--glow);opacity:.22;filter:blur(30px);pointer-events:none}
+.space-btn.gigsp{--glow:linear-gradient(135deg,#a855f7,#ec4899,#f97316)}
+.space-btn.socsp{--glow:linear-gradient(135deg,#06b6d4,#8b5cf6,#ec4899)}
+.space-btn .faces{display:flex;margin-bottom:auto}
+.space-btn .faces .avatar{width:58px;height:58px;font-size:24px;box-shadow:0 0 0 3px var(--surface)}
+.space-btn .faces .avatar+.avatar{margin-left:-14px}
+.space-btn h3{margin:0;font-size:26px;font-weight:900;letter-spacing:-.02em}
+.space-btn p{margin:0;color:var(--muted);font-size:14px}
+.space-btn .go{position:absolute;right:20px;top:22px;color:var(--muted);font-weight:700;font-size:13px}
+.space-btn .tagline{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px;color:#fff;background:var(--glow);width:max-content}
+@media (max-width:640px){ .spaces{grid-template-columns:minmax(0,1fr)} .space-btn{min-height:180px} }
+.cal-bar.postev{background:linear-gradient(90deg,#d9ff3f,#ffe600 55%,#ff9500);color:#111;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 12px rgba(217,255,63,.55);animation:postglow 1.6s ease-in-out infinite}
+.cal-bar.postev.done{animation:none;opacity:.5;box-shadow:none;filter:saturate(.4)}
+@keyframes postglow{50%{box-shadow:inset 0 0 0 1.5px #fff,0 0 20px rgba(255,230,0,.9)}}
+@media (prefers-reduced-motion:reduce){.cal-bar.postev{animation:none}}
+.ev.postrow{border-color:#d9ff3f;background:linear-gradient(90deg,rgba(217,255,63,.16),rgba(255,149,0,.07)),var(--surface)}
+.ev.postrow.done{border-color:var(--border);opacity:.65}
+.ev .ev-bar.post{background:linear-gradient(180deg,#d9ff3f,#ff9500)}
+.ev.postrow .time b{display:block;color:#e8ff5a}
+.ev .what span .st{margin-top:2px}
+.ev-tag.late{background:rgba(244,63,94,.18);color:#fda4af;margin-left:6px}
+.post-legend{color:#e8ff5a}
+.ev-tag.soctag{background:color-mix(in srgb,#22d3ee 18%,transparent);color:#67e8f9}
+.ev-tag.gigtag{background:color-mix(in srgb,#f472b6 18%,transparent);color:#f9a8d4}
+.cal-bar.gigev{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 4px,transparent 4px 9px)!important}
+.gig-note{margin:0 22px 4px;color:var(--muted);font-size:13px}
+.invite-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed var(--border);border-radius:16px;padding:12px 14px;margin-bottom:22px;color:var(--muted);font-size:14px}
+.invite-row .btn{margin-left:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip b{font-weight:800;opacity:.7}
+.ct-list{display:flex;flex-direction:column;gap:10px}
+.ct{display:flex;gap:12px;align-items:stretch;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:14px;color:var(--text);width:100%}
+.ct .plat{flex:none;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--surface-2)}
+.pico{width:30px;height:30px;object-fit:contain;display:block}
+.pico.sm{width:18px;height:18px;display:inline-block;vertical-align:-3px;margin-right:2px}
+.pick .emo .pico{width:26px;height:26px;margin:0 auto}
+.ct .body{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.ct .body b{font-size:16px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.st{display:inline-flex;align-items:center;gap:5px;height:24px;border-radius:999px;padding:0 10px;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc)}
+.pick.wrap{flex-wrap:wrap}
+.pick .opt{border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--muted)}
+.pick .opt.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.files{display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--surface-2)}
+.file .fi{font-size:22px}
+.file .fn{flex:1;min-width:0}
+.file .fn b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .fn small{color:var(--muted);font-size:12px}
+.file button{border:0;background:none;color:var(--muted);font-weight:700;font-size:13px;padding:6px}
+.file button.open{color:var(--text)}
+.up-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--border);border-radius:14px;padding:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.up-btn.busy{pointer-events:none;opacity:.7}
+.idea-new{display:flex;gap:10px;align-items:flex-end;margin-bottom:18px}
+.idea-new textarea{flex:1;min-height:52px;max-height:160px;resize:vertical;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:14px;font-size:16px}
+.board{columns:2 220px;column-gap:12px}
+.note{break-inside:avoid;margin:0 0 12px;display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:14px 14px 10px;color:#1a1530;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c));box-shadow:0 12px 24px -18px rgba(0,0,0,.9);transform:rotate(var(--r,0deg))}
+.note p{margin:0 0 10px;font-size:15px;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.note .nf{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;opacity:.8}
+.note .nf .avatar{width:20px;height:20px;font-size:10px;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.note .like{margin-left:auto;border:0;background:rgba(255,255,255,.45);border-radius:999px;padding:3px 9px;font-weight:800;font-size:12px;color:#1a1530}
+.note .like.on{background:#1a1530;color:#fff}
+.note .moved{display:inline-block;font-size:11px;font-weight:800;background:rgba(26,21,48,.12);border-radius:6px;padding:1px 6px;margin-bottom:8px}
 
 /* ---------- Titel ---------- */
 .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -508,15 +585,24 @@ canvas#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-event
 <section id="app" class="hidden">
   <header>
     <div class="bar">
-      <button class="brand brand-btn" data-go="dash" title="Zum Dashboard"><h1>Julias Mitarbeiter Express</h1><span class="dash">–</span><span class="gig">GIG</span></button>
+      <button class="brand brand-btn" id="brandBtn" data-go="dash" title="Zum Start"><h1>Julias Mitarbeiter Express</h1><span class="dash">–</span><span class="gig" id="brandTag">GIG</span></button>
       <button class="me-btn" id="meBtn" title="Person wechseln"></button>
     </div>
   </header>
 
   <div class="stale hidden" id="stale"></div>
   <main>
+    <!-- Bereich wählen (nur Julia) -->
+    <div id="homeView" class="hidden"></div>
+
+    <!-- Social Media -->
+    <div id="socView" class="hidden"></div>
+    <div id="planView" class="hidden"></div>
+    <div id="ideasView" class="hidden"></div>
+
     <!-- Dashboard -->
     <div id="dashView">
+      <button class="back hidden" id="gigBack" data-go="home">← Bereiche</button>
       <div class="hello"><h2 id="helloTitle"></h2><p id="dashSub"></p></div>
       <!-- Werbeleiste: statisch (wird von render() nicht neu gebaut, damit das Video nicht neu startet) -->
       <div class="ad-strip" aria-label="Anzeige: Chefin-T-Shirt">
@@ -564,21 +650,36 @@ canvas#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-event
 
 <script>
 try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; }
-function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }
-function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+// Social-Media-Link (#s=…, nur Julia & Mazen): eigener Speicher, sieht nichts von GIG. Auf dem Gerät komplett getrennt abgelegt.
+const SOC_ONLY = (() => { const h = new URLSearchParams(location.hash.slice(1)); if (h.get('k')) return false; if (h.get('s')) return true;
+  try { return !localStorage.getItem('todo.key') && !!localStorage.getItem('soc1.todo.key'); } catch { return false; } })();
+const LS = SOC_ONLY ? 'soc1.' : '';
+function load(k, d) { try { const v = localStorage.getItem(LS + k); return v ? JSON.parse(v) : d; } catch { return d; } }
+function save(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch {} }
 
 /* ===================== Konfiguration ===================== */
 // Gemeinsamer Speicher: textdb.dev (kostenlos, ohne Konto).
 // Der geheime Schlüssel steht NICHT im Code, sondern nur im Einladungslink (…/#k=SCHLÜSSEL).
 // Ohne diesen Link kommt niemand an die Aufgaben. Einmal geöffnet, merkt sich der Browser den Schlüssel.
-const hashKey = new URLSearchParams(location.hash.slice(1)).get('k');
+const hashKey = new URLSearchParams(location.hash.slice(1)).get(SOC_ONLY ? 's' : 'k');
 if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261220-194645';
+const BUILD = '20261221-163842';
 
-const PEOPLE = ['Julia', 'Joris', 'Ramon'];
+const GIG_PEOPLE = ['Julia', 'Joris', 'Ramon'], SOC_PEOPLE = ['Julia', 'Mazen'];
+let PEOPLE = SOC_ONLY ? SOC_PEOPLE : GIG_PEOPLE;               // wer im aktuellen Bereich mitmacht
+const LOGIN_PEOPLE = SOC_ONLY ? ['Mazen'] : GIG_PEOPLE;
+const socAccess = p => SOC_ONLY || p === 'Julia' || p === 'Ramon'; // wer den Bereich Social Media sieht (Joris nur GIG)
+let space = SOC_ONLY ? 'soc' : 'gig';
+let DATA_URL = STORE_URL, CK = 'todo.cache', DK = 'todo.dirty';
+let SOC_KEY = SOC_ONLY ? STORE_KEY : null, SOC_URL = SOC_ONLY ? STORE_URL : null;
+// Social-Schlüssel wird aus dem GIG-Schlüssel abgeleitet (Einbahnstraße: aus Mazens Link kommt man nicht an GIG)
+if (!SOC_ONLY && STORE_KEY) crypto.subtle.digest('SHA-256', new TextEncoder().encode(STORE_KEY + '|social-media')).then(b => {
+  SOC_KEY = 'rjj-soc-' + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 40);
+  SOC_URL = 'https://textdb.dev/api/data/' + SOC_KEY; pushMirror(); syncSocPhotos(); loadSocMirror();
+});
 const PRIOS = {
   1: { label: 'Nicht so wichtig', emo: '🌱' },
   2: { label: 'Wichtig', emo: '⚡' },
@@ -589,7 +690,8 @@ const PRIOS = {
 let me = load('todo.me', null);
 let data = load('todo.cache', { tasks: [], activity: [], rev: 0 });
 let tab = load('todo.tab', 'open');
-let view = 'dash'; // Start immer auf dem Dashboard
+let view = !SOC_ONLY && socAccess(me) ? 'home' : 'dash'; // Start: Julia wählt den Bereich, sonst Dashboard
+let paused = false;
 let lastRaw = null;
 let openDetailId = null;
 
@@ -609,6 +711,9 @@ function setSync(s) {
 
 function normalize(d) {
   d.tasks ||= []; d.activity ||= []; d.events ||= []; d.rev ||= 0; d.tomb ||= {};
+  if (d.content || d.ideas || space === 'soc') { d.content ||= []; d.ideas ||= []; }
+  (d.content || []).forEach(c => { if (!Array.isArray(c.files)) c.files = []; });
+  (d.ideas || []).forEach(i => { if (!i.likes || typeof i.likes !== 'object') i.likes = {}; });
   // Teilnehmer eines Termins (ältere Termine: nur wer ihn eingetragen hat)
   d.events.forEach(e => {
     if (!Array.isArray(e.people) || !e.people.length) e.people = [e.createdBy];
@@ -626,16 +731,16 @@ function normalize(d) {
   return d;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const hasContent = d => !!(d && ((d.tasks && d.tasks.length) || (d.events && d.events.length) || (d.activity && d.activity.length)));
+const hasContent = d => !!(d && ['tasks', 'events', 'activity', 'content', 'ideas'].some(k => d[k] && d[k].length));
 const clone = o => JSON.parse(JSON.stringify(o));
-async function fetchRemote() {
-  const r = await fetch(STORE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+async function fetchRemote(url = DATA_URL) {
+  const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const txt = await r.text();
   return normalize(txt.trim() ? JSON.parse(txt) : {});        // kaputtes JSON → Fehler → nichts wird überschrieben
 }
-async function pushRemote(d) {
-  const r = await fetch(STORE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) });
+async function pushRemote(d, url = DATA_URL) {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
 }
 
@@ -651,10 +756,10 @@ async function pushRemote(d) {
    • Erst wenn der Server eine Änderung nachweislich enthält, gilt sie als erledigt.
    • Konflikte: pro Eintrag gewinnt die neuere Änderung; Kommentare werden zusammengeführt.
    ===================================================================== */
-const KINDS = ['tasks', 'events'];
-let dirty = load('todo.dirty', null) || { tasks: {}, events: {}, tomb: {}, activity: {} };
-dirty.watch ||= {};                                         // frisch Gespeichertes noch 60 s beobachten
-const saveDirty = () => save('todo.dirty', dirty);
+const KINDS = ['tasks', 'events', 'content', 'ideas'];
+const fixDirty = d => { d ||= {}; for (const k of [...KINDS, 'tomb', 'activity', 'watch']) d[k] ||= {}; return d; }; // watch: frisch Gespeichertes noch 60 s beobachten
+let dirty = fixDirty(load('todo.dirty', null));
+const saveDirty = () => save(DK, dirty);
 const dirtyCount = () => KINDS.reduce((n, k) => n + Object.keys(dirty[k]).length, 0) + Object.keys(dirty.tomb).length + Object.keys(dirty.activity).length;
 const cKey = c => `${c.who}|${c.at}|${c.text}`;
 
@@ -688,6 +793,7 @@ function overlay(R) {
   M.tomb = { ...(M.tomb || {}) };
   for (const [id, at] of Object.entries(dirty.tomb)) M.tomb[id] = Math.max(M.tomb[id] || 0, at);
   for (const k of KINDS) {
+    M[k] ||= [];
     for (const ent of Object.values(dirty[k])) {
       const i = M[k].findIndex(x => x.id === ent.id), cur = M[k][i];
       if (!cur) M[k].push(clone(ent));
@@ -705,10 +811,10 @@ function overlay(R) {
 // was der Server nachweislich enthält, ist erledigt
 function confirmSaved(C) {
   for (const k of KINDS) for (const [id, ent] of Object.entries(dirty[k])) {
-    const cur = C[k].find(x => x.id === id);
+    const cur = (C[k] || []).find(x => x.id === id);
     if (contains(cur, ent) || (C.tomb && C.tomb[id] >= (ent.updatedAt || 0))) { dirty.watch[k + ':' + id] = { k, ent, until: Date.now() + 60000 }; delete dirty[k][id]; }
   }
-  for (const [id, at] of Object.entries(dirty.tomb)) if ((C.tomb && C.tomb[id] >= at) || !KINDS.some(k => C[k].some(x => x.id === id))) { dirty.watch['tomb:' + id] = { k: 'tomb', id, at, until: Date.now() + 60000 }; delete dirty.tomb[id]; }
+  for (const [id, at] of Object.entries(dirty.tomb)) if ((C.tomb && C.tomb[id] >= at) || !KINDS.some(k => (C[k] || []).some(x => x.id === id))) { dirty.watch['tomb:' + id] = { k: 'tomb', id, at, until: Date.now() + 60000 }; delete dirty.tomb[id]; }
   for (const id of Object.keys(dirty.activity)) if (C.activity.some(a => a.id === id) || dirty.activity[id].at < Date.now() - 3 * 864e5) delete dirty.activity[id];
   saveDirty();
 }
@@ -719,10 +825,10 @@ function rewatch(R) {
   for (const [key, w] of Object.entries(dirty.watch)) {
     if (w.until < now) { delete dirty.watch[key]; continue; }
     if (w.k === 'tomb') {
-      if (!(R.tomb && R.tomb[w.id] >= w.at) && KINDS.some(k => R[k].some(x => x.id === w.id && (x.updatedAt || 0) <= w.at))) dirty.tomb[w.id] = w.at;
+      if (!(R.tomb && R.tomb[w.id] >= w.at) && KINDS.some(k => (R[k] || []).some(x => x.id === w.id && (x.updatedAt || 0) <= w.at))) dirty.tomb[w.id] = w.at;
       continue;
     }
-    const cur = R[w.k].find(x => x.id === w.ent.id);
+    const cur = (R[w.k] || []).find(x => x.id === w.ent.id);
     const deleted = R.tomb && R.tomb[w.ent.id] >= (w.ent.updatedAt || 0);
     const mine = dirty[w.k][w.ent.id];                          // neuere eigene Änderung oder gelöscht → nicht zurückholen
     if (mine && (mine.updatedAt || 0) >= (w.ent.updatedAt || 0) || dirty.tomb[w.ent.id]) continue;
@@ -733,27 +839,32 @@ function rewatch(R) {
 function show(view) {
   const raw = JSON.stringify(view);
   if (raw === lastRaw) return;
-  lastRaw = raw; data = view; save('todo.cache', data); render(); lastChange = Date.now();
+  lastRaw = raw; data = view; save(CK, data); render(); lastChange = Date.now();
+  if (space === 'gig') pushMirror(); else pushSocMirror();
 }
 
 let lastChange = 0;
 let syncing = false, again = false, syncTimer = null, failDelay = 2000, offlineToast = false;
+let spaceGen = 0;                                              // wechselt der Bereich, bricht ein laufender Abgleich ab
 async function sync() {
+  if (paused) return;
   if (syncing) { again = true; return; }
   syncing = true; again = false; clearTimeout(syncTimer);
+  const gen = spaceGen, url = DATA_URL;
+  const live = () => { if (gen !== spaceGen) throw new Error('Bereich gewechselt'); };
   try {
-    const R = await fetchRemote();
+    const R = await fetchRemote(url); live();
     // Schutz: plötzlich leerer Server-Stand, obwohl Daten da waren → Aussetzer, nichts überschreiben
-    if (!hasContent(R) && hasContent(data) && !Object.keys(R.tomb || {}).length) throw new Error('leerer Stand');
+    if (!hasContent(R) && hasContent(data) && (data.rev || 0) > 0 && !Object.keys(R.tomb || {}).length) throw new Error('leerer Stand');
     rewatch(R);
     if (dirtyCount()) {
       setSync('busy');
       const M = overlay(R);
       show(clone(M));                                           // Neues von den anderen sofort zeigen, auch falls Speichern gleich hakt
       M.rev = (R.rev || 0) + 1;
-      await pushRemote(M);
-      await sleep(450);
-      const C = await fetchRemote();
+      await pushRemote(M, url); live();
+      await sleep(450); live();
+      const C = await fetchRemote(url); live();
       confirmSaved(C);
       show(overlay(C));
       if (dirtyCount()) again = true;                           // noch nicht alles bestätigt → gleich nochmal
@@ -762,31 +873,31 @@ async function sync() {
     setSync(''); failDelay = 2000;
     dailyBackup();
   } catch {
+    if (gen !== spaceGen) return;
     setSync('err');
     if (dirtyCount() && !offlineToast) { toast('Kein Netz – deine Änderung ist gemerkt und wird automatisch gespeichert'); offlineToast = true; }
     syncTimer = setTimeout(sync, failDelay); failDelay = Math.min(failDelay * 2, 30000);
   } finally {
-    syncing = false;
-    if (again) syncTimer = setTimeout(sync, 600);
+    if (gen === spaceGen) { syncing = false; if (again) syncTimer = setTimeout(sync, 600); }
   }
 }
 const pull = sync;                                             // (alter Name, wird an mehreren Stellen benutzt)
 
 // Änderung: lokal sofort anwenden, Unterschiede pro Eintrag als „offen" merken, dann abgleichen
 function mutate(fn, activity) {
-  const before = {}; for (const k of KINDS) before[k] = new Map(data[k].map(x => [x.id, JSON.stringify(x)]));
+  const before = {}; for (const k of KINDS) before[k] = new Map((data[k] || []).map(x => [x.id, JSON.stringify(x)]));
   fn(data); if (activity) addActivity(data, activity);
   const now = Date.now();
   for (const k of KINDS) {
     const after = new Set();
-    for (const x of data[k]) {
+    for (const x of data[k] || []) {
       after.add(x.id);
       if (before[k].get(x.id) !== JSON.stringify(x)) { x.updatedAt = Math.max(now, (x.updatedAt || 0) + 1); dirty[k][x.id] = clone(x); }
     }
     for (const id of before[k].keys()) if (!after.has(id)) { dirty.tomb[id] = now; delete dirty[k][id]; }
   }
   for (const a of data.activity) if (a.id && a.at >= now - 5 && !dirty.activity[a.id]) dirty.activity[a.id] = a;
-  saveDirty(); lastRaw = JSON.stringify(data); save('todo.cache', data); render();
+  saveDirty(); lastRaw = JSON.stringify(data); save(CK, data); render();
   sync();
 }
 addEventListener('online', () => { failDelay = 2000; sync(); });
@@ -824,14 +935,15 @@ setTimeout(prepOfflineVideo, 2500);
 // Tägliche Sicherung: je Wochentag ein Speicherplatz → die letzten 7 Tage bleiben erhalten
 let backupTried = false;
 async function dailyBackup() {
-  if (backupTried || !hasContent(data)) return; backupTried = true;
+  if (backupTried || !hasContent(data) || DATA_URL !== STORE_URL) return; backupTried = true;
+  const snap = data;
   const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   if (load('todo.backupDay', null) === today) return;
   const url = STORE_URL + '-backup-' + ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'][d.getDay()];
   try {
     const t = await (await fetch(url + '?t=' + Date.now(), { cache: 'no-store' })).text();
     const old = t.trim() ? JSON.parse(t) : null;
-    if (!old || old.date !== today) await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ date: today, savedAt: Date.now(), by: me, data }) });
+    if (!old || old.date !== today) await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ date: today, savedAt: Date.now(), by: me, data: snap }) });
     save('todo.backupDay', today);
   } catch { backupTried = false; }
 }
@@ -899,6 +1011,16 @@ const pVar = p => `var(--${p.toLowerCase()})`;
 function render() {
   if (!me) { $('#login').classList.remove('hidden'); $('#app').classList.add('hidden'); renderLogin(); return; }
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  document.body.classList.toggle('soc', space === 'soc');
+  $('#meBtn').innerHTML = `<i class="sync-dot ${syncState}"></i>${avatar(me)}<span>${esc(me)} <small>· wechseln</small></span>`;
+  $('#brandTag').textContent = space === 'soc' ? 'SOCIAL' : 'GIG';
+  $('#brandBtn').dataset.go = !SOC_ONLY && socAccess(me) ? 'home' : 'dash';
+  for (const id of ['homeView', 'socView', 'planView', 'ideasView']) $('#' + id).classList.add('hidden');
+  if (space === 'soc') return renderSoc();
+  if (view === 'home') {
+    for (const id of ['dashView', 'todoView', 'calView', 'fab']) $('#' + id).classList.add('hidden');
+    $('#homeView').classList.remove('hidden'); renderHome(); return;
+  }
 
   const open = data.tasks.filter(t => !doneFor(t));
   const mine = open.filter(isMine);
@@ -913,7 +1035,7 @@ function render() {
   $('#calView').classList.toggle('hidden', view !== 'cal');
   $('#fab').classList.toggle('hidden', view !== 'todo');
   $('#fab').setAttribute('aria-label', view === 'cal' ? 'Neuer Termin' : 'Neue Aufgabe');
-  if (view === 'cal') { renderCal(); showAnsage(); }
+  if (view === 'cal') { $('#calView .hello p').textContent = 'Tippe auf einen Tag, um seine Termine zu sehen.'; renderCal(); showAnsage(); }
   if (invitesOpen) drawInvites();
 
   const doingAll = open.filter(t => t.status === 'doing');
@@ -935,6 +1057,7 @@ function render() {
       </div>
     </button>
     ${calTile()}`;
+  $('#gigBack').classList.toggle('hidden', !socAccess(me));
 
   if (view !== 'todo') return;
   $('#helloSub').textContent = mine.length
@@ -1016,9 +1139,11 @@ function forPill(list) {
 }
 
 function renderLogin() {
-  $('#peoplePick').innerHTML = PEOPLE.map(p => {
+  document.body.classList.toggle('soc', SOC_ONLY);
+  if (SOC_ONLY) document.querySelector('.login-card .gig').textContent = 'SOCIAL';
+  $('#peoplePick').innerHTML = LOGIN_PEOPLE.map(p => {
     const n = data.tasks.filter(t => isFor(t, p) && t.status !== 'done' && !t.dones.includes(p)).length;
-    return `<button class="person-btn" data-p="${p}" data-login="${p}">${avatar(p)}<strong>${p}</strong><small>${n} offen</small></button>`;
+    return `<button class="person-btn" data-p="${p}" data-login="${p}">${avatar(p)}<strong>${p}</strong><small>${SOC_ONLY ? 'Social Media' : n + ' offen'}</small></button>`;
   }).join('');
 }
 
@@ -1051,7 +1176,11 @@ function reopen(id) {
 }
 
 /* ===================== Fenster ===================== */
-function closeModal() { $('#modalRoot').innerHTML = ''; openDetailId = null; invitesOpen = false; }
+function closeModal() {
+  const o = $('#modalRoot .overlay');                         // Fenster mit automatischem Speichern (Content, Ideen)
+  if (o && o._beforeClose) { const f = o._beforeClose; o._beforeClose = null; f(); }
+  $('#modalRoot').innerHTML = ''; openDetailId = null; invitesOpen = false;
+}
 
 function openEditor(task, presetAssignee) {
   const isNew = !task;
@@ -1183,7 +1312,7 @@ const nowHM = () => new Date().toTimeString().slice(0, 5);
 const isUpcoming = e => e.endDate > todayStr() || (e.endDate === todayStr() && (!e.start || (e.end || (e.endDate === e.date ? e.start : '23:59')) >= nowHM()));
 const multiDay = e => e.endDate > e.date;
 const evSort = (a, b) => (a.date + (a.start || '00:00')).localeCompare(b.date + (b.start || '00:00'));
-const eventsOn = day => data.events.filter(e => e.date <= day && day <= e.endDate).sort(evSort);
+const eventsOn = day => allEvents().filter(e => e.date <= day && day <= e.endDate).sort(evSort);
 // Zu-/Absagen – wer einen Termin einträgt, ist automatisch dabei
 const answer = (e, p) => p === e.createdBy ? 'yes' : e.rsvp?.[p]?.s || null;
 const invitesFor = p => data.events.filter(e => isUpcoming(e) && e.people.includes(p) && e.createdBy !== p).sort(evSort);
@@ -1202,7 +1331,7 @@ const pinSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stro
 // „Heute steht an“: eigene Termine von heute + eigene To-dos, die heute oder morgen fällig sind
 function todayCard() {
   const t = todayStr(), now = nowHM();
-  const evs = data.events.filter(e => e.date <= t && t <= e.endDate && e.people.includes(me) && answer(e, me) !== 'no').sort(evSort);
+  const evs = allEvents().filter(e => !e.post && e.date <= t && t <= e.endDate && e.people.includes(me) && answer(e, me) !== 'no').sort(evSort);
   const tasks = data.tasks.filter(x => isMine(x) && !doneFor(x) && x.due && [0, 1].includes(dueInfo(x).days))
     .sort((a, b) => dueInfo(a).days - dueInfo(b).days || b.prio - a.prio);
   // Zeit-Spalte: groß der Beginn, klein darunter das Ende
@@ -1262,7 +1391,7 @@ function calTile() {
   const dayLabel = d => d === t ? 'heute' : d === ymd(tmw) ? 'morgen' : fmtDay(d, { weekday: 'short', day: 'numeric', month: 'numeric' });
   // pro Person: nächster Termin, an dem sie teilnimmt
   const rows = PEOPLE.map(p => {
-    const n = data.events.filter(e => isUpcoming(e) && e.people.includes(p) && answer(e, p) !== 'no').sort(evSort)[0];
+    const n = allEvents().filter(e => !e.post && isUpcoming(e) && e.people.includes(p) && answer(e, p) !== 'no').sort(evSort)[0];
     return `<div class="pnext" data-p="${p}">${avatar(p)}<b>${p}</b>${n
       ? `<span class="what">${esc(n.title)}</span><span class="when">${n.date < t ? 'bis ' + dayLabel(n.endDate) : dayLabel(n.date) + (n.start ? ', ' + n.start : '')}</span>`
       : '<span class="none">keine Termine</span>'}</div>`;
@@ -1287,11 +1416,19 @@ function dayTime(e, day) {
   return 'Ganztägig';
 }
 function evRow(e, day) {
+  if (e.post) {
+    const late = !e.done && e.date < todayStr();
+    return `<button class="ev postrow ${e.done ? 'done' : ''}" data-ev="${e.id}">
+      <span class="ev-bar post"></span>
+      <span class="time"><b>📣 Posten</b><small>${e.done ? 'ist online' : 'Deadline'}</small></span>
+      <span class="what"><b>${platIco(e.platform, 'pico sm')} ${esc(e.title)}</b><span>${stPill(e.status)}${late ? '<em class="ev-tag late">überfällig</em>' : ''}</span></span>
+    </button>`;
+  }
   const a = e.people.includes(me) ? answer(e, me) : 'yes';
   return `<button class="ev ${a === 'no' ? 'declined' : ''}" data-ev="${e.id}" data-p="${esc(e.createdBy)}">
     <span class="ev-bar" style="background:${stripes(e.people)}"></span>
     <span class="time">${dayTime(e, day)}</span>
-    <span class="what"><b>${esc(e.title)}</b>${e.location ? `<span>${pinSvg}${esc(e.location)}</span>` : ''}${a === 'no' ? '<em class="ev-tag">abgesagt</em>' : !a ? '<em class="ev-tag">Antwort offen</em>' : ''}</span>
+    <span class="what"><b>${esc(e.title)}</b>${e.location ? `<span>${pinSvg}${esc(e.location)}</span>` : ''}${e.gig ? '<em class="ev-tag gigtag">GIG-Termin</em>' : e.soc ? '<em class="ev-tag soctag">Social Media</em>' : ''}${a === 'no' ? '<em class="ev-tag">abgesagt</em>' : !a ? '<em class="ev-tag">Antwort offen</em>' : ''}</span>
     <span class="who stack">${e.people.map(avatar).join('')}</span>
   </button>`;
 }
@@ -1312,7 +1449,7 @@ function renderCal() {
     if (w === 5 && days[0].getMonth() !== m) break; // 5 Wochen reichen
     const keys = days.map(ymd), wkStart = keys[0], wkEnd = keys[6];
     // Termine dieser Woche: früher Beginn und längere Termine zuerst, damit Balken sauber übereinander liegen
-    const evs = data.events.filter(e => e.date <= wkEnd && e.endDate >= wkStart)
+    const evs = allEvents().filter(e => e.date <= wkEnd && e.endDate >= wkStart)
       .sort((a, b) => a.date.localeCompare(b.date) || b.endDate.localeCompare(a.endDate) || (a.start || '').localeCompare(b.start || ''));
     const laneEnd = [], more = Array(7).fill(0), bars = [];
     for (const e of evs) {
@@ -1323,8 +1460,8 @@ function renderCal() {
       if (lane >= LANES) { for (let c = c1; c <= c2; c++) more[c]++; continue; }
       laneEnd[lane] = c2;
       const cl = e.date < wkStart, cr = e.endDate > wkEnd;
-      bars.push(`<button class="cal-bar ${cl ? 'cl' : ''} ${cr ? 'cr' : ''} ${e.people.includes(me) && answer(e, me) === 'no' ? 'declined' : ''}" data-ev="${e.id}" title="${esc(e.title)}"
-        style="grid-column:${c1 + 1} / ${c2 + 2};grid-row:${lane + 2};background:${barBg(e.people)}">${e.start && !cl ? `<small>${esc(e.start)}</small>` : ''}<span>${esc(e.title)}</span></button>`);
+      bars.push(`<button class="cal-bar ${e.post ? 'postev' + (e.done ? ' done' : '') : roEv(e) ? 'gigev' : ''} ${cl ? 'cl' : ''} ${cr ? 'cr' : ''} ${e.people.includes(me) && answer(e, me) === 'no' ? 'declined' : ''}" data-ev="${e.id}" title="${esc(e.title)}"
+        style="grid-column:${c1 + 1} / ${c2 + 2};grid-row:${lane + 2};${e.post ? '' : 'background:' + barBg(e.people)}">${e.start && !cl ? `<small>${esc(e.start)}</small>` : ''}<span>${e.post ? (e.done ? '✅ ' : '📣 ') : ''}${esc(e.title)}</span></button>`);
     }
     const cells = days.map((d, i) => `<button class="cal-day ${d.getMonth() !== m ? 'out' : ''} ${keys[i] === t ? 'today' : ''} ${keys[i] === calSel ? 'sel' : ''}" data-day="${keys[i]}" style="grid-column:${i + 1}">
         <span class="n">${d.getDate()}</span>${more[i] ? `<span class="cal-more">+${more[i]}</span>` : ''}</button>`).join('');
@@ -1716,7 +1853,7 @@ function parseInvite(raw) {
 
 function openEventEditor(ev) {
   const isNew = !ev;
-  const e = ev ? { ...ev, people: [...ev.people] } : { title: '', date: calSel, endDate: calSel, start: '', end: '', location: '', note: '', people: [me] };
+  const e = ev ? { ...ev, people: [...ev.people] } : { title: '', date: calSel, endDate: calSel, start: '', end: '', location: '', note: '', people: PEOPLE.includes(me) ? [me] : [PEOPLE[0]] };
   $('#modalRoot').innerHTML = `
   <div class="overlay" data-close>
     <form class="modal" id="evEditor" autocomplete="off">
@@ -1846,7 +1983,8 @@ function openEventEditor(ev) {
 
 function openEvent(id) {
   invitesOpen = false;
-  const e = data.events.find(x => x.id === id); if (!e) return;
+  const e = allEvents().find(x => x.id === id); if (!e) return;
+  if (e.post) return void openContent(e.cid);
   const icon = { yes: '✓', no: '✕' };
   const invited = e.people.includes(me) && e.createdBy !== me, mineA = answer(e, me);
   const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.location || '');
@@ -1867,15 +2005,17 @@ function openEvent(id) {
           <button class="rsvp yes ${mineA === 'yes' ? 'on' : ''}" data-rsvp="${e.id}" data-s="yes">✓ Zusagen</button>
           <button class="rsvp no ${mineA === 'no' ? 'on' : ''}" data-rsvp="${e.id}" data-s="no">✕ Absagen</button></div></div>` : ''}
       </div>
+      ${roEv(e) ? `<p class="gig-note">Dieser Termin kommt aus dem ${e.gig ? 'GIG' : 'Social-Media'}-Kalender und kann nur dort geändert werden.</p>` : ''}
       <div class="modal-foot">
-        <button class="btn btn-link" id="ev-del">🗑 Löschen</button>
+        ${roEv(e) ? '' : '<button class="btn btn-link" id="ev-del">🗑 Löschen</button>'}
         <button class="btn" id="ev-ics">📅 Zu Apple Kalender</button>
-        <button class="btn" id="ev-edit">✏️ Bearbeiten</button>
+        ${roEv(e) ? '' : '<button class="btn" id="ev-edit">✏️ Bearbeiten</button>'}
       </div>
     </div>
   </div>`;
-  $('#ev-edit').onclick = () => openEventEditor(e);
   $('#ev-ics').onclick = () => addToCalendar(e);
+  if (roEv(e)) return;
+  $('#ev-edit').onclick = () => openEventEditor(e);
   $('#ev-del').onclick = () => {
     if (!confirm(`Termin „${e.title}“ wirklich löschen?`)) return;
     closeModal();
@@ -1997,7 +2137,7 @@ function confetti() {
 
 /* ===================== Code-Sperre für einzelne Profile =====================
    Sichtschutz gegen versehentliches Wechseln, kein echtes Schloss: die Seite hat keinen Server. */
-const LOCKED = ['Julia', 'Joris', 'Ramon'];                   // alle Profile haben eine Sperre (Code und Face ID)
+const LOCKED = ['Julia', 'Joris', 'Ramon', 'Mazen'];                   // alle Profile haben eine Sperre (Code und Face ID)
 const PIN_LEN = 6;
 const PIN_IDLE = 5 * 60000;                                   // so lange bleibt ein Profil nach dem Weglegen offen
 let pinOpen = false;
@@ -2007,7 +2147,10 @@ async function loadPins() {
   try { const t = await (await fetch(pinsUrl() + '?t=' + Date.now(), { cache: 'no-store' })).text(); pins = t.trim() ? JSON.parse(t) : {}; save('todo.pins', pins); } catch {}
   return pins;
 }
-const pinValid = p => { const u = load('todo.unlock', null); return !LOCKED.includes(p) || (!!u && u.who === p && Date.now() - u.at < PIN_IDLE); };
+// Einmal entsperrt bleibt das Profil auf diesem Gerät offen. Nach Zufall alle 15–30 Tage (≈ 1–2× im Monat) wird nochmal gefragt.
+// Wer auf ein anderes Profil wechselt, braucht immer dessen Code – auch für den Weg zurück.
+const newUnlock = p => { const now = Date.now(); return { who: p, at: now, until: now + (15 + Math.random() * 15) * 864e5 }; };
+const pinValid = p => { const u = load('todo.unlock', null); return !LOCKED.includes(p) || (!!u && u.who === p && Date.now() < (u.until || (u.at || 0) + PIN_IDLE)); };
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const hashPin = async (salt, code) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + code)));
 const hasPin = p => !!(pins && pins[p] && pins[p].len === PIN_LEN);   // alte 4-stellige Codes gelten nicht mehr
@@ -2054,7 +2197,7 @@ const haptic = (() => {
   };
 })();
 // Nur ein noch gültiges Entsperren verlängern, ein abgelaufenes nie wiederbeleben
-const pinSeen = () => { if (me && LOCKED.includes(me) && !pinOpen && pinValid(me)) save('todo.unlock', { who: me, at: Date.now() }); };
+const pinSeen = () => {};                                     // (früher: 5-Minuten-Sperre – jetzt bleibt das Profil offen)
 const faceSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1.5M15 9v1.5M12 9v4h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg>';
 const delSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m16 9-5 6M11 9l5 6"/></svg>';
 const KEY_ABC = ['', '', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'];
@@ -2078,7 +2221,7 @@ function askPin(p, onOk, onCancel, cancelLabel) {
     $$('[data-del]').classList.toggle('hide', !code.length);
   };
   const close = () => { pinOpen = false; removeEventListener('keydown', onKey); el.remove(); };
-  const done = () => { save('todo.unlock', { who: p, at: Date.now() }); close(); onOk(); };
+  const done = () => { save('todo.unlock', newUnlock(p)); close(); onOk(); };
   const bad = msg => {                                          // falsch: rot wackeln, Eingabe sofort wieder frei
     navigator.vibrate?.([30, 40, 30]); dots.classList.remove('bad', 'good'); void dots.offsetWidth; dots.classList.add('bad');
     if (msg) hint.textContent = msg;
@@ -2176,6 +2319,7 @@ function lockIfNeeded() {
 let ansage = null;
 const isMac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints <= 1 && !/iPhone|iPad|iPod|Android|Mobile/.test(navigator.userAgent);   // iPads melden sich auch als Mac, haben aber Touch
 async function checkAnsage() {
+  if (SOC_ONLY) return;                                         // Durchsagen gibt es nur im GIG-Bereich
   try { const t = await (await fetch(STORE_URL + '-ansage?t=' + Date.now(), { cache: 'no-store' })).text(); ansage = t.trim() ? JSON.parse(t) : null; showAnsage(); } catch {}
 }
 // Browser spielen Ton nur nach einem Klick ab: beim ersten Klick auf der Seite einmal still abspielen = freigeschaltet
@@ -2258,11 +2402,342 @@ function codeRain(el, secs, setRaf, head, textAt) {
   return requestAnimationFrame(tick);
 }
 
+/* ===================== Bereiche: GIG / Social Media ===================== */
+// Social Media (Julia & Mazen) hat einen eigenen Speicher: Kalender, Content-Planer, Ideen-Board.
+// Julias GIG-Termine werden als Kopie (nur Titel, Zeit, Ort) dorthin gespiegelt – Mazen sieht sonst nichts von GIG.
+let MIRROR = [];                                                // im Social-Kalender: Julias GIG-Termine
+let SOCMIRROR = load('soc.forgig', []);                         // im GIG-Kalender: Julias Social-Media-Termine
+const allEvents = () => space === 'soc' ? data.events.concat(MIRROR, postEvents()) : data.events.concat(SOCMIRROR);
+// Veröffentlichungstermine aus dem Content-Planer: knallig im Social-Kalender, bis dahin muss der Content fertig sein
+const postEvents = () => (data.content || []).filter(c => c.date).map(c => ({ id: 'post_' + c.id, post: true, cid: c.id, done: c.status === 'online', status: c.status, platform: c.platform,
+  title: c.title, date: c.date, endDate: c.date, start: '', end: '', location: '', people: SOC_PEOPLE, createdBy: 'Julia', rsvp: {} }));
+const roEv = e => !!(e.gig || e.soc);                           // gespiegelt → hier nur ansehen
+function buildSocMirror(evs) {
+  const cut = ymd(new Date(Date.now() - 60 * 864e5));
+  return (evs || []).filter(e => e.people.includes('Julia') && answer(e, 'Julia') !== 'no' && e.endDate >= cut)
+    .map(e => ({ id: 'soc_' + e.id, soc: true, title: e.title, date: e.date, endDate: e.endDate, start: e.start || '', end: e.end || '', location: e.location || '', people: e.people.filter(p => SOC_PEOPLE.includes(p)), createdBy: 'Julia', rsvp: {} }))
+    .sort(evSort);
+}
+let socMirrorBusy = false;
+async function pushSocMirror() {                               // läuft bei allen im Social-Bereich (auch bei Mazen)
+  if (space !== 'soc' || !SOC_URL || socMirrorBusy) return;
+  const list = buildSocMirror(data.events), sig = JSON.stringify(list);
+  if (sig === load('soc.forgigSig', null)) return;
+  socMirrorBusy = true;
+  try { const r = await fetch(SOC_URL + '-forgig', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ at: Date.now(), events: list }) }); if (r.ok) save('soc.forgigSig', sig); }
+  catch {} finally { socMirrorBusy = false; }
+}
+async function loadSocMirror() {
+  if (SOC_ONLY || !SOC_URL) return;
+  try {
+    const t = await (await fetch(SOC_URL + '-forgig?t=' + Date.now(), { cache: 'no-store' })).text();
+    const m = t.trim() ? JSON.parse(t) : { events: [] };
+    const next = (m.events || []).filter(e => e && e.id && e.date).map(e => ({ ...e, soc: true, people: (e.people || ['Julia']).filter(p => SOC_PEOPLE.includes(p)), createdBy: 'Julia', rsvp: {} }));
+    if (JSON.stringify(next) !== JSON.stringify(SOCMIRROR)) { SOCMIRROR = next; save('soc.forgig', SOCMIRROR); if (space === 'gig') { lastRaw = null; render(); } }
+  } catch {}
+}
+function buildMirror(evs) {
+  const cut = ymd(new Date(Date.now() - 60 * 864e5));
+  return (evs || []).filter(e => (e.people || [e.createdBy]).includes('Julia') && answer({ rsvp: {}, ...e, people: e.people || [] }, 'Julia') !== 'no' && (e.endDate || e.date) >= cut)
+    .map(e => ({ id: 'gig_' + e.id, gig: true, title: e.title, date: e.date, endDate: e.endDate || e.date, start: e.start || '', end: e.end || '', location: e.location || '', people: ['Julia'], createdBy: 'Julia', rsvp: {} }))
+    .sort(evSort);
+}
+let mirrorBusy = false;
+async function pushMirror() {                                   // läuft bei allen GIG-Geräten, sobald sich Julias Termine ändern
+  if (SOC_ONLY || !SOC_URL || space !== 'gig' || mirrorBusy) return;
+  const list = buildMirror(data.events), sig = JSON.stringify(list);
+  if (sig === load('soc.mirrorSig', null)) return;
+  mirrorBusy = true;
+  try { const r = await fetch(SOC_URL + '-gig', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ at: Date.now(), events: list }) }); if (r.ok) save('soc.mirrorSig', sig); }
+  catch {} finally { mirrorBusy = false; }
+}
+async function loadMirror() {
+  if (!SOC_ONLY && !MIRROR.length) MIRROR = buildMirror(load('todo.cache', { events: [] }).events);  // sofort aus dem Gerät, dann frisch vom Server
+  if (!SOC_URL) return;
+  try {
+    const t = await (await fetch(SOC_URL + '-gig?t=' + Date.now(), { cache: 'no-store' })).text();
+    const m = t.trim() ? JSON.parse(t) : { events: [] };
+    const next = (m.events || []).filter(e => e && e.id && e.date).map(e => ({ ...e, gig: true, people: ['Julia'], createdBy: 'Julia', rsvp: {} }));
+    if (JSON.stringify(next) !== JSON.stringify(MIRROR)) { MIRROR = next; save('soc.mirror', MIRROR); lastRaw = null; render(); }
+  } catch {}
+}
+if (SOC_ONLY) MIRROR = load('soc.mirror', []);
+// Profilbilder: Julias Bild auch im Social-Speicher, Mazens Bild von dort holen
+async function syncSocPhotos() {
+  if (!SOC_URL) return;
+  try {
+    const t = await (await fetch(SOC_URL + '-fotos?t=' + Date.now(), { cache: 'no-store' })).text();
+    const sp = t.trim() ? JSON.parse(t) : {};
+    let changed = false;
+    for (const p of SOC_PEOPLE) if (sp[p] && sp[p] !== PHOTOS[p] && (SOC_ONLY || p === 'Mazen')) { PHOTOS[p] = sp[p]; changed = true; }
+    if (changed) { save('todo.photos', PHOTOS); lastRaw = null; render(); }
+    if (!SOC_ONLY && PHOTOS.Julia && sp.Julia !== PHOTOS.Julia)
+      await fetch(SOC_URL + '-fotos', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...sp, Julia: PHOTOS.Julia }) });
+  } catch {}
+}
+
+async function enterSpace(sp, v = 'dash') {
+  if (sp === space) { view = v; closeModal(); render(); scrollTo(0, 0); return; }
+  if (sp === 'soc' && !SOC_URL) { toast('Einen Moment …'); return; }
+  for (let i = 0; i < 30 && dirtyCount(); i++) await sleep(100);   // offene Änderungen erst noch speichern
+  paused = true;
+  for (let i = 0; i < 100 && syncing; i++) await sleep(40);     // laufenden Abgleich kurz abwarten (max. 4 s) …
+  spaceGen++; syncing = false; again = false; clearTimeout(syncTimer); // … sonst wird er verworfen
+  space = sp; const soc = sp === 'soc';
+  DATA_URL = soc ? SOC_URL : STORE_URL; CK = soc ? 'soc.cache' : 'todo.cache'; DK = soc ? 'soc.dirty' : 'todo.dirty';
+  PEOPLE = soc ? SOC_PEOPLE : GIG_PEOPLE;
+  data = normalize(load(CK, { tasks: [], activity: [], events: [], rev: 0 }));
+  dirty = fixDirty(load(DK, null));
+  lastRaw = null; failDelay = 2000; paused = false; view = v; history.replaceState(null, '');
+  if (soc) { calSel = todayStr(); MIRROR = buildMirror(load('todo.cache', { events: [] }).events); loadMirror(); syncSocPhotos(); } else loadSocMirror();
+  closeModal(); render(); scrollTo(0, 0); sync();
+}
+
+const faces = list => `<span class="faces">${list.map(avatar).join('')}</span>`;
+function renderHome() {
+  const gigOpen = load('todo.cache', { tasks: [] }).tasks?.length ?? 0;
+  $('#homeView').innerHTML = `
+    <div class="hello"><h2>Hallo ${esc(me)}! 👋</h2><p>Wo möchtest du rein?</p></div>
+    <div class="spaces">
+      <button class="space-btn gigsp" data-go="gigdash"><span class="go">Öffnen →</span>${faces(GIG_PEOPLE)}
+        <span class="tagline">GIG</span><h3>GIG Team</h3><p>To-Dos und Kalender von Julia, Joris und Ramon</p></button>
+      <button class="space-btn socsp" data-go="soc"><span class="go">Öffnen →</span>${faces(SOC_PEOPLE)}
+        <span class="tagline">SOCIAL MEDIA</span><h3>Social Media</h3><p>Kalender, Content-Planer und Ideen von Julia und Mazen</p></button>
+    </div>`;
+}
+
+/* ---------- Social: Dashboard ---------- */
+const STATUSES = [
+  ['idee', '💡 Idee', '#facc15'], ['skript', '✍️ Skript', '#a78bfa'], ['dreh', '🎬 Dreh', '#38bdf8'],
+  ['schnitt', '✂️ Schnitt', '#fb923c'], ['geplant', '📅 Geplant', '#f472b6'], ['online', '✅ Online', '#4ade80']];
+const ST = Object.fromEntries(STATUSES.map(([k, l, c]) => [k, { l, c }]));
+const PLATFORMS = [['instagram', '📸', 'Instagram'], ['tiktok', '🎵', 'TikTok'], ['youtube', '▶️', 'YouTube'], ['linkedin', '💼', 'LinkedIn'], ['andere', '✨', 'Andere']];
+const PL = Object.fromEntries(PLATFORMS.map(([k, e, l]) => [k, { e, l }]));
+const PL_ICONS = ['instagram', 'tiktok', 'youtube', 'linkedin'];   // Logos in assets/platforms/
+const platIco = (k, cls = 'pico') => PL_ICONS.includes(k) ? `<img class="${cls}" src="assets/platforms/${k}.png" alt="${esc(PL[k].l)}">` : esc((PL[k] || PL.andere).e);
+const stPill = k => `<span class="st" style="--sc:${(ST[k] || ST.idee).c}">${esc((ST[k] || ST.idee).l)}</span>`;
+let planFilter = 'alle';
+
+function renderSoc() {
+  const views = { dash: 'socView', cal: 'calView', plan: 'planView', ideas: 'ideasView' };
+  if (!views[view]) view = 'dash';
+  for (const id of ['dashView', 'todoView', 'calView', 'socView', 'planView', 'ideasView']) $('#' + id).classList.toggle('hidden', id !== views[view]);
+  $('#fab').classList.toggle('hidden', view !== 'plan');
+  $('#fab').setAttribute('aria-label', 'Neuer Content');
+  if (view === 'cal') { $('#calView .hello p').innerHTML = 'Tippe auf einen Tag. <b class="post-legend">📣 Leuchtend gelb</b> = Veröffentlichung – bis dahin muss der Content fertig sein.'; renderCal(); if (invitesOpen) drawInvites(); return; }
+  if (view === 'plan') return renderPlan();
+  if (view === 'ideas') return renderIdeas();
+  const t = todayStr();
+  const upcoming = data.content.filter(c => c.status !== 'online' && c.date && c.date >= t).sort((a, b) => a.date.localeCompare(b.date));
+  const counts = STATUSES.map(([k]) => [k, data.content.filter(c => c.status === k).length]).filter(([, n]) => n);
+  const lastIdea = data.ideas.slice().sort((a, b) => b.createdAt - a.createdAt)[0];
+  $('#socView').innerHTML = `
+    ${SOC_ONLY ? '' : '<button class="back" data-go="home">← Bereiche</button>'}
+    <div class="hello"><h2>Social Media ${faces(SOC_PEOPLE)}</h2><p>${upcoming.length ? `Nächster Post: <b style="color:var(--text)">${esc(upcoming[0].title)}</b> · ${esc(shortDay(upcoming[0].date))}` : 'Kalender, Content und Ideen von Julia und Mazen.'}</p></div>
+    <section class="today-card">${todayCard()}</section>
+    <p class="section-label">Bereiche</p>
+    <div class="tiles">
+      ${calTile()}
+      <button class="tile" data-go="plan"><span class="go">Öffnen →</span>
+        <div class="ico">🎬</div>
+        <div><h3>Content-Planer</h3><p>Posts planen, Skripte hochladen</p></div>
+        <div class="nums">${counts.length ? counts.map(([k, n]) => `<div><b>${n}</b><span style="--dc:${ST[k].c}"><i></i>${esc(ST[k].l.split(' ').slice(1).join(' '))}</span></div>`).join('') : '<div><b>0</b><span style="--dc:#888"><i></i>noch nichts geplant</span></div>'}</div>
+      </button>
+      <button class="tile" data-go="ideas"><span class="go">Öffnen →</span>
+        <div class="ico">💡</div>
+        <div><h3>Ideen-Board</h3><p>Alles sammeln, was euch einfällt</p></div>
+        <div class="nums"><div><b>${data.ideas.length}</b><span style="--dc:#facc15"><i></i>Ideen</span></div></div>
+        ${lastIdea ? `<div class="next" data-p="${esc(lastIdea.by)}"><i></i><b>${esc(lastIdea.text.split('\n')[0])}</b></div>` : ''}
+      </button>
+    </div>
+`;
+  // „Heute steht an“ im Social-Bereich: Termine + heute geplante Posts
+  const tc = $('#socView .today-card');
+  const posts = data.content.filter(c => c.date === t && c.status !== 'online');
+  tc.querySelector('.td-sep span').textContent = 'Heute geplante Posts';
+  tc.querySelectorAll('.td-list')[1].innerHTML = posts.length ? posts.map(c => `<button class="td-task" data-ct="${c.id}"><span class="td-check"></span><span class="td-what"><b>${platIco(c.platform, 'pico sm')} ${esc(c.title)}</b></span>${stPill(c.status)}</button>`).join('') : '<p class="td-empty">Heute kein Post geplant ✨</p>';
+}
+
+/* ---------- Social: Content-Planer ---------- */
+function renderPlan() {
+  const list = data.content.filter(c => planFilter === 'alle' || c.status === planFilter)
+    .sort((a, b) => (a.status === 'online') - (b.status === 'online') || (a.date || '9999').localeCompare(b.date || '9999') || b.createdAt - a.createdAt);
+  $('#planView').innerHTML = `
+    <button class="back" data-go="dash">← Social Media</button>
+    <div class="hello" style="display:flex;align-items:flex-end;gap:12px;justify-content:space-between;flex-wrap:wrap"><div><h2>Content-Planer</h2><p>Jede Idee bis zum fertigen Post – mit Skript und Datum.</p></div>
+      <button class="btn btn-primary" data-newct>＋ Neuer Content</button></div>
+    <div class="chips">${[['alle', 'Alle', null], ...STATUSES].map(([k, l]) => `<button class="chip ${planFilter === k ? 'on' : ''}" data-stf="${k}">${esc(l)} <b>${k === 'alle' ? data.content.length : data.content.filter(c => c.status === k).length}</b></button>`).join('')}</div>
+    <div class="ct-list">${list.length ? list.map(c => `<button class="ct" data-ct="${c.id}">
+      <span class="plat">${platIco(c.platform)}</span>
+      <span class="body"><b>${esc(c.title)}</b>
+        <span class="meta">${stPill(c.status)}${c.date ? `<span class="pill due">${calSvg}${esc(shortDay(c.date))}</span>` : ''}${c.files.length ? `<span class="pill">📎 ${c.files.length}</span>` : ''}<span class="pill person" data-p="${esc(c.createdBy)}">${avatar(c.createdBy)}${esc(c.createdBy)}</span></span>
+        ${c.note ? `<small style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.note.split('\n')[0])}</small>` : ''}</span>
+    </button>`).join('') : `<div class="empty"><span class="big">🎬</span><strong>${data.content.length ? 'Hier ist gerade nichts' : 'Noch kein Content geplant'}</strong>Tippe auf „Neuer Content“ oder mach aus einer Idee einen Post.</div>`}</div>`;
+}
+
+const fileIcon = f => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name) ? '📕' : /\.(pages|docx?|odt|rtf|txt)$/i.test(f.name) ? '📝' : /^image\//.test(f.type) ? '🖼️' : /^video\//.test(f.type) ? '🎞️' : '📄';
+const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const PART = 900000, MAX_FILE = 8 * 1048576;
+const readB64 = file => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => bad(r.error); r.readAsDataURL(file); });
+async function uploadFile(file, onp) {
+  const b64 = await readB64(file), id = uid(), parts = Math.max(1, Math.ceil(b64.length / PART));
+  for (let i = 0; i < parts; i++) {
+    const r = await fetch(`${DATA_URL}-file-${id}-${i}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: b64.slice(i * PART, (i + 1) * PART) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    onp((i + 1) / parts);
+  }
+  return { id, name: file.name.slice(0, 140), type: file.type || '', size: file.size, parts, by: me, at: Date.now() };
+}
+async function openFile(f, btn) {
+  const old = btn.textContent; btn.textContent = 'Lädt …'; btn.disabled = true;
+  try {
+    let b64 = '';
+    for (let i = 0; i < f.parts; i++) { const r = await fetch(`${DATA_URL}-file-${f.id}-${i}?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); b64 += (await r.text()).trim(); }
+    const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([u8], { type: f.type || 'application/octet-stream' }));
+    const a = document.createElement('a'); a.href = url; a.download = f.name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) { console.warn(e); toast('Datei konnte nicht geladen werden – bitte nochmal'); }
+  finally { btn.textContent = old; btn.disabled = false; }
+}
+
+function openContent(id, preset) {
+  const ex = id ? data.content.find(c => c.id === id) : null; if (id && !ex) return;
+  const c = ex ? clone(ex) : { title: '', platform: 'instagram', status: 'idee', date: '', note: '', files: [], ...(preset || {}) };
+  $('#modalRoot').innerHTML = `
+  <div class="overlay" data-close>
+    <form class="modal" id="ctEditor" autocomplete="off">
+      <div class="modal-head"><h3>${ex ? 'Content bearbeiten' : 'Neuer Content'}</h3><button type="button" class="x-btn" data-closebtn aria-label="Schließen">${xSvg}</button></div>
+      <div class="modal-body">
+        <div class="field"><label for="c-title">Titel</label><input id="c-title" required maxlength="140" placeholder="z. B. Reel: 3 Tipps für …" value="${esc(c.title)}"></div>
+        <div class="field"><label>Plattform</label><div class="pick" id="c-plat">${PLATFORMS.map(([k, e, l]) => `<button type="button" data-plat="${k}" style="--pc:#c084fc" class="${c.platform === k ? 'on' : ''}"><span class="emo">${platIco(k)}</span>${l}</button>`).join('')}</div></div>
+        <div class="field"><label>Status</label><div class="pick" id="c-st">${STATUSES.map(([k, l, col]) => `<button type="button" data-st="${k}" style="--pc:${col}" class="${c.status === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div></div>
+        <div class="field"><label>Posten am <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label><button type="button" class="tp date" id="c-date">${calSvg}<span></span></button></div>
+        <div class="field"><label for="c-note">Notiz <span style="text-transform:none;letter-spacing:0;font-weight:500">(Hook, Caption, Hashtags …)</span></label><textarea id="c-note" style="min-height:90px" placeholder="Kurz beschreiben, worum es geht">${esc(c.note)}</textarea></div>
+        <div class="field"><label>Skripte & Dateien</label><div class="files" id="c-files"></div>
+          <label class="up-btn" id="c-upbtn" style="margin-top:8px">📎 <span id="c-uptxt">Skript hochladen (PDF, Word, Pages …)</span><input type="file" id="c-up" hidden multiple></label></div>
+      </div>
+      <div class="modal-foot">
+        ${ex ? '<button type="button" class="btn btn-link" id="c-del">🗑 Löschen</button>' : ''}
+        <button type="submit" class="btn btn-primary">${ex ? 'Speichern' : 'Anlegen'}</button>
+      </div>
+    </form>
+  </div>`;
+  const drawDate = () => { $('#c-date span').textContent = c.date ? dateLabel(c.date) : 'Kein Datum'; };
+  const drawFiles = () => {
+    $('#c-files').innerHTML = c.files.map((f, i) => `<div class="file"><span class="fi">${fileIcon(f)}</span><span class="fn"><b>${esc(f.name)}</b><small>${fmtSize(f.size)} · ${esc(f.by || '')}</small></span>
+      <button type="button" class="open" data-fopen="${i}">Öffnen</button><button type="button" data-fdel="${i}" aria-label="Entfernen">✕</button></div>`).join('');
+  };
+  drawDate(); drawFiles();
+  const form = $('#ctEditor');
+  form.addEventListener('click', ev => {
+    const pl = ev.target.closest('[data-plat]'); if (pl) { c.platform = pl.dataset.plat; form.querySelectorAll('[data-plat]').forEach(b => b.classList.toggle('on', b === pl)); return; }
+    const st = ev.target.closest('[data-st]'); if (st) { c.status = st.dataset.st; form.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', b === st)); return; }
+    const fo = ev.target.closest('[data-fopen]'); if (fo) { openFile(c.files[+fo.dataset.fopen], fo); return; }
+    const fd = ev.target.closest('[data-fdel]'); if (fd) { const f = c.files[+fd.dataset.fdel]; if (confirm(`„${f.name}“ entfernen?`)) { c.files.splice(+fd.dataset.fdel, 1); drawFiles(); } return; }
+  });
+  $('#c-date').onclick = () => openDatePicker('Posten am', c.date, v => { c.date = v; drawDate(); }, 'Kein Datum');
+  $('#c-up').onchange = async ev => {
+    const files = [...ev.target.files]; ev.target.value = '';
+    const btn = $('#c-upbtn'), txt = $('#c-uptxt');
+    for (const file of files) {
+      if (file.size > MAX_FILE) { toast(`„${file.name}“ ist zu groß (max. 8 MB)`); continue; }
+      btn.classList.add('busy');
+      try { const f = await uploadFile(file, p => { if ($('#c-uptxt')) txt.textContent = `Lädt hoch … ${Math.round(p * 100)} %`; }); c.files.push(f); if ($('#c-files')) drawFiles(); }
+      catch (e) { console.warn(e); toast('Hochladen hat nicht geklappt – bitte nochmal'); }
+    }
+    btn.classList.remove('busy'); txt.textContent = 'Skript hochladen (PDF, Word, Pages …)';
+    if (files.length && c.files.length) toast('Hochgeladen ✓ – zum Behalten noch speichern');
+  };
+  // Speichern: per Knopf oder automatisch, sobald man das Fenster verlässt (daneben tippen, ✕, Esc)
+  const collect = () => ({ title: $('#c-title').value.trim(), platform: c.platform, status: c.status, date: c.date || '', note: $('#c-note').value.trim(), files: c.files });
+  const pick = x => JSON.stringify({ title: x.title, platform: x.platform, status: x.status, date: x.date || '', note: x.note || '', files: x.files || [] });
+  const store = patch => {
+    if (!patch.title) { if (!ex && (patch.note || patch.files.length)) toast('Ohne Titel nicht gespeichert'); return; }
+    if (ex) { if (pick(patch) === pick(ex)) return;
+      mutate(d => { const x = d.content.find(x => x.id === ex.id); if (x) Object.assign(x, patch); }, `hat „${patch.title}“ im Content-Planer geändert`); toast('Gespeichert ✓'); }
+    else { const n = { id: uid(), ...patch, createdBy: me, createdAt: Date.now(), fromIdea: preset?.fromIdea || null };
+      mutate(d => { d.content.push(n); if (n.fromIdea) { const i = d.ideas.find(x => x.id === n.fromIdea); if (i) i.planned = n.id; } }, `hat „${patch.title}“ im Content-Planer angelegt`); toast('Angelegt 🎬'); }
+  };
+  const ov = $('#modalRoot .overlay'); ov._beforeClose = () => store(collect());
+  form.onsubmit = ev => { ev.preventDefault(); if (!$('#c-title').value.trim()) return void $('#c-title').reportValidity(); closeModal(); };
+  $('#c-del')?.addEventListener('click', () => {
+    if (!confirm(`„${ex.title}“ wirklich löschen?`)) return;
+    ov._beforeClose = null; closeModal(); mutate(d => { d.content = d.content.filter(x => x.id !== ex.id); }, `hat „${ex.title}“ gelöscht`); toast('Gelöscht');
+  });
+  if (!ex) setTimeout(() => $('#c-title')?.focus(), 60);
+}
+
+/* ---------- Social: Ideen-Board ---------- */
+function renderIdeas() {
+  const list = data.ideas.slice().sort((a, b) => b.createdAt - a.createdAt);
+  const tilt = id => ((parseInt(id.slice(-3), 36) || 0) % 5 - 2) * 0.6;
+  const draft = $('#idea-text')?.value || '';
+  const focused = document.activeElement?.id === 'idea-text';
+  $('#ideasView').innerHTML = `
+    <button class="back" data-go="dash">← Social Media</button>
+    <div class="hello"><h2>Ideen-Board</h2><p>Einfach reinschreiben – alles wird gesammelt. Gute Ideen mit einem Tipp in den Planer schieben.</p></div>
+    <form class="idea-new" id="ideaForm"><textarea id="idea-text" maxlength="1000" placeholder="Neue Idee …"></textarea><button class="btn btn-primary" type="submit">＋ Rein damit</button></form>
+    <div class="board">${list.length ? list.map(i => { const n = Object.keys(i.likes).length, on = !!i.likes[me];
+      return `<div class="note" role="button" tabindex="0" data-idea="${i.id}" data-p="${esc(i.by)}" style="--r:${tilt(i.id)}deg">
+        ${i.planned ? '<span class="moved">🎬 im Planer</span>' : ''}<p>${esc(i.text)}</p>
+        <div class="nf">${avatar(i.by)}<span>${esc(i.by)} · ${ago(i.createdAt)}</span><button class="like ${on ? 'on' : ''}" data-like="${i.id}" aria-label="Gefällt mir">❤ ${n || ''}</button></div></div>`; }).join('')
+      : '<div class="empty" style="column-span:all"><span class="big">💡</span><strong>Noch keine Ideen</strong>Schreib oben die erste rein.</div>'}</div>`;
+  const ta = $('#idea-text'); ta.value = draft; if (focused) { ta.focus(); ta.setSelectionRange(draft.length, draft.length); }
+  ta.onkeydown = ev => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) $('#ideaForm').requestSubmit(); };
+  $('#ideaForm').onsubmit = ev => {
+    ev.preventDefault(); const text = ta.value.trim(); if (!text) return; ta.value = '';
+    mutate(d => d.ideas.push({ id: uid(), text, by: me, createdAt: Date.now(), likes: {} }), 'hat eine neue Idee aufgeschrieben 💡');
+    toast('Idee gespeichert 💡');
+  };
+}
+function openIdea(id) {
+  const i = data.ideas.find(x => x.id === id); if (!i) return;
+  $('#modalRoot').innerHTML = `
+  <div class="overlay" data-close>
+    <form class="modal" id="ideaEd" data-p="${esc(i.by)}" style="border-top:4px solid var(--c)">
+      <div class="modal-head"><h3>Idee von ${esc(i.by)}</h3><button type="button" class="x-btn" data-closebtn aria-label="Schließen">${xSvg}</button></div>
+      <div class="modal-body"><div class="field"><textarea id="i-text" maxlength="1000" style="min-height:120px">${esc(i.text)}</textarea></div>
+        ${i.planned ? '<p style="color:var(--muted);font-size:13px;margin:0">🎬 Ist schon im Content-Planer.</p>' : ''}</div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-link" id="i-del">🗑 Löschen</button>
+        ${i.planned ? '' : '<button type="button" class="btn" id="i-plan">🎬 In den Planer</button>'}
+        <button type="submit" class="btn btn-primary">Speichern</button>
+      </div>
+    </form>
+  </div>`;
+  const saveText = () => { const text = $('#i-text').value.trim(); if (!text || text === i.text) return;
+    mutate(d => { const x = d.ideas.find(x => x.id === id); if (x) x.text = text; }); toast('Gespeichert ✓'); };
+  const ov = $('#modalRoot .overlay'); ov._beforeClose = saveText;   // auch beim Verlassen speichern
+  $('#ideaEd').onsubmit = ev => { ev.preventDefault(); closeModal(); };
+  $('#i-del').onclick = () => { if (!confirm('Idee wirklich löschen?')) return; ov._beforeClose = null; closeModal(); mutate(d => { d.ideas = d.ideas.filter(x => x.id !== id); }); toast('Gelöscht'); };
+  $('#i-plan')?.addEventListener('click', () => {
+    saveText(); ov._beforeClose = null;
+    const [first, ...rest] = $('#i-text').value.trim().split('\n');
+    openContent(null, { title: first.slice(0, 140), note: rest.join('\n').trim(), status: 'idee', fromIdea: id });
+  });
+}
+
+document.addEventListener('click', e => {
+  const el = e.target;
+  if (el.closest('.modal, .sheet-back')) return;
+  const lk = el.closest('[data-like]'); if (lk) { const id = lk.dataset.like;
+    mutate(d => { const x = d.ideas.find(x => x.id === id); if (!x) return; if (x.likes[me]) delete x.likes[me]; else x.likes[me] = Date.now(); }); return; }
+  const id = el.closest('[data-idea]'); if (id) { openIdea(id.dataset.idea); return; }
+  const ct = el.closest('[data-ct]'); if (ct) { openContent(ct.dataset.ct); return; }
+  if (el.closest('[data-newct]')) { openContent(); return; }
+  const sf = el.closest('[data-stf]'); if (sf) { planFilter = sf.dataset.stf; render(); return; }
+  if (el.closest('[data-copyinv]')) {
+    const link = location.origin + location.pathname + '#s=' + SOC_KEY;
+    (navigator.clipboard?.writeText(link) || Promise.reject()).then(() => toast('Link für Mazen kopiert 🔗')).catch(() => prompt('Link für Mazen:', link));
+  }
+});
+
 /* ===================== Events ===================== */
 document.addEventListener('click', e => {
   const el = e.target;
   const login = el.closest('[data-login]');
-  if (login) { const p = login.dataset.login, enter = () => { me = p; save('todo.me', me); render(); }; if (LOCKED.includes(p) && !pinValid(p)) askPin(p, enter, () => {}, 'Abbrechen'); else enter(); return; }
+  if (login) { const p = login.dataset.login, enter = () => { me = p; save('todo.me', me); view = !SOC_ONLY && socAccess(p) ? 'home' : 'dash'; if (space !== 'gig' && !SOC_ONLY) enterSpace('gig', view); else render(); }; if (LOCKED.includes(p) && !pinValid(p)) askPin(p, enter, () => {}, 'Abbrechen'); else enter(); return; }
   if (el.closest('[data-closebtn]') || el.matches('[data-close]')) { closeModal(); return; }
   const rs = el.closest('[data-rsvp]'); if (rs) { setRsvp(rs.dataset.rsvp, rs.dataset.s); return; }
   if (el.closest('[data-invites]')) { openInvites_(); return; }
@@ -2280,7 +2755,7 @@ document.addEventListener('click', e => {
   const tdT = el.closest('[data-comments-open]'); if (tdT) { openDetail(tdT.dataset.commentsOpen); return; }
   const card = el.closest('.task[data-id]'); if (card) { openDetail(card.dataset.id); return; }
 });
-$('#fab').onclick = () => view === 'cal' ? openEventEditor() : openEditor();
+$('#fab').onclick = () => view === 'cal' ? openEventEditor() : view === 'plan' ? openContent() : view === 'ideas' ? $('#idea-text')?.focus() : openEditor();
 // Zurück-Taste im Browser/Handy führt aufs Dashboard
 /* ===================== Morgen-Nachricht (Web-Push) ===================== */
 // Nur wenn die Seite als App-Symbol auf dem Homescreen liegt (iPhone: iOS 16.4+). Dann erscheint oben „Erlauben“.
@@ -2328,14 +2803,17 @@ async function pushOn(btn) {
 }
 
 function goTo(v) {
+  if (v === 'home') { if (space !== 'gig') return void enterSpace('gig', 'home'); history.replaceState(null, ''); view = 'home'; closeModal(); render(); scrollTo(0, 0); return; }
+  if (v === 'soc') return void enterSpace('soc', 'dash');
+  if (v === 'gigdash') return void enterSpace('gig', 'dash');
   if (v === view) return;
   if (v !== 'dash') history.pushState({ view: v }, '');
   else if (history.state?.view) { history.back(); return; }
   view = v; closeModal(); render(); scrollTo(0, 0);
 }
 let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (view === 'cal') renderCal(); }, 150); });
-addEventListener('popstate', () => { view = history.state?.view || 'dash'; closeModal(); render(); });
-$('#meBtn').onclick = () => { me = null; save('todo.me', null); save('todo.unlock', null); render(); };
+addEventListener('popstate', () => { view = history.state?.view || (view === 'home' ? 'home' : 'dash'); closeModal(); render(); });
+$('#meBtn').onclick = () => { me = null; save('todo.me', null); save('todo.unlock', null); if (space !== 'gig' && !SOC_ONLY) enterSpace('gig', 'dash'); else render(); };
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   const sh = $('.sheet-back'); if (sh) { sh._commit(); return; } // erst die Uhrzeit-Auswahl schließen (Wert übernehmen)
@@ -2351,14 +2829,15 @@ pull();
 // Profilbilder einmal pro Besuch laden
 fetch(STORE_URL + '-fotos?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(txt => {
   if (!txt.trim()) return;
-  PHOTOS = JSON.parse(txt); save('todo.photos', PHOTOS); render();
+  PHOTOS = { ...PHOTOS, ...JSON.parse(txt) }; save('todo.photos', PHOTOS); render(); syncSocPhotos();
 }).catch(() => {});
+if (space === 'soc') loadMirror();
 // Normal alle 5 s nachsehen; eine Minute nach jeder Änderung (eigene oder fremde) alle 1,5 s
-let lastPoll = 0;
+let lastPoll = 0, lastSocPoll = 0;
 setInterval(() => {
   if (document.hidden) return;
   const busy = Object.keys(dirty.watch).length || Date.now() - lastChange < 60000;
-  if (busy || Date.now() - lastPoll >= POLL_MS) { lastPoll = Date.now(); sync(); checkAnsage(); }
+  if (busy || Date.now() - lastPoll >= POLL_MS) { lastPoll = Date.now(); sync(); checkAnsage(); if (space === 'soc') loadMirror(); else if (Date.now() - lastSocPoll > 15000) { lastSocPoll = Date.now(); loadSocMirror(); } }
 }, 1500);
 // sofort aktualisieren, wenn die Seite/App wieder in den Vordergrund kommt (auch als App auf dem iPhone-Homebildschirm)
 const wake = () => { if (document.hidden) return; lockIfNeeded(); failDelay = 2000; sync(); checkAnsage(); checkVersion(); };
