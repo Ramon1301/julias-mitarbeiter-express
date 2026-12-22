@@ -81,6 +81,7 @@ body.soc .gig{background:linear-gradient(135deg,#06b6d4,#8b5cf6 55%,#ec4899)}
 .ev-tag.late{background:rgba(244,63,94,.18);color:#fda4af;margin-left:6px}
 .post-legend{color:#e8ff5a}
 .ev-tag.soctag{background:color-mix(in srgb,#22d3ee 18%,transparent);color:#67e8f9}
+.ev-tag.appletag{background:rgba(203,213,225,.16);color:#e2e8f0}
 .ev-tag.gigtag{background:color-mix(in srgb,#f472b6 18%,transparent);color:#f9a8d4}
 .cal-bar.gigev{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 4px,transparent 4px 9px)!important}
 .gig-note{margin:0 22px 4px;color:var(--muted);font-size:13px}
@@ -722,7 +723,7 @@ if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261222-125407';
+const BUILD = '20261222-131637';
 
 const GIG_PEOPLE = ['Julia', 'Joris', 'Ramon'], SOC_PEOPLE = ['Julia', 'Mazen'];
 let PEOPLE = SOC_ONLY ? SOC_PEOPLE : GIG_PEOPLE;               // wer im aktuellen Bereich mitmacht
@@ -735,7 +736,7 @@ let SOC_KEY = SOC_ONLY ? STORE_KEY : null, SOC_URL = SOC_ONLY ? STORE_URL : null
 // Social-Schlüssel wird aus dem GIG-Schlüssel abgeleitet (Einbahnstraße: aus Mazens Link kommt man nicht an GIG)
 if (!SOC_ONLY && STORE_KEY) crypto.subtle.digest('SHA-256', new TextEncoder().encode(STORE_KEY + '|social-media')).then(b => {
   SOC_KEY = 'rjj-soc-' + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 40);
-  SOC_URL = 'https://textdb.dev/api/data/' + SOC_KEY; pushMirror(); loadPhotos(); loadSocMirror();
+  SOC_URL = 'https://textdb.dev/api/data/' + SOC_KEY; makeCalTokens(); pushMirror(); loadPhotos(); loadSocMirror();
 });
 const PRIOS = {
   1: { label: 'Nicht so wichtig', emo: '🌱' },
@@ -1102,7 +1103,6 @@ function render() {
   if (view === 'cal') { $('#calView .hello p').textContent = 'Tippe auf einen Tag, um seine Termine zu sehen.'; renderCal(); showAnsage(); }
   if (invitesOpen) drawInvites();
 
-  const doingAll = open.filter(t => t.status === 'doing');
   $('#dashSub').textContent = mine.length
     ? `Du hast ${mine.length} offene Aufgabe${mine.length > 1 ? 'n' : ''}${hot ? ` – ${hot}× sehr wichtig 🔥` : '.'}`
     : 'Bei dir ist gerade alles erledigt. ✨';
@@ -1110,20 +1110,18 @@ function render() {
   $('#pushAsk').innerHTML = pushAskHtml();
   // Bereiche – hier können später weitere Kacheln (z. B. Kalender) dazukommen
   $('#tiles').innerHTML = `
-    <button class="tile" data-go="todo">
-      <span class="go">Öffnen →</span>
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15.5l1.5 1.5 3-3"/></svg></div>
-      <div><h3>To-Do-Liste</h3><p>Aufgaben anlegen, annehmen, erledigen</p></div>
-      <div class="nums">
-        <div><b>${open.filter(t => t.status === 'open').length}</b><span style="--dc:#f3f1ff"><i></i>offen</span></div>
-        <div><b>${doingAll.length}</b><span style="--dc:var(--doing)"><i></i>in Bearbeitung</span></div>
-        <div><b>${mine.length}</b><span style="--dc:var(--c)" data-p="${esc(me)}"><i></i>für dich</span></div>
-      </div>
-    </button>
+    ${todoTile()}
     ${calTile()}`;
   $('#gigBack').classList.toggle('hidden', !socAccess(me));
 
   if (view !== 'todo') return;
+  renderTodo();
+}
+
+// To-Do-Liste – gleiche Ansicht für GIG und Social Media (zeigt nur die Aufgaben des aktuellen Bereichs)
+function renderTodo() {
+  const open = data.tasks.filter(t => !doneFor(t)), mine = open.filter(isMine), done = data.tasks.filter(doneFor);
+  const hot = mine.filter(t => t.prio === 3).length;
   $('#helloSub').textContent = mine.length
     ? `Du hast ${mine.length} offene Aufgabe${mine.length > 1 ? 'n' : ''}${hot ? ` – ${hot}× sehr wichtig 🔥` : '.'}`
     : 'Bei dir ist gerade alles erledigt. ✨';
@@ -1181,7 +1179,7 @@ function taskCard(t) {
 // Offen → (Annehmen) → In Bearbeitung → (Fertig) → Erledigt
 // Annehmen: nur wenn die Aufgabe frei ist oder für mich. Fertig: nur wer sie angenommen hat.
 // Bei Aufgaben für mehrere Personen kann jede davon annehmen (auch wenn schon jemand dran ist).
-const canTake = t => t.status !== 'done' && !t.workers.includes(me) && !t.dones.includes(me) && (t.assignees.length ? isFor(t, me) : t.status === 'open');
+const canTake = t => PEOPLE.includes(me) && t.status !== 'done' && !t.workers.includes(me) && !t.dones.includes(me) && (t.assignees.length ? isFor(t, me) : t.status === 'open');
 const canFinish = t => t.workers.includes(me) && !t.dones.includes(me);
 function actionBtn(t) {
   if (canTake(t)) return `<button class="act take" data-advance="${t.id}">🙋 Annehmen</button>`;
@@ -1450,6 +1448,19 @@ function todayCard() {
   go();
 })();
 
+function todoTile() {
+  const open = data.tasks.filter(t => !doneFor(t)), mine = open.filter(isMine), doingAll = open.filter(t => t.status === 'doing');
+  return `<button class="tile" data-go="todo">
+      <span class="go">Öffnen →</span>
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15.5l1.5 1.5 3-3"/></svg></div>
+      <div><h3>To-Do-Liste</h3><p>Aufgaben anlegen, annehmen, erledigen</p></div>
+      <div class="nums">
+        <div><b>${open.filter(t => t.status === 'open').length}</b><span style="--dc:#f3f1ff"><i></i>offen</span></div>
+        <div><b>${doingAll.length}</b><span style="--dc:var(--doing)"><i></i>in Bearbeitung</span></div>
+        <div><b>${mine.length}</b><span style="--dc:var(--c)" data-p="${esc(me)}"><i></i>für dich</span></div>
+      </div>
+    </button>`;
+}
 function calTile() {
   const t = todayStr();
   const tmw = new Date(); tmw.setDate(tmw.getDate() + 1);
@@ -1493,7 +1504,7 @@ function evRow(e, day) {
   return `<button class="ev ${a === 'no' ? 'declined' : ''}" data-ev="${e.id}" data-p="${esc(e.createdBy)}">
     <span class="ev-bar" style="background:${stripes(e.people)}"></span>
     <span class="time">${dayTime(e, day)}</span>
-    <span class="what"><b>${esc(e.title)}</b>${e.location ? `<span>${pinSvg}${esc(e.location)}</span>` : ''}${e.gig ? '<em class="ev-tag gigtag">GIG-Termin</em>' : e.soc ? '<em class="ev-tag soctag">Social Media</em>' : ''}${a === 'no' ? '<em class="ev-tag">abgesagt</em>' : !a ? '<em class="ev-tag">Antwort offen</em>' : ''}</span>
+    <span class="what"><b>${esc(e.title)}</b>${e.location ? `<span>${pinSvg}${esc(e.location)}</span>` : ''}${e.apple ? '<em class="ev-tag appletag">Apple-Kalender</em>' : e.gig ? '<em class="ev-tag gigtag">GIG-Termin</em>' : e.soc ? '<em class="ev-tag soctag">Social Media</em>' : ''}${a === 'no' ? '<em class="ev-tag">abgesagt</em>' : !a ? '<em class="ev-tag">Antwort offen</em>' : ''}</span>
     <span class="who stack">${e.people.map(avatar).join('')}</span>
   </button>`;
 }
@@ -2070,15 +2081,15 @@ function openEvent(id) {
           <button class="rsvp yes ${mineA === 'yes' ? 'on' : ''}" data-rsvp="${e.id}" data-s="yes">✓ Zusagen</button>
           <button class="rsvp no ${mineA === 'no' ? 'on' : ''}" data-rsvp="${e.id}" data-s="no">✕ Absagen</button></div></div>` : ''}
       </div>
-      ${roEv(e) ? `<p class="gig-note">Dieser Termin kommt aus dem ${e.gig ? 'GIG' : 'Social-Media'}-Kalender und kann nur dort geändert werden.</p>` : ''}
+      ${roEv(e) ? `<p class="gig-note">Dieser Termin kommt aus dem ${e.apple ? 'Apple-Kalender von ' + esc(e.createdBy) : e.gig ? 'GIG-Kalender' : 'Social-Media-Kalender'} und kann nur dort geändert werden.</p>` : ''}
       <div class="modal-foot">
         ${roEv(e) ? '' : '<button class="btn btn-link" id="ev-del">🗑 Löschen</button>'}
-        <button class="btn" id="ev-ics">📅 Zu Apple Kalender</button>
+        ${e.apple ? '' : '<button class="btn" id="ev-ics">📅 Zu Apple Kalender</button>'}
         ${roEv(e) ? '' : '<button class="btn" id="ev-edit">✏️ Bearbeiten</button>'}
       </div>
     </div>
   </div>`;
-  $('#ev-ics').onclick = () => addToCalendar(e);
+  if (!e.apple) $('#ev-ics').onclick = () => addToCalendar(e);
   if (roEv(e)) return;
   $('#ev-edit').onclick = () => openEventEditor(e);
   $('#ev-del').onclick = () => {
@@ -2473,13 +2484,97 @@ function codeRain(el, secs, setRaf, head, textAt) {
 /* ===================== Bereiche: GIG / Social Media ===================== */
 // Social Media (Julia & Mazen) hat einen eigenen Speicher: Kalender, Content-Planer, Ideen-Board.
 // Julias GIG-Termine werden als Kopie (nur Titel, Zeit, Ort) dorthin gespiegelt – Mazen sieht sonst nichts von GIG.
+/* ---------- Apple-Kalender ----------
+   Hin:    jede Person hat eine Kalender-Datei (rjj-cal-…), die das iPhone abonniert. Die App schreibt sie bei jeder Änderung neu.
+   Zurück: ein Kurzbefehl auf dem iPhone legt die eigenen Apple-Termine unter rjj-in-… ab; die App zeigt sie nur an.
+   Die Schlüssel sind Einbahnstraßen: aus einem Kalender-Link kommt man weder an GIG noch an Social Media. */
+const CAL_NAME = 'GIG Express', TDB = 'https://textdb.dev/api/data/';
+const calTok = {};
+let calReady = false, socMirrorOk = false, APPLE = load('todo.apple', {}) || {}, SOCPOSTS = load('soc.posts', []) || [];
+const sha40 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 40);
+async function makeCalTokens() {
+  if (!SOC_ONLY) for (const p of GIG_PEOPLE) calTok[p] = await sha40(STORE_KEY + '|kal2|' + p);
+  calTok.Mazen = await sha40(SOC_KEY + '|kal2|Mazen');
+  calReady = true; loadApple();
+}
+if (SOC_ONLY && STORE_KEY) makeCalTokens();
+const calPage = p => new URL('kalender.html', location.href.split(/[?#]/)[0]).href + '#' + p + '.' + calTok[p];
+const applePeople = () => SOC_ONLY ? ['Mazen'] : ALL_PEOPLE;
+// Text vom iPhone lesen: [[E]]Titel[[K]]Kalender[[S]]Beginn[[B]]Ende[[O]]Ort
+function parseApple(p, raw) {
+  const out = [], seen = new Set();
+  const when = t => { const m = String(t).match(/(\d{4})-(\d\d)-(\d\d)[ T]+(\d{1,2}):(\d\d)\s*(.*)/); if (!m) return null; let h = +m[4]; if (/^(pm|nachm)/i.test(m[6]) && h < 12) h += 12; if (/^(am|vorm)/i.test(m[6]) && h === 12) h = 0; return { d: `${m[1]}-${m[2]}-${m[3]}`, t: `${String(h).padStart(2, '0')}:${m[5]}` }; };
+  for (const part of String(raw || '').split('[[E]]').slice(1, 1500)) {
+    const m = part.match(/^([\s\S]*?)\[\[K\]\]([\s\S]*?)\[\[S\]\]([\s\S]*?)\[\[B\]\]([\s\S]*?)\[\[O\]\]([\s\S]*)$/); if (!m) continue;
+    const title = m[1].trim().slice(0, 120) || 'Termin', cal = m[2].trim(), a = when(m[3]), b = when(m[4]) || a; if (!a) continue;
+    if (cal === CAL_NAME || /geburtstag|birthday|feiertag|holiday|schulferien|^privat$/i.test(cal)) continue;   // eigenes Abo, Geburtstage und Feiertage nicht zurückspiegeln
+    let endDate = b.d, start = a.t, end = b.t;
+    const allDay = a.t === '00:00' && (b.t === '23:59' || b.t === '00:00' && b.d > a.d);
+    if (allDay) { start = end = ''; if (b.t === '00:00') { const x = new Date(b.d + 'T12:00:00'); x.setDate(x.getDate() - 1); endDate = ymd(x); } }
+    if (endDate < a.d) endDate = a.d; if (end === start) end = '';
+    const id = 'ap_' + p + '_' + fnv(cal + '|' + title + '|' + a.d + a.t + b.d + b.t); if (seen.has(id)) continue; seen.add(id);
+    out.push({ id, apple: true, title, date: a.d, endDate, start, end, location: m[5].trim().replace(/\s*\n\s*/g, ', ').slice(0, 160), people: [p], createdBy: p, rsvp: {} });
+  }
+  return out.sort(evSort);
+}
+const fnv = t => { let h = 0x811c9dc5; for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
+async function loadApple() {
+  if (!calReady) return;
+  let ch = false;
+  await Promise.all(applePeople().map(async p => { try {
+    const j = await getJson(TDB + 'rjj-in-' + calTok[p]); if (!j) return;                                     // leer = nicht eingerichtet
+    const ev = parseApple(p, j.t); if (JSON.stringify(ev) !== JSON.stringify(APPLE[p]?.ev || null)) { APPLE[p] = { ev, at: Date.now() }; ch = true; }
+  } catch {} }));
+  if (ch) { save('todo.apple', APPLE); if (space === 'gig') pushMirror(); lastRaw = null; render(); }
+}
+// steht derselbe Termin schon in der App (z. B. über „Zu Apple Kalender“), nicht doppelt zeigen
+const appleOf = (p, known) => (APPLE[p]?.ev || []).filter(e => !known.some(k => k.date === e.date && (k.start || '') === e.start && k.title.trim().toLowerCase() === e.title.toLowerCase()));
+function feedText(p, evs, posts) {
+  const q = t => String(t || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, m => '\\' + m), d8 = d => d.replaceAll('-', ''), nx = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return d8(ymd(x)); };
+  const st = t => new Date(t || 0).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', tz = ';TZID=Europe/Berlin:';
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GIG Express//Kalender//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + CAL_NAME, 'X-WR-TIMEZONE:Europe/Berlin', 'X-APPLE-CALENDAR-COLOR:#EC4899', 'REFRESH-INTERVAL;VALUE=DURATION:PT15M', 'X-PUBLISHED-TTL:PT15M',
+    'BEGIN:VTIMEZONE', 'TZID:Europe/Berlin', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE'];
+  for (const e of evs) {
+    let end = e.end, ed = e.endDate || e.date; if (e.start && !end) { end = addMin(e.start, 60); if (end <= e.start) end = '23:59'; }
+    const note = [safeLink(e.link) ? 'Online: ' + safeLink(e.link) : '', e.note || '', e.people.length > 1 ? 'Mit: ' + e.people.filter(x => x !== p).join(', ') : ''].filter(Boolean).join('\n');
+    L.push('BEGIN:VEVENT', `UID:${e.id}@gig-express`, 'DTSTAMP:' + st(e.updatedAt || e.createdAt), 'LAST-MODIFIED:' + st(e.updatedAt || e.createdAt),
+      ...(e.start ? ['DTSTART' + tz + d8(e.date) + 'T' + e.start.replace(':', '') + '00', 'DTEND' + tz + d8(ed) + 'T' + end.replace(':', '') + '00'] : ['DTSTART;VALUE=DATE:' + d8(e.date), 'DTEND;VALUE=DATE:' + nx(ed)]),
+      'SUMMARY:' + q(e.title), ...(e.location ? ['LOCATION:' + q(e.location)] : []), ...(note ? ['DESCRIPTION:' + q(note)] : []), 'STATUS:' + (answer(e, p) ? 'CONFIRMED' : 'TENTATIVE'), 'END:VEVENT');
+  }
+  for (const c of posts) L.push('BEGIN:VEVENT', `UID:post_${c.id}@gig-express`, 'DTSTAMP:' + st(0), 'DTSTART;VALUE=DATE:' + d8(c.date), 'DTEND;VALUE=DATE:' + nx(c.date), 'SUMMARY:' + q('📣 Posten: ' + c.title), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+  L.push('END:VCALENDAR'); return L.map(fold).join('\r\n') + '\r\n';
+}
+const postList = d => (d.content || []).filter(c => c.date && c.status !== 'online').map(c => ({ id: c.id, title: c.title, date: c.date })).sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id));
+let feedBusy = false; const feedSeen = {};
+async function pushFeeds() {                                   // Kalender-Dateien aktuell halten (alle 10 Min. Gegenprobe, falls etwas verloren ging)
+  if (!calReady || feedBusy || dirtyCount() || syncState !== '' || Date.now() - lastOk > 30000) return;
+  feedBusy = true;
+  try {
+    const cut = ymd(new Date(Date.now() - 60 * 864e5)), of = (evs, p) => (evs || []).filter(e => e.people?.includes(p) && answer(e, p) !== 'no' && (e.endDate || e.date) >= cut).sort((a, b) => evSort(a, b) || String(a.id).localeCompare(b.id));
+    const gig = SOC_ONLY ? null : space === 'gig' ? data.events : load('todo.cache', null)?.events, soc = space === 'soc' ? data : null, todo = [];
+    if (gig) { todo.push(['Joris', of(gig, 'Joris'), []], ['Ramon', of(gig, 'Ramon'), []]); if (soc || socMirrorOk) todo.push(['Julia', [...of(gig, 'Julia'), ...(soc ? buildSocMirror(soc.events) : SOCMIRROR)], soc ? postList(soc) : SOCPOSTS]); }
+    if (soc) todo.push(['Mazen', of(soc.events, 'Mazen'), postList(soc)]);
+    for (const [p, evs, posts] of todo) try {
+      const text = feedText(p, evs, posts), url = TDB + 'rjj-cal-' + calTok[p], s = feedSeen[p];
+      if (s && (s.text === text && Date.now() - s.at < 10 * 60000 || s.wait > Date.now())) continue;
+      feedSeen[p] = { ...(s || {}), wait: Date.now() + 60000 };        // klappt es nicht, erst in einer Minute wieder
+      const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) continue;
+      if (await r.text() !== text) await postText(url, text);
+      feedSeen[p] = { text, at: Date.now() };
+    } catch {}
+  } catch {} finally { feedBusy = false; }
+}
+
 let MIRROR = [];                                                // im Social-Kalender: Julias GIG-Termine
 let SOCMIRROR = load('soc.forgig', []);                         // im GIG-Kalender: Julias Social-Media-Termine
-const allEvents = () => space === 'soc' ? data.events.concat(MIRROR, postEvents()) : data.events.concat(SOCMIRROR);
+const allEvents = () => {
+  const own = space === 'soc' ? data.events.concat(MIRROR) : data.events.concat(SOCMIRROR);
+  return space === 'soc' ? own.concat(appleOf('Mazen', own), postEvents()) : own.concat(...GIG_PEOPLE.map(p => appleOf(p, own)));   // Julias Apple-Termine kommen in Social Media über MIRROR
+};
 // Veröffentlichungstermine aus dem Content-Planer: knallig im Social-Kalender, bis dahin muss der Content fertig sein
 const postEvents = () => (data.content || []).filter(c => c.date).map(c => ({ id: 'post_' + c.id, post: true, cid: c.id, done: c.status === 'online', status: c.status, platform: c.platform,
   title: c.title, date: c.date, endDate: c.date, start: '', end: '', location: '', people: SOC_PEOPLE, createdBy: 'Julia', rsvp: {} }));
-const roEv = e => !!(e.gig || e.soc);                           // gespiegelt → hier nur ansehen
+const roEv = e => !!(e.gig || e.soc || e.apple);                           // gespiegelt → hier nur ansehen
 function buildSocMirror(evs) {
   const cut = ymd(new Date(Date.now() - 60 * 864e5));
   return (evs || []).filter(e => e.people.includes('Julia') && answer(e, 'Julia') !== 'no' && e.endDate >= cut)
@@ -2489,10 +2584,10 @@ function buildSocMirror(evs) {
 let socMirrorBusy = false;
 async function pushSocMirror() {                               // läuft bei allen im Social-Bereich (auch bei Mazen)
   if (space !== 'soc' || !SOC_URL || socMirrorBusy) return;
-  const list = buildSocMirror(data.events), sig = JSON.stringify(list);
+  const list = buildSocMirror(data.events), posts = postList(data), sig = JSON.stringify([list, posts]);
   if (sig === load('soc.forgigSig', null)) return;
   socMirrorBusy = true;
-  try { const r = await fetch(SOC_URL + '-forgig', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ at: Date.now(), events: list }) }); if (r.ok) save('soc.forgigSig', sig); }
+  try { const r = await fetch(SOC_URL + '-forgig', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ at: Date.now(), events: list, posts }) }); if (r.ok) save('soc.forgigSig', sig); }
   catch {} finally { socMirrorBusy = false; }
 }
 async function loadSocMirror() {
@@ -2500,14 +2595,15 @@ async function loadSocMirror() {
   try {
     const t = await (await fetch(SOC_URL + '-forgig?t=' + Date.now(), { cache: 'no-store' })).text();
     const m = t.trim() ? JSON.parse(t) : { events: [] };
+    SOCPOSTS = m.posts || []; save('soc.posts', SOCPOSTS); socMirrorOk = true;
     const next = (m.events || []).filter(e => e && e.id && e.date).map(e => ({ ...e, soc: true, people: (e.people || ['Julia']).filter(p => SOC_PEOPLE.includes(p)), createdBy: 'Julia', rsvp: {} }));
     if (JSON.stringify(next) !== JSON.stringify(SOCMIRROR)) { SOCMIRROR = next; save('soc.forgig', SOCMIRROR); if (space === 'gig') { lastRaw = null; render(); } }
   } catch {}
 }
 function buildMirror(evs) {
   const cut = ymd(new Date(Date.now() - 60 * 864e5));
-  return (evs || []).filter(e => (e.people || [e.createdBy]).includes('Julia') && answer({ rsvp: {}, ...e, people: e.people || [] }, 'Julia') !== 'no' && (e.endDate || e.date) >= cut)
-    .map(e => ({ id: 'gig_' + e.id, gig: true, title: e.title, date: e.date, endDate: e.endDate || e.date, start: e.start || '', end: e.end || '', location: e.location || '', people: ['Julia'], createdBy: 'Julia', rsvp: {} }))
+  return (evs || []).concat(appleOf('Julia', (evs || []).concat(SOCMIRROR))).filter(e => (e.people || [e.createdBy]).includes('Julia') && answer({ rsvp: {}, ...e, people: e.people || [] }, 'Julia') !== 'no' && (e.endDate || e.date) >= cut)
+    .map(e => ({ id: 'gig_' + e.id, gig: true, ...(e.apple ? { apple: true } : {}), title: e.title, date: e.date, endDate: e.endDate || e.date, start: e.start || '', end: e.end || '', location: e.location || '', people: ['Julia'], createdBy: 'Julia', rsvp: {} }))
     .sort(evSort);
 }
 let mirrorBusy = false;
@@ -2556,7 +2652,7 @@ function renderHome() {
       <button class="space-btn gigsp" data-go="gigdash"><span class="go">Öffnen →</span>${faces(GIG_PEOPLE)}
         <span class="tagline">GIG</span><h3>GIG Team</h3><p>To-Dos und Kalender von Julia, Joris und Ramon</p></button>
       <button class="space-btn socsp" data-go="soc"><span class="go">Öffnen →</span>${faces(SOC_PEOPLE)}
-        <span class="tagline">SOCIAL MEDIA</span><h3>Social Media</h3><p>Kalender, Content-Planer und Ideen von Julia und Mazen</p></button>
+        <span class="tagline">SOCIAL MEDIA</span><h3>Social Media</h3><p>To-Dos, Kalender, Content und Ideen von Julia und Mazen</p></button>
       ${me === 'Ramon' ? `<button class="space-btn admsp" data-go="admin"><span class="go">Öffnen →</span>${faces(['Ramon'])}
         <span class="tagline">ADMIN</span><h3>Admin</h3><p>Profilbilder, Zugänge, Nachrichten und Einstellungen</p></button>` : ''}
     </div>`;
@@ -2575,11 +2671,12 @@ const stPill = k => `<span class="st" style="--sc:${(ST[k] || ST.idee).c}">${esc
 let planFilter = 'alle';
 
 function renderSoc() {
-  const views = { dash: 'socView', cal: 'calView', plan: 'planView', ideas: 'ideasView' };
+  const views = { dash: 'socView', todo: 'todoView', cal: 'calView', plan: 'planView', ideas: 'ideasView' };
   if (!views[view]) view = 'dash';
   for (const id of ['dashView', 'todoView', 'calView', 'socView', 'planView', 'ideasView']) $('#' + id).classList.toggle('hidden', id !== views[view]);
-  $('#fab').classList.toggle('hidden', view !== 'plan');
-  $('#fab').setAttribute('aria-label', 'Neuer Content');
+  $('#fab').classList.toggle('hidden', view !== 'plan' && view !== 'todo');
+  $('#fab').setAttribute('aria-label', view === 'todo' ? 'Neue Aufgabe' : 'Neuer Content');
+  if (view === 'todo') return renderTodo();
   if (view === 'cal') { $('#calView .hello p').textContent = 'Tippe auf einen Tag, um seine Termine zu sehen.'; renderCal(); if (invitesOpen) drawInvites(); return; }
   if (view === 'plan') return renderPlan();
   if (view === 'ideas') return renderIdeas();
@@ -2589,10 +2686,11 @@ function renderSoc() {
   const lastIdea = data.ideas.slice().sort((a, b) => b.createdAt - a.createdAt)[0];
   $('#socView').innerHTML = `
     ${SOC_ONLY ? '' : '<button class="back" data-go="home">← Bereiche</button>'}
-    <div class="hello"><h2>Social Media ${faces(SOC_PEOPLE)}</h2><p>${upcoming.length ? `Nächster Post: <b style="color:var(--text)">${esc(upcoming[0].title)}</b> · ${esc(shortDay(upcoming[0].date))}` : 'Kalender, Content und Ideen von Julia und Mazen.'}</p></div>
+    <div class="hello"><h2>Social Media ${faces(SOC_PEOPLE)}</h2><p>${upcoming.length ? `Nächster Post: <b style="color:var(--text)">${esc(upcoming[0].title)}</b> · ${esc(shortDay(upcoming[0].date))}` : 'To-Dos, Kalender, Content und Ideen von Julia und Mazen.'}</p></div>
     <section class="today-card">${todayCard()}</section>
     <p class="section-label">Bereiche</p>
     <div class="tiles">
+      ${todoTile()}
       ${calTile()}
       <button class="tile" data-go="plan"><span class="go">Öffnen →</span>
         <div class="ico">🎬</div>
@@ -2610,8 +2708,7 @@ function renderSoc() {
   // „Heute steht an“ im Social-Bereich: Termine + heute geplante Posts
   const tc = $('#socView .today-card');
   const posts = data.content.filter(c => c.date === t && c.status !== 'online');
-  tc.querySelector('.td-sep span').textContent = 'Heute geplante Posts';
-  tc.querySelectorAll('.td-list')[1].innerHTML = posts.length ? posts.map(c => `<button class="td-task" data-ct="${c.id}"><span class="td-check"></span><span class="td-what"><b>${platIco(c.platform, 'pico sm')} ${esc(c.title)}</b></span>${stPill(c.status)}</button>`).join('') : '<p class="td-empty">Heute kein Post geplant ✨</p>';
+  if (posts.length) tc.insertAdjacentHTML('beforeend', '<div class="td-sep"><span>Heute geplante Posts</span></div><div class="td-list">' + posts.map(c => `<button class="td-task" data-ct="${c.id}"><span class="td-check"></span><span class="td-what"><b>${platIco(c.platform, 'pico sm')} ${esc(c.title)}</b></span>${stPill(c.status)}</button>`).join('') + '</div>');
 }
 
 /* ---------- Social: Content-Planer ---------- */
@@ -2790,7 +2887,7 @@ document.addEventListener('click', e => {
 });
 
 /* ===================== Admin (nur Ramon) =====================
-   Einstellungen liegen unter <key>-cfg. Nur der Admin schreibt, alle Geräte fragen sie alle paar Sekunden ab.
+   Einstellungen liegen unter <key>-cfg2. Nur der Admin schreibt, alle Geräte fragen sie alle paar Sekunden ab.
    Mazens Speicher bekommt nur einen gefilterten Auszug (nichts aus GIG). */
 const ALL_PEOPLE = ['Julia', 'Joris', 'Ramon', 'Mazen'];
 const DEF_COLORS = { Julia: '#f472b6', Joris: '#4ade80', Ramon: '#38bdf8', Mazen: '#fbbf24' };
@@ -2831,9 +2928,9 @@ function reloadIfAsked() {                                     // wartet, bis ni
 }
 async function loadCfg() {
   try {
-    const n = await getJson(STORE_URL + '-cfg');
+    const n = await getJson(STORE_URL + '-cfg2');
     // Admin-Gerät: ging ein Speichern unterwegs verloren, den neuesten Stand nochmal ablegen
-    if (me === 'Ramon' && !SOC_ONLY && cfg.at && (n?.at || 0) < cfg.at && Date.now() - cfgWrote > 3000 && Date.now() - cfgWrote < 10 * 60000) { cfgWrote = Date.now(); await postText(STORE_URL + '-cfg', JSON.stringify(cfg)); }
+    if (me === 'Ramon' && !SOC_ONLY && cfg.at && (n?.at || 0) < cfg.at && Date.now() - cfgWrote > 3000 && Date.now() - cfgWrote < 10 * 60000) { cfgWrote = Date.now(); await postText(STORE_URL + '-cfg2', JSON.stringify(cfg)); }
     else applyCfg(n);
   } catch {}
   return cfg;
@@ -2851,12 +2948,12 @@ let cfgQueue = Promise.resolve();
 function changeCfg(fn) {
   const run = async () => {
     if (me !== 'Ramon' || !SOC_URL) throw new Error('kein Admin');
-    const remote = await getJson(STORE_URL + '-cfg');
+    const remote = await getJson(STORE_URL + '-cfg2');
     const base = clone(remote && (remote.at || 0) >= (cfg.at || 0) ? remote : cfg);
     fn(base); base.at = Math.max(Date.now(), (base.at || 0) + 1);
     if (base.reload) save('todo.reload', base.reload);          // das Admin-Gerät selbst lädt nicht neu
-    await postText(SOC_URL + '-cfg', JSON.stringify(cfgForSoc(base)));
-    await postText(STORE_URL + '-cfg', JSON.stringify(base));
+    await postText(SOC_URL + '-cfg2', JSON.stringify(cfgForSoc(base)));
+    await postText(STORE_URL + '-cfg2', JSON.stringify(base));
     cfgWrote = Date.now(); applyCfg(base); return true;
   };
   const p = cfgQueue.then(run);
@@ -2965,7 +3062,7 @@ async function refreshAdmin() {                                // Stände, die n
   try {
     await loadPins();
     try { admSocPins = await getJson(SOC_URL + '-pins') || {}; } catch {}
-    if (cfg.at) try { const sc = await getJson(SOC_URL + '-cfg'); if ((sc?.at || 0) < cfg.at) await postText(SOC_URL + '-cfg', JSON.stringify(cfgForSoc(cfg))); } catch {}   // Mazens Auszug nachziehen
+    if (cfg.at) try { const sc = await getJson(SOC_URL + '-cfg2'); if ((sc?.at || 0) < cfg.at) await postText(SOC_URL + '-cfg2', JSON.stringify(cfgForSoc(cfg))); } catch {}   // Mazens Auszug nachziehen
     if (adminTab === 'nachricht' && cfg.notice) for (const p of cfg.notice.to) try { admOks[p] = await getJson(storeOf(p) + '-ok-' + p); } catch {}
     if (adminTab === 'log' || adminTab === 'inhalte') try { admSoc = await getJson(SOC_URL) || {}; } catch {}
     if (adminTab === 'inhalte' && !admTrash) await loadTrash();
@@ -3019,7 +3116,7 @@ const TABS_ADM = [['leute', '👥 Personen'], ['nachricht', '📣 Nachricht'], [
 const sw = (on, attr, label) => `<button type="button" class="switch ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" ${attr}></button>`;
 function renderAdmin() {
   const root = $('#adminView');
-  const sig = JSON.stringify([adminTab, cfg, ALL_PEOPLE.map(p => [(PHOTOS[p] || '').length, pinState(p)]), admOks, admTo, adminTab === 'inhalte' ? [!!admTrash, trashList().map(t => t.x.id), oldDone().length, usage(data), usage(admSoc)] : 0, adminTab === 'log' ? [data.activity.map(a => a.id), (admSoc?.activity || []).map(a => a.id)] : 0]);
+  const sig = JSON.stringify([adminTab, cfg, ALL_PEOPLE.map(p => APPLE[p]?.ev.length), calReady, ALL_PEOPLE.map(p => [(PHOTOS[p] || '').length, pinState(p)]), admOks, admTo, adminTab === 'inhalte' ? [!!admTrash, trashList().map(t => t.x.id), oldDone().length, usage(data), usage(admSoc)] : 0, adminTab === 'log' ? [data.activity.map(a => a.id), (admSoc?.activity || []).map(a => a.id)] : 0]);
   if (sig === adminSig || root.contains(document.activeElement) && document.activeElement.matches('textarea,input')) return;   // beim Tippen nichts neu aufbauen
   adminSig = sig;
   const body = { leute: admLeute, nachricht: admNachricht, inhalte: admInhalte, app: admApp, log: admVerlauf }[adminTab]();
@@ -3057,6 +3154,7 @@ const admApp = () => `<div class="adm-card"><div class="adm-set"><span><b>Werbel
       <div class="adm-set"><span><b>Social Media für Joris</b><small>Joris bekommt dann auch die Bereichsauswahl</small></span>${sw(cfg.social?.Joris, 'data-asoc="Joris"', 'Social Media für Joris')}</div></div>
     <div class="adm-card"><h3>Wie oft nach dem Code fragen?</h3><p>Beim Profilwechsel wird immer gefragt.</p><div class="adm-to">${[['2x', '1–2× im Monat'], ['1x', '1× im Monat'], ['nie', 'Nur beim Wechsel']].map(([k, l]) => `<button class="chip ${(cfg.pin || '2x') === k ? 'on' : ''}" data-apin="${k}">${l}</button>`).join('')}</div></div>
     <div class="adm-card"><h3>Einladungslinks</h3><p>Wer den GIG-Link hat, kommt an alle GIG-Daten. Mazens Link zeigt nur Social Media.</p><div class="adm-to"><button class="btn" data-alink="gig">GIG-Link kopieren</button><button class="btn" data-alink="soc">Mazens Link kopieren</button></div></div>
+    <div class="adm-card"><h3>Apple-Kalender</h3><p>Jede Person bekommt ihren eigenen Link, tippt darauf und abonniert. Nicht untereinander tauschen.</p>${ALL_PEOPLE.map(p => `<div class="adm-read">${avatar(p)}<span class="grow"><b>${p}</b><small>${APPLE[p] ? 'Apple-Termine kommen an: ' + APPLE[p].ev.length : 'Noch keine Termine vom iPhone'}</small></span><button class="btn small" data-acal="${p}">Link kopieren</button></div>`).join('')}</div>
     <div class="adm-card"><h3>Alle Geräte neu laden</h3><p>Hilft, wenn bei jemandem etwas hängt.</p><button class="btn" data-areload>Jetzt neu laden</button></div>`;
 function admVerlauf() {
   const all = [...data.activity.map(a => ({ ...a, s: 'GIG' })), ...(admSoc?.activity || []).map(a => ({ ...a, s: 'Social' }))].sort((a, b) => b.at - a.at).slice(0, 60);
@@ -3114,6 +3212,7 @@ document.addEventListener('click', async e => {
   if (b = q('apin')) return once(b, () => changeCfg(c => { c.pin = b.dataset.apin; }), 'Gespeichert ✓');
   if (b = q('alink')) { const soc = b.dataset.alink === 'soc', link = location.origin + location.pathname + (soc ? '#s=' + SOC_KEY : '#k=' + STORE_KEY);
     try { await navigator.clipboard.writeText(link); toast(soc ? 'Mazens Link kopiert 🔗' : 'GIG-Link kopiert 🔗'); } catch { prompt('Link kopieren:', link); } return; }
+  if (b = q('acal')) { const link = calPage(b.dataset.acal); try { await navigator.clipboard.writeText(link); toast(`Kalender-Link für ${b.dataset.acal} kopiert 🔗`); } catch { prompt('Link kopieren:', link); } return; }
   if (b = q('areload')) { if (confirm('Alle Geräte neu laden?')) once(b, () => changeCfg(c => { c.reload = uid(); }), 'Alle Geräte laden gleich neu'); return; }
   if (b = q('aclean')) { const ids = oldDone().map(t => t.id); if (!ids.length || !confirm(`${ids.length} alte erledigte Aufgaben löschen? Du kannst sie 30 Tage lang aus dem Papierkorb zurückholen.`)) return;
     mutate(d => { d.tasks = d.tasks.filter(t => !ids.includes(t.id)); }, `hat ${ids.length} alte erledigte Aufgaben aufgeräumt`); toast('Aufgeräumt ✓'); return; }
@@ -3237,11 +3336,13 @@ pull();
 loadPhotos(); loadCfg(); sendOk();
 if (space === 'soc') loadMirror();
 // Normal alle 5 s nachsehen; eine Minute nach jeder Änderung (eigene oder fremde) alle 1,5 s
-let lastPoll = 0, lastSocPoll = 0, lastCfg = 0;
+let lastPoll = 0, lastSocPoll = 0, lastCfg = 0, lastApple = Date.now();
 setInterval(() => {
   if (document.hidden) return;
   if (Date.now() - lastCfg >= 4000) { lastCfg = Date.now(); loadCfg(); sendOk(); refreshAdmin(); }
   showNotice(); reloadIfAsked();
+  if (Date.now() - lastApple >= 15000) { lastApple = Date.now(); loadApple(); }
+  pushFeeds();
   const busy = Object.keys(dirty.watch).length || Date.now() - lastChange < 60000;
   if (busy || Date.now() - lastPoll >= POLL_MS) { lastPoll = Date.now(); sync(); checkAnsage(); if (space === 'soc') loadMirror(); else if (Date.now() - lastSocPoll > 15000) { lastSocPoll = Date.now(); loadSocMirror(); } }
 }, 1500);

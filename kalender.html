@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://textdb.dev; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c0a1d">
+<title>GIG Kalender verbinden</title><link rel="icon" href="icons/app-192.png">
+<style>
+*{box-sizing:border-box}html{background:#0c0a1d;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#f3f1ff;font:16px/1.5 system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 10% -10%,rgba(168,85,247,.16),transparent 60%),#0c0a1d;padding:max(28px,env(safe-area-inset-top)) 18px 60px}
+main{max-width:480px;margin:0 auto}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:850;letter-spacing:-.02em}.sub{color:#a29cc9;margin:0 0 24px}
+.card{background:#17142e;border:1px solid #2e2955;border-radius:22px;padding:20px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:19px}.card p{margin:0 0 14px;color:#a29cc9;font-size:15px}
+.btn{display:flex;justify-content:center;width:100%;border:0;border-radius:16px;padding:16px;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;color:#fff;text-decoration:none;background:linear-gradient(135deg,#a855f7,#ec4899 55%,#f97316);cursor:pointer}
+.btn.alt{background:#2b2652}.btn:disabled{opacity:.5}
+details{margin-top:4px}summary{cursor:pointer;font-weight:750;font-size:17px;list-style:none;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}summary::after{content:"＋";color:#a29cc9}details[open] summary::after{content:"–"}
+ol{margin:14px 0 0;padding-left:22px}li{margin-bottom:12px}li::marker{font-weight:800;color:#ec4899}
+.note{font-size:14px;color:#a29cc9;margin:14px 0 0}b{color:#f3f1ff}.ok{color:#4ade80;font-weight:700}
+#bad{display:none;text-align:center;padding-top:30vh}
+</style>
+</head>
+<body>
+<div id="bad"><h1>Link unvollständig</h1><p class="sub">Bitte den ganzen Link nochmal schicken lassen.</p></div>
+<main id="ok">
+  <h1 id="hi"></h1><p class="sub">Verbinde deinen Apple-Kalender mit GIG Express.</p>
+  <section class="card"><h2>1. App-Termine auf dein iPhone</h2><p>Tippen, dann „Abonnieren“. Fertig, neue Termine kommen von allein.</p>
+    <a class="btn" id="sub">Kalender abonnieren</a><p class="note" id="noapple" hidden>Das geht nur auf iPhone, iPad oder Mac.</p></section>
+  <section class="card"><details><summary>2. iPhone-Termine in die App</summary>
+    <p class="note">Einmal einrichten, etwa 3 Minuten, danach geht es von allein. <b>Das Team sieht dann Titel, Uhrzeit und Ort deiner Termine.</b> Was du in einen Kalender namens „Privat“ legst, zeigt die App nicht an.</p>
+    <ol>
+      <li><button class="btn alt" id="ks">Kurzbefehl laden</button><span id="ksm"></span><br>Oben in Safari auf den <b>Pfeil ↓</b> tippen, Datei öffnen, <b>„Kurzbefehl hinzufügen“</b>.</li>
+      <li>In der App <b>Kurzbefehle</b> auf <b>„GIG Kalender“</b> tippen und alles <b>erlauben</b>. Hier steht dann „Verbunden“: <span id="got"></span></li>
+      <li>Unten auf <b>Automation</b>, dann <b>＋</b> und <b>App</b> wählen.</li>
+      <li>App: <b>Kalender</b>. Haken nur bei <b>„Wird geschlossen“</b>, darunter <b>„Sofort ausführen“</b>. Weiter.</li>
+      <li><b>„GIG Kalender“</b> antippen. Fertig!</li>
+    </ol></details></section>
+  <p class="note">Dieser Link gehört nur dir. Bitte nicht weitergeben.</p>
+</main>
+<script>
+const m = decodeURIComponent(location.hash.slice(1)).match(/^(Julia|Joris|Ramon|Mazen)\.([0-9a-f]{40})$/), $ = i => document.getElementById(i), T = 'https://textdb.dev/api/data/';
+if (!m) { $('ok').style.display = 'none'; $('bad').style.display = 'block'; }
+else {
+  const [, name, tok] = m;
+  $('hi').textContent = 'Hallo ' + name + '! 👋';
+  $('sub').href = 'webcal://textdb.dev/api/data/rjj-cal-' + tok;
+  if (!/iPhone|iPad|Macintosh/.test(navigator.userAgent)) $('noapple').hidden = false;
+  $('ks').onclick = async () => {
+    const b = $('ks'); b.disabled = true; b.textContent = 'Lädt …';
+    try {
+      const t = (await (await fetch(T + 'rjj-ks-' + tok + '?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (t.length < 500) throw 0;
+      const bin = atob(t), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([u], { type: 'application/octet-stream' })), a = document.createElement('a'); a.href = url; a.download = 'GIG Kalender.shortcut'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      b.textContent = 'Nochmal laden'; $('ksm').textContent = 'Geladen ✓';  $('ksm').className = 'ok';
+    } catch { b.textContent = 'Nochmal versuchen'; $('ksm').textContent = 'Hat nicht geklappt – Internet prüfen.'; $('ksm').className = ''; }
+    b.disabled = false;
+  };
+  const check = async () => { if (document.hidden) return; try { const r = (await (await fetch(T + 'rjj-in-' + tok + '?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); if (r) { $('got').textContent = '✓ Verbunden'; $('got').className = 'ok'; } } catch {} };
+  check(); setInterval(check, 5000); document.addEventListener('visibilitychange', check);
+}
+</script>
+</body>
+</html>
