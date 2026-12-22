@@ -126,6 +126,61 @@ body.soc .gig{background:linear-gradient(135deg,#06b6d4,#8b5cf6 55%,#ec4899)}
 .note .like.on{background:#1a1530;color:#fff}
 .note .moved{display:inline-block;font-size:11px;font-weight:800;background:rgba(26,21,48,.12);border-radius:6px;padding:1px 6px;margin-bottom:8px}
 
+/* ---------- Admin ---------- */
+.space-btn.admsp{--glow:linear-gradient(135deg,#38bdf8,#6366f1,#c084fc);grid-column:1/-1;min-height:180px}
+.adm-list{display:flex;flex-direction:column;gap:10px}
+.adm-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:14px;color:var(--text);border-left:4px solid var(--c)}
+.adm-row .avatar{width:52px;height:52px;font-size:21px}
+.grow{flex:1;min-width:0;word-break:break-word}
+.adm-row b{display:block;font-size:17px}
+.adm-row small,.adm-set small{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-weight:500}
+.adm-row .go{color:var(--muted);font-weight:700;font-size:13px;flex:none}
+.adm-card{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:18px;margin-bottom:14px}
+.adm-card h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.adm-card>p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.adm-card textarea{display:block;width:100%;min-height:90px;resize:vertical;border:1px solid var(--border);background:var(--bg);border-radius:14px;padding:12px 14px;font-size:16px;margin-bottom:12px}
+.adm-card .btn:disabled{opacity:.45}
+.adm-to{display:flex;flex-wrap:wrap;gap:8px}
+.adm-card .adm-to:not(:last-child){margin-bottom:14px}
+.adm-to .chip .avatar{width:20px;height:20px;font-size:10px;margin-left:-5px}
+.adm-to .chip{min-height:38px}
+.adm-card>.adm-quote{white-space:pre-wrap;word-break:break-word;color:var(--text);background:var(--bg);border-radius:14px;padding:12px 14px}
+.adm-read{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border);font-size:14px}
+.adm-read>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-read>span:not(.avatar):not(.grow):not(.emo){color:var(--muted);font-size:13px;flex:none}
+.adm-read+.btn{margin-top:12px}
+.btn.small{padding:8px 12px;font-size:13px;flex:none}
+.adm-set{display:flex;align-items:center;gap:14px;padding:10px 0}
+.adm-set>span{flex:1;min-width:0}
+.adm-set+.adm-set{border-top:1px solid var(--border)}
+.adm-read .grow b{display:block;overflow-wrap:anywhere}.adm-read.log .grow b{display:inline}
+.adm-read .grow small{display:block;color:var(--muted);font-size:12.5px}
+.adm-use{display:flex;align-items:center;gap:12px;font-size:14px;padding:6px 0}
+.adm-use span{width:96px;color:var(--muted)}.adm-use b{width:42px;text-align:right}
+.adm-use i{flex:1;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--ok) var(--u),var(--surface-2) var(--u))}
+.adm-use i.full{background:linear-gradient(90deg,var(--p3) var(--u),var(--surface-2) var(--u))}
+.adm-use+p{margin:10px 0 14px;color:var(--muted);font-size:14px}
+.adm-card>.adm-set:first-child{padding-top:0}.adm-card>.adm-set:last-child{padding-bottom:0}
+.chips.adm-tabs{flex-wrap:wrap;overflow:visible}
+.adm-none{margin:0 0 10px;color:var(--muted);font-size:14px}
+.adm-photo{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.adm-photo .avatar{width:88px;height:88px;font-size:36px}
+.adm-photo .btn{cursor:pointer}
+.adm-colors{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.adm-colors button{aspect-ratio:1;max-height:46px;width:100%;border:0;border-radius:12px;background:var(--sw)}
+.adm-colors button.on{box-shadow:0 0 0 3px var(--surface),0 0 0 6px #fff}
+.adm-colors button:disabled{opacity:.18;cursor:not-allowed}
+.crop-back,.notice-back{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,4,18,.82)}
+.crop-box,.notice-box{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:22px;text-align:center}
+.crop-box h3{margin:0;font-size:20px}.crop-box p{margin:4px 0 16px;color:var(--muted);font-size:14px}
+.crop-box canvas{width:260px;height:260px;max-width:100%;border-radius:50%;touch-action:none;cursor:grab;box-shadow:0 0 0 3px var(--border)}
+.crop-box input{width:100%;margin:18px 0;accent-color:#ec4899}
+.crop-foot{display:flex;gap:10px;justify-content:center}
+.notice-box .avatar{width:64px;height:64px;font-size:26px}
+.notice-box small{display:block;margin-top:10px;color:var(--muted);font-weight:600}
+.notice-box p{margin:10px 0 20px;font-size:19px;font-weight:700;white-space:pre-wrap;word-break:break-word;max-height:50vh;overflow:auto}
+.notice-box .btn{width:100%;justify-content:center;padding:14px}
+
 /* ---------- Titel ---------- */
 .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;padding:0 2px 1px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -520,7 +575,7 @@ main{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .c-form{display:flex;gap:8px}
 .c-form input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:10px 13px;outline:none;min-width:0}
 
-.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:toastIn .2s;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;line-height:1.35}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:250;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:toastIn .2s;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;line-height:1.35}
 canvas#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:90}
 
 @media (max-width:640px){
@@ -594,6 +649,7 @@ canvas#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-event
   <main>
     <!-- Bereich wählen (nur Julia) -->
     <div id="homeView" class="hidden"></div>
+    <div id="adminView" class="hidden"></div>
 
     <!-- Social Media -->
     <div id="socView" class="hidden"></div>
@@ -666,19 +722,20 @@ if (hashKey) save('todo.key', hashKey);
 const STORE_KEY = hashKey || load('todo.key', null);
 const STORE_URL = 'https://textdb.dev/api/data/' + STORE_KEY;
 const POLL_MS = 5000;
-const BUILD = '20261221-164810';
+const BUILD = '20261222-125407';
 
 const GIG_PEOPLE = ['Julia', 'Joris', 'Ramon'], SOC_PEOPLE = ['Julia', 'Mazen'];
 let PEOPLE = SOC_ONLY ? SOC_PEOPLE : GIG_PEOPLE;               // wer im aktuellen Bereich mitmacht
 const LOGIN_PEOPLE = SOC_ONLY ? ['Mazen'] : GIG_PEOPLE;
-const socAccess = p => SOC_ONLY || p === 'Julia' || p === 'Ramon'; // wer den Bereich Social Media sieht (Joris nur GIG)
+let cfg = load('todo.cfg', {}) || {};                         // Einstellungen aus dem Admin-Bereich
+const socAccess = p => SOC_ONLY || p === 'Julia' || p === 'Ramon' || !!cfg.social?.[p]; // wer den Bereich Social Media sieht (Joris nur, wenn der Admin es einschaltet)
 let space = SOC_ONLY ? 'soc' : 'gig';
 let DATA_URL = STORE_URL, CK = 'todo.cache', DK = 'todo.dirty';
 let SOC_KEY = SOC_ONLY ? STORE_KEY : null, SOC_URL = SOC_ONLY ? STORE_URL : null;
 // Social-Schlüssel wird aus dem GIG-Schlüssel abgeleitet (Einbahnstraße: aus Mazens Link kommt man nicht an GIG)
 if (!SOC_ONLY && STORE_KEY) crypto.subtle.digest('SHA-256', new TextEncoder().encode(STORE_KEY + '|social-media')).then(b => {
   SOC_KEY = 'rjj-soc-' + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 40);
-  SOC_URL = 'https://textdb.dev/api/data/' + SOC_KEY; pushMirror(); syncSocPhotos(); loadSocMirror();
+  SOC_URL = 'https://textdb.dev/api/data/' + SOC_KEY; pushMirror(); loadPhotos(); loadSocMirror();
 });
 const PRIOS = {
   1: { label: 'Nicht so wichtig', emo: '🌱' },
@@ -756,7 +813,7 @@ async function pushRemote(d, url = DATA_URL) {
    • Erst wenn der Server eine Änderung nachweislich enthält, gilt sie als erledigt.
    • Konflikte: pro Eintrag gewinnt die neuere Änderung; Kommentare werden zusammengeführt.
    ===================================================================== */
-const KINDS = ['tasks', 'events', 'content', 'ideas'];
+const KINDS = ['tasks', 'events', 'content', 'ideas', 'bin'];   // bin = Papierkorb: { id: 'del_…', k, x, by, at }
 const fixDirty = d => { d ||= {}; for (const k of [...KINDS, 'tomb', 'activity', 'watch']) d[k] ||= {}; return d; }; // watch: frisch Gespeichertes noch 60 s beobachten
 let dirty = fixDirty(load('todo.dirty', null));
 const saveDirty = () => save(DK, dirty);
@@ -804,6 +861,7 @@ function overlay(R) {
   const acts = new Map(M.activity.map(a => [a.id || a.at + a.who, a]));
   for (const a of Object.values(dirty.activity)) acts.set(a.id, a);
   M.activity = [...acts.values()].sort((a, b) => b.at - a.at).slice(0, 40);
+  M.bin = M.bin.filter(b => b && b.x && b.at > Date.now() - 30 * 864e5).sort((a, b) => b.at - a.at).slice(0, 100);
   const cutoff = Date.now() - 60 * 864e5;                     // alte Lösch-Markierungen aufräumen
   for (const [id, at] of Object.entries(M.tomb)) if (at < cutoff) delete M.tomb[id];
   return normalize(M);
@@ -887,6 +945,10 @@ const pull = sync;                                             // (alter Name, w
 function mutate(fn, activity) {
   const before = {}; for (const k of KINDS) before[k] = new Map((data[k] || []).map(x => [x.id, JSON.stringify(x)]));
   fn(data); if (activity) addActivity(data, activity);
+  for (const k of KINDS) if (k !== 'bin') {                     // Gelöschtes kommt 30 Tage in den Papierkorb (Admin kann es zurückholen)
+    const left = new Set((data[k] || []).map(x => x.id));
+    for (const [id, raw] of before[k]) if (!left.has(id)) { data.bin = (data.bin || []).filter(b => b.id !== 'del_' + id); data.bin.push({ id: 'del_' + id, k, x: JSON.parse(raw), by: me, at: Date.now() }); }
+  }
   const now = Date.now();
   for (const k of KINDS) {
     const after = new Set();
@@ -933,19 +995,18 @@ if (navigator.onLine === false) setOffline(true);
 setTimeout(prepOfflineVideo, 2500);
 
 // Tägliche Sicherung: je Wochentag ein Speicherplatz → die letzten 7 Tage bleiben erhalten
-let backupTried = false;
-async function dailyBackup() {
-  if (backupTried || !hasContent(data) || DATA_URL !== STORE_URL) return; backupTried = true;
-  const snap = data;
-  const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  if (load('todo.backupDay', null) === today) return;
-  const url = STORE_URL + '-backup-' + ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'][d.getDay()];
+let backupTried = {};
+async function dailyBackup() {                                 // GIG und Social Media getrennt, je Wochentag ein Stand
+  const base = DATA_URL, snap = data, flag = CK === 'soc.cache' ? 'soc.backupDay' : 'todo.backupDay';
+  const d = new Date(), today = ymd(d);
+  if (backupTried[base] === today || !hasContent(snap)) return; backupTried[base] = today;
+  if (load(flag, null) === today) return;
+  const url = base + '-backup-' + ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'][d.getDay()];
   try {
-    const t = await (await fetch(url + '?t=' + Date.now(), { cache: 'no-store' })).text();
-    const old = t.trim() ? JSON.parse(t) : null;
-    if (!old || old.date !== today) await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ date: today, savedAt: Date.now(), by: me, data: snap }) });
-    save('todo.backupDay', today);
-  } catch { backupTried = false; }
+    const old = await getJson(url);
+    if (!old || old.date !== today) await postText(url, JSON.stringify({ date: today, savedAt: Date.now(), by: me, data: snap }));
+    save(flag, today);
+  } catch { backupTried[base] = ''; }
 }
 function addActivity(d, text) { d.activity.unshift({ id: uid(), who: me, text, at: Date.now() }); d.activity = d.activity.slice(0, 40); }
 
@@ -1015,10 +1076,13 @@ function render() {
   $('#meBtn').innerHTML = `<i class="sync-dot ${syncState}"></i>${avatar(me)}<span>${esc(me)} <small>· wechseln</small></span>`;
   $('#brandTag').textContent = space === 'soc' ? 'SOCIAL' : 'GIG';
   $('#brandBtn').dataset.go = !SOC_ONLY && socAccess(me) ? 'home' : 'dash';
-  for (const id of ['homeView', 'socView', 'planView', 'ideasView']) $('#' + id).classList.add('hidden');
+  for (const id of ['homeView', 'socView', 'planView', 'ideasView', 'adminView']) $('#' + id).classList.add('hidden');
   if (space === 'soc') return renderSoc();
-  if (view === 'home') {
+  if (view === 'admin' && !adminOpen()) view = socAccess(me) ? 'home' : 'dash';
+  if (view === 'home' && !socAccess(me)) view = 'dash';
+  if (view === 'home' || view === 'admin') {
     for (const id of ['dashView', 'todoView', 'calView', 'fab']) $('#' + id).classList.add('hidden');
+    if (view === 'admin') { $('#brandTag').textContent = 'ADMIN'; $('#adminView').classList.remove('hidden'); renderAdmin(); return; }
     $('#homeView').classList.remove('hidden'); renderHome(); return;
   }
 
@@ -1143,7 +1207,7 @@ function renderLogin() {
   if (SOC_ONLY) { document.querySelector('.login-card .gig').textContent = 'SOCIAL'; $('#peoplePick').style.cssText = 'grid-template-columns:minmax(0,220px);justify-content:center'; }
   $('#peoplePick').innerHTML = LOGIN_PEOPLE.map(p => {
     const n = data.tasks.filter(t => isFor(t, p) && t.status !== 'done' && !t.dones.includes(p)).length;
-    return `<button class="person-btn" data-p="${p}" data-login="${p}">${avatar(p)}<strong>${p}</strong><small>${SOC_ONLY ? 'Social Media' : n + ' offen'}</small></button>`;
+    return `<button class="person-btn" data-p="${p}" data-login="${p}">${avatar(p)}<strong>${p}</strong><small>${isPaused(p) ? 'pausiert' : SOC_ONLY ? 'Social Media' : n + ' offen'}</small></button>`;
   }).join('');
 }
 
@@ -1177,6 +1241,7 @@ function reopen(id) {
 
 /* ===================== Fenster ===================== */
 function closeModal() {
+  document.querySelector('.crop-back')?.remove();
   const o = $('#modalRoot .overlay');                         // Fenster mit automatischem Speichern (Content, Ideen)
   if (o && o._beforeClose) { const f = o._beforeClose; o._beforeClose = null; f(); }
   $('#modalRoot').innerHTML = ''; openDetailId = null; invitesOpen = false;
@@ -1252,7 +1317,7 @@ function renderDetail(isRefresh) {
   const t = findTask(data, openDetailId);
   if (!t) { closeModal(); return; }
   if (isRefresh && (document.activeElement?.id === 'c-text' || $('#editor'))) return;
-  const sig = JSON.stringify([t, me, Object.keys(PHOTOS)]);
+  const sig = JSON.stringify([t, me, Object.keys(PHOTOS), cfg.photosAt]);
   if (isRefresh && sig === lastDetailSig) return;
   lastDetailSig = sig;
   const scrollY = $('.overlay')?.scrollTop || 0;
@@ -1365,7 +1430,7 @@ function todayCard() {
     </button>`;
   }).join('');
   const date = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-  return `<div class="td-head"><h3>${{ Julia: 'Hallo Chefin, heute steht an', Joris: 'Hallo mein Butschi, heute steht an' }[me] || 'Heute steht an'}</h3><span>${date}</span></div>
+  return `<div class="td-head"><h3>${esc(titleOf(me))}</h3><span>${date}</span></div>
     <div class="td-list">${evHtml || '<p class="td-empty">Heute keine Termine 🌤️</p>'}</div>
     <div class="td-sep"><span>To-dos bis morgen</span></div>
     <div class="td-list">${taskHtml || '<p class="td-empty">Heute und morgen nichts fällig ✨</p>'}</div>`;
@@ -2149,16 +2214,18 @@ async function loadPins() {
 }
 // Einmal entsperrt bleibt das Profil auf diesem Gerät offen. Nach Zufall alle 15–30 Tage (≈ 1–2× im Monat) wird nochmal gefragt.
 // Wer auf ein anderes Profil wechselt, braucht immer dessen Code – auch für den Weg zurück.
-const newUnlock = p => { const now = Date.now(); return { who: p, at: now, until: now + (15 + Math.random() * 15) * 864e5 }; };
-const pinValid = p => { const u = load('todo.unlock', null); return !LOCKED.includes(p) || (!!u && u.who === p && Date.now() < (u.until || (u.at || 0) + PIN_IDLE)); };
+const PIN_EVERY = { '2x': [15, 30], '1x': [25, 35], nie: null };  // Tage, im Admin-Bereich einstellbar
+const newUnlock = p => ({ who: p, at: Date.now(), r: Math.random(), lk: cfg.lockAt?.[p] || 0 });
+const unlockUntil = u => { if (u.r == null) return u.until || (u.at || 0) + PIN_IDLE; const d = PIN_EVERY[cfg.pin || '2x']; return d === null ? Infinity : u.at + ((d || [15, 30])[0] + u.r * ((d || [15, 30])[1] - (d || [15, 30])[0])) * 864e5; };
+const pinValid = p => { const u = load('todo.unlock', null); return !LOCKED.includes(p) || (!!u && u.who === p && (u.lk || 0) >= (cfg.lockAt?.[p] || 0) && Date.now() < unlockUntil(u)); };
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const hashPin = async (salt, code) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + code)));
-const hasPin = p => !!(pins && pins[p] && pins[p].len === PIN_LEN);   // alte 4-stellige Codes gelten nicht mehr
+const hasPin = p => !!(pins && pins[p] && pins[p].len === PIN_LEN && (pins[p].rs || 0) >= (cfg.resetAt?.[p] || 0));   // alte 4-stellige und vom Admin zurückgesetzte Codes gelten nicht mehr
 const pinOk = async (p, code) => hasPin(p) && await hashPin(pins[p].salt, code) === pins[p].hash;
 async function savePin(p, code) {
-  await loadPins();
+  await Promise.all([loadPins(), loadCfg()]);
   const salt = hex(crypto.getRandomValues(new Uint8Array(8)));
-  const d = { ...(pins || {}), [p]: { salt, hash: await hashPin(salt, code), len: PIN_LEN, at: Date.now() } };
+  const d = { ...(pins || {}), [p]: { salt, hash: await hashPin(salt, code), len: PIN_LEN, at: Date.now(), rs: cfg.resetAt?.[p] || 0 } };
   const r = await fetch(pinsUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) });
   if (!r.ok) throw new Error('save ' + r.status);
   pins = d; save('todo.pins', d);
@@ -2239,7 +2306,7 @@ function askPin(p, onOk, onCancel, cancelLabel) {
   const tryFace = async () => {
     if (!faceIds()[p] || faceBusy) return;
     faceBusy = true;
-    try { if (await faceIdCheck(p) && el.isConnected && mode === 'check') done(); } catch {}
+    try { if (await faceIdCheck(p) && el.isConnected && mode === 'check' && hasPin(p)) done(); } catch {}
     faceBusy = false;
   };
   // Nach dem Code: Face ID einrichten, wenn das Gerät es kann und es hier noch fehlt
@@ -2262,6 +2329,7 @@ function askPin(p, onOk, onCancel, cancelLabel) {
     const ok = await pinOk(p, c);
     checking = false;
     if (ok) return afterCode();
+    if (pins && !hasPin(p)) return ready();                     // inzwischen zurückgesetzt → neuen Code festlegen
     bad(pins ? 'Falscher Code' : 'Keine Verbindung – Code kann nicht geprüft werden');
   };
   const press = k => {                                          // jede Taste zählt sofort (beim Aufsetzen des Fingers)
@@ -2305,7 +2373,7 @@ function askPin(p, onOk, onCancel, cancelLabel) {
     if (faceIds()[p]) tryFace();
   };
   if (hasPin(p)) ready(); else setMode('wait', 'Einen Moment …');   // gemerkter Code → sofort bereit
-  loadPins().then(() => {
+  Promise.all([loadPins(), loadCfg()]).then(() => {
     if (!el.isConnected) return;
     if (mode === 'wait' || mode === 'check' && !hasPin(p) && !code.length) ready();
   });
@@ -2462,20 +2530,6 @@ async function loadMirror() {
   } catch {}
 }
 if (SOC_ONLY) MIRROR = load('soc.mirror', []);
-// Profilbilder: Julias Bild auch im Social-Speicher, Mazens Bild von dort holen
-async function syncSocPhotos() {
-  if (!SOC_URL) return;
-  try {
-    const t = await (await fetch(SOC_URL + '-fotos?t=' + Date.now(), { cache: 'no-store' })).text();
-    const sp = t.trim() ? JSON.parse(t) : {};
-    let changed = false;
-    for (const p of SOC_PEOPLE) if (sp[p] && sp[p] !== PHOTOS[p] && (SOC_ONLY || p === 'Mazen')) { PHOTOS[p] = sp[p]; changed = true; }
-    if (changed) { save('todo.photos', PHOTOS); lastRaw = null; render(); }
-    if (!SOC_ONLY && PHOTOS.Julia && sp.Julia !== PHOTOS.Julia)
-      await fetch(SOC_URL + '-fotos', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...sp, Julia: PHOTOS.Julia }) });
-  } catch {}
-}
-
 async function enterSpace(sp, v = 'dash') {
   if (sp === space) { view = v; closeModal(); render(); scrollTo(0, 0); return; }
   if (sp === 'soc' && !SOC_URL) { toast('Einen Moment …'); return; }
@@ -2489,7 +2543,7 @@ async function enterSpace(sp, v = 'dash') {
   data = normalize(load(CK, { tasks: [], activity: [], events: [], rev: 0 }));
   dirty = fixDirty(load(DK, null));
   lastRaw = null; failDelay = 2000; paused = false; view = v; history.replaceState(null, '');
-  if (soc) { calSel = todayStr(); MIRROR = buildMirror(load('todo.cache', { events: [] }).events); loadMirror(); syncSocPhotos(); } else loadSocMirror();
+  if (soc) { calSel = todayStr(); MIRROR = buildMirror(load('todo.cache', { events: [] }).events); loadMirror(); } else loadSocMirror();
   closeModal(); render(); scrollTo(0, 0); sync();
 }
 
@@ -2503,6 +2557,8 @@ function renderHome() {
         <span class="tagline">GIG</span><h3>GIG Team</h3><p>To-Dos und Kalender von Julia, Joris und Ramon</p></button>
       <button class="space-btn socsp" data-go="soc"><span class="go">Öffnen →</span>${faces(SOC_PEOPLE)}
         <span class="tagline">SOCIAL MEDIA</span><h3>Social Media</h3><p>Kalender, Content-Planer und Ideen von Julia und Mazen</p></button>
+      ${me === 'Ramon' ? `<button class="space-btn admsp" data-go="admin"><span class="go">Öffnen →</span>${faces(['Ramon'])}
+        <span class="tagline">ADMIN</span><h3>Admin</h3><p>Profilbilder, Zugänge, Nachrichten und Einstellungen</p></button>` : ''}
     </div>`;
 }
 
@@ -2733,11 +2789,358 @@ document.addEventListener('click', e => {
   }
 });
 
+/* ===================== Admin (nur Ramon) =====================
+   Einstellungen liegen unter <key>-cfg. Nur der Admin schreibt, alle Geräte fragen sie alle paar Sekunden ab.
+   Mazens Speicher bekommt nur einen gefilterten Auszug (nichts aus GIG). */
+const ALL_PEOPLE = ['Julia', 'Joris', 'Ramon', 'Mazen'];
+const DEF_COLORS = { Julia: '#f472b6', Joris: '#4ade80', Ramon: '#38bdf8', Mazen: '#fbbf24' };
+const SWATCHES = ['#f472b6', '#fb7185', '#fb923c', '#fbbf24', '#a3e635', '#4ade80', '#2dd4bf', '#38bdf8', '#818cf8', '#c084fc', '#e879f9', '#cbd5e1'];
+const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
+const colorOf = p => isHex(cfg.colors?.[p]) ? cfg.colors[p] : DEF_COLORS[p];
+const storeOf = p => p === 'Mazen' ? SOC_URL : STORE_URL;
+const isPaused = p => p !== 'Ramon' && !!cfg.paused?.[p];
+const postText = async (url, body) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body }); if (!r.ok) throw new Error('HTTP ' + r.status); };
+const getJson = async url => { const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return t.trim() ? JSON.parse(t) : null; };
+
+function paintCfg() {                                          // Farben und Werbeleiste sofort anwenden
+  const st = document.documentElement.style;
+  for (const p of ALL_PEOPLE) {
+    const k = '--' + p.toLowerCase(), c = colorOf(p);
+    if (c === DEF_COLORS[p]) { st.removeProperty(k); st.removeProperty(k + '-2'); }
+    else { st.setProperty(k, c); st.setProperty(k + '-2', `color-mix(in srgb,${c} 82%,#000)`); }
+  }
+  document.querySelector('.ad-strip')?.classList.toggle('hidden', cfg.ad === false);
+}
+function applyCfg(n) {
+  if (!n || typeof n !== 'object' || (n.at || 0) <= (cfg.at || 0)) return;   // nie auf einen älteren Stand zurückfallen
+  if (!cfg.at && n.reload) save('todo.reload', n.reload);      // neues Gerät hat schon den aktuellen Stand
+  const old = cfg; cfg = n; save('todo.cfg', cfg); paintCfg();
+  if ((n.photosAt || 0) !== (old.photosAt || 0)) loadPhotos();
+  if (!enforceCfg()) { render(); lockIfNeeded(); }
+  showNotice(); reloadIfAsked();
+}
+function enforceCfg() {                                        // pausiert oder Bereich entzogen → sofort raus
+  if (me && isPaused(me)) { closeModal(); logout(); toast('Dein Zugang ist gerade pausiert'); return true; }
+  if (me && !socAccess(me)) { if (space === 'soc') { enterSpace('gig', 'dash'); return true; } if (view === 'home') view = 'dash'; }
+  return false;
+}
+function reloadIfAsked() {                                     // wartet, bis nichts mehr offen ist
+  if (!cfg.reload || cfg.reload === load('todo.reload', null) || $('#modalRoot').innerHTML || pinOpen || $('#notice') || dirtyCount() || document.activeElement?.matches('input,textarea')) return;
+  save('todo.reload', cfg.reload);
+  if (load('todo.reload', null) === cfg.reload) location.reload();
+}
+async function loadCfg() {
+  try {
+    const n = await getJson(STORE_URL + '-cfg');
+    // Admin-Gerät: ging ein Speichern unterwegs verloren, den neuesten Stand nochmal ablegen
+    if (me === 'Ramon' && !SOC_ONLY && cfg.at && (n?.at || 0) < cfg.at && Date.now() - cfgWrote > 3000 && Date.now() - cfgWrote < 10 * 60000) { cfgWrote = Date.now(); await postText(STORE_URL + '-cfg', JSON.stringify(cfg)); }
+    else applyCfg(n);
+  } catch {}
+  return cfg;
+}
+let cfgWrote = 0;                                             // wann dieses Gerät zuletzt Einstellungen gespeichert hat
+
+// Auszug für Mazen: Farben, seine eigenen Einstellungen, Nachrichten nur, wenn sie auch an ihn gehen
+function cfgForSoc(c) {
+  const only = o => o && o.Mazen ? { Mazen: o.Mazen } : {};
+  const nt = c.notice && c.notice.to.includes('Mazen') ? { ...c.notice, to: ['Mazen'] } : null;
+  return { at: c.at, colors: c.colors || {}, title: only(c.title), paused: only(c.paused), lockAt: only(c.lockAt), resetAt: only(c.resetAt), pin: c.pin || '2x', photosAt: c.photosAt || 0, reload: c.reload || '', notice: nt };
+}
+let cfgQueue = Promise.resolve();
+// Änderungen nacheinander: frischen Stand holen, ändern, in beide Speicher schreiben
+function changeCfg(fn) {
+  const run = async () => {
+    if (me !== 'Ramon' || !SOC_URL) throw new Error('kein Admin');
+    const remote = await getJson(STORE_URL + '-cfg');
+    const base = clone(remote && (remote.at || 0) >= (cfg.at || 0) ? remote : cfg);
+    fn(base); base.at = Math.max(Date.now(), (base.at || 0) + 1);
+    if (base.reload) save('todo.reload', base.reload);          // das Admin-Gerät selbst lädt nicht neu
+    await postText(SOC_URL + '-cfg', JSON.stringify(cfgForSoc(base)));
+    await postText(STORE_URL + '-cfg', JSON.stringify(base));
+    cfgWrote = Date.now(); applyCfg(base); return true;
+  };
+  const p = cfgQueue.then(run);
+  cfgQueue = p.catch(() => {});
+  return p.catch(e => { console.warn('Admin:', e); toast('Nicht gespeichert – bitte Internet prüfen'); return false; });
+}
+const setIn = (o, k, p, v) => { o[k] = { ...(o[k] || {}) }; if (v == null || v === '' || v === false) delete o[k][p]; else o[k][p] = v; };
+
+/* ---------- Profilbilder ---------- */
+async function loadPhotos() {
+  let ch = false;
+  const take = (src, people) => { if (!src) return; for (const p of people) { const v = /^data:image\//.test(src[p] || '') ? src[p] : null; if (v !== (PHOTOS[p] || null)) { if (v) PHOTOS[p] = v; else delete PHOTOS[p]; ch = true; } } };
+  try { take(await getJson(STORE_URL + '-fotos'), SOC_ONLY ? SOC_PEOPLE : GIG_PEOPLE); } catch {}
+  if (!SOC_ONLY && SOC_URL) try { take(await getJson(SOC_URL + '-fotos'), ['Mazen']); } catch {}
+  if (ch) { save('todo.photos', PHOTOS); render(); if (adminPerson) drawPerson(); }
+}
+async function savePhoto(p, img) {                             // img = data:-URL oder null (entfernen)
+  const put = async (url, keep) => {
+    const cur = await getJson(url) || {};
+    for (const q of keep) if (q !== p && !cur[q] && PHOTOS[q]) cur[q] = PHOTOS[q];   // leere Antwort darf keine anderen Bilder löschen
+    cur[p] = img || '';
+    await postText(url, JSON.stringify(cur));
+  };
+  try {
+    if (p !== 'Mazen') await put(STORE_URL + '-fotos', GIG_PEOPLE);
+    if (p === 'Mazen' || p === 'Julia') await put(SOC_URL + '-fotos', SOC_PEOPLE);
+  } catch (e) { console.warn(e); toast('Bild nicht gespeichert – bitte Internet prüfen'); return false; }
+  if (img) PHOTOS[p] = img; else delete PHOTOS[p];
+  save('todo.photos', PHOTOS);
+  return changeCfg(c => { c.photosAt = Math.max(Date.now(), (c.photosAt || 0) + 1); });
+}
+// Bild wählen → im Kreis verschieben und zoomen → speichern
+async function cropPhoto(p, file) {
+  let src;
+  try { src = await loadImg(file); } catch { try { toast('Bild wird umgewandelt …'); src = await heicToCanvas(file); } catch { toast('Dieses Bild kann nicht geöffnet werden'); return; } }
+  const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height; if (!w || !h) { toast('Dieses Bild kann nicht geöffnet werden'); return; }
+  const V = 260, min = V / Math.min(w, h); let z = 1, x = 0, y = 0;   // x/y = Verschiebung der Bildmitte
+  const el = document.createElement('div'); el.className = 'crop-back'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Bild zuschneiden');
+  el.innerHTML = `<div class="crop-box"><h3>Bild für ${esc(p)}</h3><p>Verschieben und zoomen, bis es passt.</p><canvas width="${V * 2}" height="${V * 2}"></canvas>
+    <input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="crop-foot"><button type="button" class="btn" data-x>Abbrechen</button><button type="button" class="btn btn-primary" data-ok>Übernehmen</button></div></div>`;
+  const cv = el.querySelector('canvas'), rg = el.querySelector('input');
+  const paint = (c, size) => { const k = size / V, s = min * z, cx = c.getContext('2d'); cx.fillStyle = '#17142e'; cx.fillRect(0, 0, size, size); cx.imageSmoothingQuality = 'high'; cx.drawImage(src, (V / 2 + x - w * s / 2) * k, (V / 2 + y - h * s / 2) * k, w * s * k, h * s * k); };
+  const draw = () => { const mx = (w * min * z - V) / 2, my = (h * min * z - V) / 2; x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y)); paint(cv, V * 2); };
+  const zoomTo = n => { n = Math.min(4, Math.max(1, n)); x *= n / z; y *= n / z; z = n; rg.value = z; draw(); };
+  const pts = new Map(); let gap = 0;
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) gap = dist(); });
+  cv.addEventListener('pointermove', e => { const o = pts.get(e.pointerId); if (!o) return; const n = { x: e.clientX, y: e.clientY }; pts.set(e.pointerId, n);
+    if (pts.size === 1) { x += n.x - o.x; y += n.y - o.y; draw(); } else if (pts.size === 2) { const d = dist(); if (gap) zoomTo(z * d / gap); gap = d; } });
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { pts.delete(e.pointerId); gap = 0; });
+  rg.oninput = () => zoomTo(+rg.value);
+  el.addEventListener('click', async e => {
+    e.stopPropagation();
+    if (e.target === el || e.target.closest('[data-x]')) return el.remove();
+    const ok = e.target.closest('[data-ok]'); if (!ok || ok.disabled) return;
+    ok.disabled = true; ok.textContent = 'Speichert …';
+    const out = document.createElement('canvas'); out.width = out.height = 320; paint(out, 320);
+    if (await savePhoto(p, out.toDataURL('image/jpeg', 0.86))) { el.remove(); toast('Bild geändert ✓'); render(); if (adminPerson) drawPerson(); }
+    else { ok.disabled = false; ok.textContent = 'Übernehmen'; }
+  });
+  document.body.appendChild(el); draw();
+}
+
+/* ---------- Nachrichten vom Admin ---------- */
+let noticeChecked = '', noticeChecking = '';
+const noticeSeen = () => load('todo.noticeSeen', {}) || {};
+function showNotice() {
+  const n = cfg.notice, el = $('#notice');
+  const want = n && n.id && me && !pinOpen && pinValid(me) && (n.to || []).includes(me) && Date.now() < (n.until || 0) && noticeSeen()[me] !== n.id;
+  if (el && (!want || el.dataset.id !== n.id)) el.remove();
+  if (!want || $('#notice')) return;
+  if (noticeChecked !== me + n.id) {                            // schon auf einem anderen Gerät gelesen?
+    const key = me + n.id; if (noticeChecking === key) return; noticeChecking = key;
+    getJson(STORE_URL + '-ok-' + me).then(o => { if (o?.id === n.id) save('todo.noticeSeen', { ...noticeSeen(), [me]: n.id }); }).catch(() => {}).finally(() => { noticeChecked = key; noticeChecking = ''; showNotice(); });
+    return;
+  }
+  const d = document.createElement('div'); d.id = 'notice'; d.dataset.id = n.id; d.className = 'notice-back'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', 'Nachricht vom Admin');
+  d.innerHTML = `<div class="notice-box">${avatar('Ramon')}<small>Nachricht von Ramon</small><p>${esc(n.text)}</p><button type="button" class="btn btn-primary">Verstanden</button></div>`;
+  d.addEventListener('click', e => { e.stopPropagation(); if (!e.target.closest('button')) return;
+    save('todo.noticeSeen', { ...noticeSeen(), [me]: n.id }); save('todo.okPending', { who: me, id: n.id, at: Date.now() }); d.remove(); sendOk(); });
+  document.body.appendChild(d);
+}
+let okBusy = false;
+async function sendOk() {                                      // Lesebestätigung; ohne Netz später nochmal
+  const o = load('todo.okPending', null); if (!o || okBusy) return; okBusy = true;
+  try { await postText(STORE_URL + '-ok-' + o.who, JSON.stringify({ id: o.id, at: o.at })); if (load('todo.okPending', null)?.id === o.id) save('todo.okPending', null); } catch {} finally { okBusy = false; }
+}
+
+/* ---------- Admin-Ansicht ---------- */
+let adminUntil = 0, adminTab = 'leute', adminSig = '', adminPerson = null;
+let admSocPins = null, admOks = {}, admTrash = null, admSoc = null, admDraft = '', admTo = ['Julia', 'Joris', 'Mazen'], admBusy = false;
+const adminOpen = () => me === 'Ramon' && !SOC_ONLY && Date.now() < adminUntil;
+function goAdmin() {                                           // vor dem Admin-Bereich immer Code oder Face ID
+  if (me !== 'Ramon' || SOC_ONLY) return;
+  if (!SOC_URL) { toast('Einen Moment …'); return; }
+  const enter = async () => {
+    adminUntil = Date.now() + 10 * 60000; adminSig = '';
+    if (space !== 'gig') await enterSpace('gig', 'home');
+    if (view !== 'admin') history.pushState({ view: 'admin' }, '');
+    view = 'admin'; closeModal(); render(); scrollTo(0, 0); refreshAdmin();
+  };
+  if (adminOpen()) enter(); else askPin('Ramon', enter, () => {}, 'Zurück');
+}
+async function refreshAdmin() {                                // Stände, die nur der Admin braucht
+  if (view !== 'admin' || admBusy) return; admBusy = true;
+  try {
+    await loadPins();
+    try { admSocPins = await getJson(SOC_URL + '-pins') || {}; } catch {}
+    if (cfg.at) try { const sc = await getJson(SOC_URL + '-cfg'); if ((sc?.at || 0) < cfg.at) await postText(SOC_URL + '-cfg', JSON.stringify(cfgForSoc(cfg))); } catch {}   // Mazens Auszug nachziehen
+    if (adminTab === 'nachricht' && cfg.notice) for (const p of cfg.notice.to) try { admOks[p] = await getJson(storeOf(p) + '-ok-' + p); } catch {}
+    if (adminTab === 'log' || adminTab === 'inhalte') try { admSoc = await getJson(SOC_URL) || {}; } catch {}
+    if (adminTab === 'inhalte' && !admTrash) await loadTrash();
+  } finally { admBusy = false; }
+  if (view === 'admin') renderAdmin();
+}
+const pinRec = p => p === 'Mazen' ? admSocPins?.[p] : pins?.[p];
+const pinSet = p => { const r = pinRec(p); return !!r && r.len === PIN_LEN && (r.rs || 0) >= (cfg.resetAt?.[p] || 0); };
+const pinState = p => p === 'Mazen' && !admSocPins || p !== 'Mazen' && !pins ? 'wird geladen …' : pinSet(p) ? 'Code festgelegt am ' + new Date(pinRec(p).at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) : 'Noch kein Code – wird beim nächsten Öffnen festgelegt';
+
+// Gelöschtes: Papierkorb (30 Tage) + was sonst noch in den Tagessicherungen steht
+async function loadTrash() {
+  const out = []; let ok = 0;
+  await Promise.all([['gig', STORE_URL], ['soc', SOC_URL]].flatMap(([sp, url]) => ['mo', 'di', 'mi', 'do', 'fr', 'sa', 'so'].map(async d => {
+    try { const b = await getJson(url + '-backup-' + d); ok++; for (const k of KINDS) if (k !== 'bin') for (const x of b?.data?.[k] || []) out.push({ sp, k, x }); } catch {}
+  })));
+  if (ok) admTrash = out;
+}
+const nameOf = x => String(x.title || x.text || 'Ohne Titel').split('\n')[0];
+function trashList() {
+  const m = new Map();
+  for (const [sp, d] of [['gig', data], ['soc', admSoc]]) {
+    if (!d) continue;
+    const add = (k, x, at, by) => { if (!x?.id || !KINDS.includes(k) || (d[k] || []).some(y => y.id === x.id)) return; const o = m.get(sp + x.id); if (!o || !o.by && (by || (x.updatedAt || 0) > (o.x.updatedAt || 0))) m.set(sp + x.id, { sp, k, x, at, by }); };
+    for (const b of d.bin || []) add(b.k, b.x, b.at, b.by);
+    for (const t of admTrash || []) if (t.sp === sp) add(t.k, t.x, d.tomb?.[t.x.id] || 0, '');
+  }
+  return [...m.values()].sort((a, b) => b.at - a.at).slice(0, 60);
+}
+async function restoreItem(t) {
+  const id = t.x.id, fresh = d => ({ ...clone(t.x), updatedAt: Math.max(Date.now(), (d.tomb?.[id] || 0) + 1, (t.x.updatedAt || 0) + 1) });
+  if (t.sp === 'gig') {
+    delete dirty.tomb[id]; delete dirty.watch['tomb:' + id];
+    mutate(d => { if (!d[t.k].some(x => x.id === id)) d[t.k].push(fresh(d)); d.bin = (d.bin || []).filter(b => b.id !== 'del_' + id); }, `hat „${nameOf(t.x)}“ zurückgeholt`);
+    return true;
+  }
+  try {                                                        // Social Media: direkt in dessen Speicher, mit Gegenprobe
+    for (let i = 0; i < 4; i++) {
+      const R = await getJson(SOC_URL); if (!R) throw new Error('leer');
+      if ((R[t.k] || []).some(x => x.id === id)) { admSoc = R; return true; }
+      const now = Date.now(); (R[t.k] ||= []).push(fresh(R)); R.bin = (R.bin || []).filter(b => b.id !== 'del_' + id); R.tomb = { ...(R.tomb || {}), ['del_' + id]: now };
+      (R.activity ||= []).unshift({ id: uid(), who: me, text: `hat „${nameOf(t.x)}“ zurückgeholt`, at: now }); R.activity = R.activity.slice(0, 40); R.rev = (R.rev || 0) + 1;
+      await postText(SOC_URL, JSON.stringify(R)); await sleep(900);
+    }
+  } catch (e) { console.warn(e); }
+  toast('Hat nicht geklappt – bitte nochmal'); return false;
+}
+const oldDone = () => data.tasks.filter(t => t.status === 'done' && (t.doneAt || t.updatedAt || Date.now()) < Date.now() - 30 * 864e5);
+
+const TABS_ADM = [['leute', '👥 Personen'], ['nachricht', '📣 Nachricht'], ['inhalte', '🗂 Inhalte'], ['app', '⚙️ App'], ['log', '📜 Verlauf']];
+const sw = (on, attr, label) => `<button type="button" class="switch ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" ${attr}></button>`;
+function renderAdmin() {
+  const root = $('#adminView');
+  const sig = JSON.stringify([adminTab, cfg, ALL_PEOPLE.map(p => [(PHOTOS[p] || '').length, pinState(p)]), admOks, admTo, adminTab === 'inhalte' ? [!!admTrash, trashList().map(t => t.x.id), oldDone().length, usage(data), usage(admSoc)] : 0, adminTab === 'log' ? [data.activity.map(a => a.id), (admSoc?.activity || []).map(a => a.id)] : 0]);
+  if (sig === adminSig || root.contains(document.activeElement) && document.activeElement.matches('textarea,input')) return;   // beim Tippen nichts neu aufbauen
+  adminSig = sig;
+  const body = { leute: admLeute, nachricht: admNachricht, inhalte: admInhalte, app: admApp, log: admVerlauf }[adminTab]();
+  root.innerHTML = `<button class="back" data-go="home">← Bereiche</button>
+    <div class="hello"><h2>Admin</h2><p>Änderungen sind nach wenigen Sekunden auf allen Geräten.</p></div>
+    <div class="chips adm-tabs">${TABS_ADM.map(([k, l]) => `<button class="chip ${adminTab === k ? 'on' : ''}" data-atab="${k}">${l}</button>`).join('')}</div>${body}`;
+  const ta = $('#adm-text'); if (ta) { ta.value = admDraft; ta.oninput = () => { admDraft = ta.value; $('#adm-send').disabled = !admDraft.trim() || !admTo.length; }; $('#adm-send').disabled = !admDraft.trim() || !admTo.length; }
+}
+const admLeute = () => `<div class="adm-list">${ALL_PEOPLE.map(p => `<button class="adm-row person" data-p="${p}" data-aperson="${p}">${avatar(p)}
+    <span class="grow"><b>${p}${isPaused(p) ? ' <em class="ev-tag late">pausiert</em>' : ''}</b><small>${esc(pinState(p))}</small></span><span class="go">Bearbeiten →</span></button>`).join('')}</div>`;
+function admNachricht() {
+  const n = cfg.notice, live = n && Date.now() < n.until;
+  return `<div class="adm-card"><h3>Nachricht an alle Handys</h3><p>Erscheint groß in der App, sobald sie offen ist, bis man auf „Verstanden“ tippt.</p>
+      <textarea id="adm-text" maxlength="400" placeholder="z. B. Morgen Treffen schon um 9 Uhr!"></textarea>
+      <div class="adm-to">${ALL_PEOPLE.map(p => `<button type="button" class="chip ${admTo.includes(p) ? 'on' : ''}" aria-pressed="${admTo.includes(p)}" data-ato="${p}">${avatar(p)}${p}</button>`).join('')}</div>
+      <button class="btn btn-primary" id="adm-send" data-asend>Senden</button></div>
+    ${live ? `<div class="adm-card"><h3>Aktuelle Nachricht</h3><p class="adm-quote">${esc(n.text)}</p>
+      ${n.to.map(p => { const o = admOks[p]?.id === n.id ? admOks[p] : null; return `<div class="adm-read">${avatar(p)}<b>${esc(p)}</b><span>${o ? '✓ gelesen ' + new Date(o.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : 'noch nicht gelesen'}</span></div>`; }).join('')}
+      <button class="btn" data-aunsend>Zurückziehen</button></div>` : ''}`;
+}
+const usage = d => d ? Math.round(new Blob([JSON.stringify(d)]).size / 10240) : 0;   // Prozent von 1 MB (Grenze des Speichers)
+const KIND_ICO = { tasks: '✅', events: '📅', content: '🎬', ideas: '💡' };
+let trashAll = false;
+function admInhalte() {
+  const od = oldDone().length, tr = trashList(), show = trashAll ? tr : tr.slice(0, 6);
+  return `<div class="adm-card"><h3>Papierkorb</h3><p>Gelöschtes aus GIG und Social Media bleibt 30 Tage hier.</p>
+      ${tr.length ? show.map(t => `<div class="adm-read"><span class="emo">${KIND_ICO[t.k]}</span><span class="grow"><b>${esc(nameOf(t.x))}</b><small>${t.sp === 'soc' ? 'Social Media' : 'GIG'}${t.k === 'events' ? ' · Termin am ' + esc(shortDay(t.x.date)) : ''}${t.by ? ` · gelöscht von ${esc(t.by)}` : ''}${t.at ? ' ' + ago(t.at) : ''}</small></span><button class="btn small" data-arestore="${esc(t.sp + t.x.id)}">Zurückholen</button></div>`).join('') + (tr.length > show.length ? `<button class="btn" data-atrashall>Alle ${tr.length} zeigen</button>` : '')
+      : `<p class="adm-none">${admTrash && admSoc ? 'Der Papierkorb ist leer.' : 'Wird geladen …'}</p>`}</div>
+    <div class="adm-card"><h3>Aufräumen</h3><p>${od ? `${od} erledigte ${od === 1 ? 'Aufgabe ist' : 'Aufgaben sind'} älter als 30 Tage.` : 'Keine erledigten Aufgaben, die älter als 30 Tage sind.'}</p>
+      ${od ? '<button class="btn" data-aclean>Alte erledigte Aufgaben löschen</button>' : ''}</div>
+    <div class="adm-card"><h3>Speicher und Sicherung</h3>${[['GIG', data], ['Social Media', admSoc]].map(([l, d]) => { const u = usage(d); return `<div class="adm-use"><span>${l}</span><i style="--u:${Math.min(100, Math.max(1, u))}%" class="${u > 75 ? 'full' : ''}"></i><b>${d ? u + ' %' : '…'}</b></div>`; }).join('')}
+      <p>Jeden Tag wird automatisch gesichert. Du kannst alles auch als Datei speichern (ohne hochgeladene Skripte).</p><button class="btn" data-abackup>Sicherung herunterladen</button></div>`;
+}
+const admApp = () => `<div class="adm-card"><div class="adm-set"><span><b>Werbeleiste</b><small>Chefin-T-Shirt auf dem GIG-Dashboard</small></span>${sw(cfg.ad !== false, 'data-aad', 'Werbeleiste')}</div>
+      <div class="adm-set"><span><b>Social Media für Joris</b><small>Joris bekommt dann auch die Bereichsauswahl</small></span>${sw(cfg.social?.Joris, 'data-asoc="Joris"', 'Social Media für Joris')}</div></div>
+    <div class="adm-card"><h3>Wie oft nach dem Code fragen?</h3><p>Beim Profilwechsel wird immer gefragt.</p><div class="adm-to">${[['2x', '1–2× im Monat'], ['1x', '1× im Monat'], ['nie', 'Nur beim Wechsel']].map(([k, l]) => `<button class="chip ${(cfg.pin || '2x') === k ? 'on' : ''}" data-apin="${k}">${l}</button>`).join('')}</div></div>
+    <div class="adm-card"><h3>Einladungslinks</h3><p>Wer den GIG-Link hat, kommt an alle GIG-Daten. Mazens Link zeigt nur Social Media.</p><div class="adm-to"><button class="btn" data-alink="gig">GIG-Link kopieren</button><button class="btn" data-alink="soc">Mazens Link kopieren</button></div></div>
+    <div class="adm-card"><h3>Alle Geräte neu laden</h3><p>Hilft, wenn bei jemandem etwas hängt.</p><button class="btn" data-areload>Jetzt neu laden</button></div>`;
+function admVerlauf() {
+  const all = [...data.activity.map(a => ({ ...a, s: 'GIG' })), ...(admSoc?.activity || []).map(a => ({ ...a, s: 'Social' }))].sort((a, b) => b.at - a.at).slice(0, 60);
+  return `<div class="adm-card"><h3>Wer hat was gemacht?</h3>${all.length ? all.map(a => `<div class="adm-read log">${avatar(a.who)}<span class="grow"><b>${esc(a.who)}</b> ${esc(a.text)}</span><span>${a.s} · ${ago(a.at)}</span></div>`).join('') : '<p class="adm-none">Noch nichts passiert.</p>'}</div>`;
+}
+
+/* ---------- Eine Person bearbeiten ---------- */
+function openPerson(p) {
+  adminPerson = p;
+  $('#modalRoot').innerHTML = `<div class="overlay" data-close><div class="modal" id="admPerson"></div></div>`;
+  $('#modalRoot .overlay')._beforeClose = () => { saveTitle(); adminPerson = null; };
+  drawPerson();
+}
+const DEF_TITLE = { Julia: 'Hallo Chefin, heute steht an', Joris: 'Hallo mein Butschi, heute steht an' };
+const titleOf = p => cfg.title?.[p] || DEF_TITLE[p] || 'Heute steht an';
+function saveTitle() {
+  const i = $('#adm-title'), p = adminPerson; if (!i || !p) return;
+  const v = i.value.trim(), nv = v === (DEF_TITLE[p] || 'Heute steht an') ? '' : v;
+  if (nv === (cfg.title?.[p] || '')) return;
+  changeCfg(c => setIn(c, 'title', p, nv)).then(ok => ok && toast('Gespeichert ✓'));
+}
+function drawPerson() {
+  const p = adminPerson, box = $('#admPerson'); if (!p || !box) return;
+  const typed = $('#adm-title')?.value, foc = document.activeElement?.id === 'adm-title';
+  const used = ALL_PEOPLE.filter(q => q !== p).map(colorOf);
+  box.dataset.p = p;
+  box.innerHTML = `<div class="modal-head"><h3>${p}</h3><button type="button" class="x-btn" data-closebtn aria-label="Schließen">${xSvg}</button></div>
+    <div class="modal-body">
+      <div class="adm-photo">${avatar(p)}<div><label class="btn btn-primary">Bild ändern<input type="file" accept="image/*" id="adm-file" hidden></label>${PHOTOS[p] ? '<button type="button" class="btn btn-link" data-aphotodel>Entfernen</button>' : ''}</div></div>
+      <div class="field"><label>Farbe</label><div class="adm-colors">${SWATCHES.map(c => `<button type="button" style="--sw:${c}" class="${colorOf(p) === c ? 'on' : ''}" data-acolor="${c}" aria-label="Farbe ${c}" ${used.includes(c) ? 'disabled title="schon vergeben"' : ''}></button>`).join('')}</div></div>
+      <div class="field"><label for="adm-title">Überschrift bei „Heute steht an“</label><input id="adm-title" maxlength="60"></div>
+      <div class="field"><label>Zugang</label><p class="adm-none">${esc(pinState(p))}</p>
+        <div class="adm-to"><button type="button" class="btn" data-areset>Code zurücksetzen</button><button type="button" class="btn" data-alock>Auf allen Geräten sperren</button></div></div>
+      ${p === 'Ramon' ? '' : `<div class="adm-set"><span><b>Zugang pausieren</b><small>${p} kommt nicht mehr rein, bis du es wieder ausschaltest</small></span>${sw(isPaused(p), 'data-apause', 'Zugang pausieren')}</div>`}
+    </div>`;
+  const ti = $('#adm-title'); ti.value = typed ?? titleOf(p); if (foc) ti.focus(); ti.onchange = saveTitle;
+  $('#adm-file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) cropPhoto(p, f); };
+}
+
+document.addEventListener('click', async e => {
+  const q = a => e.target.closest?.(`[data-${a}]`); let b;
+  if (me !== 'Ramon' || view !== 'admin' || SOC_ONLY) return;
+  if (!adminOpen()) return void leaveAdmin();
+  adminUntil = Date.now() + 10 * 60000;                        // 10 Minuten ohne Tippen → wieder Code
+  const once = async (btn, fn, msg) => { if (btn.disabled) return; btn.disabled = true; if ($('#adminView').contains(document.activeElement)) document.activeElement.blur(); try { if (await fn() && msg) toast(msg); } finally { btn.disabled = false; adminSig = ''; if (view === 'admin') renderAdmin(); if (adminPerson) drawPerson(); } };
+  const p = adminPerson, tick = (c, k) => setIn(c, k, p, Math.max(Date.now(), (c[k]?.[p] || 0) + 1));
+  if (b = q('atab')) { document.activeElement?.blur(); adminTab = b.dataset.atab; if (adminTab === 'inhalte') { admTrash = null; trashAll = false; } adminSig = ''; renderAdmin(); refreshAdmin(); return; }
+  if (b = q('aperson')) return openPerson(b.dataset.aperson);
+  if (b = q('ato')) { const n = b.dataset.ato; admTo = admTo.includes(n) ? admTo.filter(x => x !== n) : [...admTo, n]; adminSig = ''; document.activeElement?.blur(); renderAdmin(); return; }
+  if (b = q('asend')) { const text = admDraft.trim(), to = ALL_PEOPLE.filter(x => admTo.includes(x)); if (!text || !to.length) return;
+    return once(b, async () => { const ok = await changeCfg(c => { c.notice = { id: uid(), text, to, at: Date.now(), until: Date.now() + 7 * 864e5 }; }); if (ok) { admDraft = ''; admOks = {}; } return ok; }, 'Gesendet 📣'); }
+  if (b = q('aunsend')) return once(b, () => changeCfg(c => { c.notice = null; }), 'Zurückgezogen');
+  if (b = q('aad')) return once(b, () => changeCfg(c => { c.ad = c.ad === false; }), 'Gespeichert ✓');
+  if (b = q('asoc')) return once(b, () => changeCfg(c => setIn(c, 'social', b.dataset.asoc, !c.social?.[b.dataset.asoc])), 'Gespeichert ✓');
+  if (b = q('apin')) return once(b, () => changeCfg(c => { c.pin = b.dataset.apin; }), 'Gespeichert ✓');
+  if (b = q('alink')) { const soc = b.dataset.alink === 'soc', link = location.origin + location.pathname + (soc ? '#s=' + SOC_KEY : '#k=' + STORE_KEY);
+    try { await navigator.clipboard.writeText(link); toast(soc ? 'Mazens Link kopiert 🔗' : 'GIG-Link kopiert 🔗'); } catch { prompt('Link kopieren:', link); } return; }
+  if (b = q('areload')) { if (confirm('Alle Geräte neu laden?')) once(b, () => changeCfg(c => { c.reload = uid(); }), 'Alle Geräte laden gleich neu'); return; }
+  if (b = q('aclean')) { const ids = oldDone().map(t => t.id); if (!ids.length || !confirm(`${ids.length} alte erledigte Aufgaben löschen? Du kannst sie 30 Tage lang aus dem Papierkorb zurückholen.`)) return;
+    mutate(d => { d.tasks = d.tasks.filter(t => !ids.includes(t.id)); }, `hat ${ids.length} alte erledigte Aufgaben aufgeräumt`); toast('Aufgeräumt ✓'); return; }
+  if (q('atrashall')) { trashAll = true; adminSig = ''; renderAdmin(); return; }
+  if (b = q('arestore')) { const t = trashList().find(t => t.sp + t.x.id === b.dataset.arestore); if (t) once(b, () => restoreItem(t), 'Wieder da ✓'); return; }
+  if (b = q('abackup')) return once(b, async () => {
+    try { const [g, s] = await Promise.all([getJson(STORE_URL), getJson(SOC_URL)]);
+      const nm = `GIG-Sicherung-${todayStr()}.json`, f = new File([JSON.stringify({ gespeichert: new Date().toISOString(), gig: g, social: s }, null, 1)], nm, { type: 'application/json' });
+      if (navigator.maxTouchPoints > 1 && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
+      const url = URL.createObjectURL(f);
+      const a = document.createElement('a'); a.href = url; a.download = nm; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); return true;
+    } catch { toast('Hat nicht geklappt – bitte Internet prüfen'); return false; } }, 'Sicherung geladen ✓');
+  if (!p) return;
+  if (b = q('acolor')) return once(b, () => changeCfg(c => setIn(c, 'colors', p, b.dataset.acolor === DEF_COLORS[p] ? '' : b.dataset.acolor)), 'Farbe geändert ✓');
+  if (b = q('aphotodel')) { if (confirm(`Bild von ${p} entfernen?`)) once(b, () => savePhoto(p, null), 'Bild entfernt'); return; }
+  if (b = q('areset')) { if (confirm(p === 'Ramon' ? 'Deinen Code zurücksetzen? Du legst gleich einen neuen fest.' : `Code von ${p} zurücksetzen? ${p} wird überall gesperrt und legt beim nächsten Öffnen einen neuen Code fest.`)) once(b, () => changeCfg(c => { tick(c, 'resetAt'); tick(c, 'lockAt'); }), 'Code zurückgesetzt ✓'); return; }
+  if (b = q('alock')) { if (confirm(`${p} auf allen Geräten sperren? Danach ist wieder Code oder ${faceName} nötig.`)) once(b, () => changeCfg(c => tick(c, 'lockAt')), 'Überall gesperrt ✓'); return; }
+  if (b = q('apause')) return once(b, () => changeCfg(c => setIn(c, 'paused', p, !c.paused?.[p])), 'Gespeichert ✓');
+});
+document.addEventListener('input', () => { if (adminOpen()) adminUntil = Date.now() + 10 * 60000; });
+function leaveAdmin() { closeModal(); adminUntil = 0; if (view === 'admin') { view = 'home'; history.replaceState(null, ''); } render(); }
+
 /* ===================== Events ===================== */
 document.addEventListener('click', e => {
   const el = e.target;
   const login = el.closest('[data-login]');
-  if (login) { const p = login.dataset.login, enter = () => { me = p; save('todo.me', me); view = !SOC_ONLY && socAccess(p) ? 'home' : 'dash'; if (space !== 'gig' && !SOC_ONLY) enterSpace('gig', view); else render(); }; if (LOCKED.includes(p) && !pinValid(p)) askPin(p, enter, () => {}, 'Abbrechen'); else enter(); return; }
+  if (login) { const p = login.dataset.login; if (isPaused(p)) { toast('Dieser Zugang ist gerade pausiert'); return; } const enter = () => { me = p; save('todo.me', me); view = !SOC_ONLY && socAccess(p) ? 'home' : 'dash'; if (space !== 'gig' && !SOC_ONLY) enterSpace('gig', view); else render(); }; if (LOCKED.includes(p) && !pinValid(p)) askPin(p, enter, () => {}, 'Abbrechen'); else enter(); return; }
   if (el.closest('[data-closebtn]') || el.matches('[data-close]')) { closeModal(); return; }
   const rs = el.closest('[data-rsvp]'); if (rs) { setRsvp(rs.dataset.rsvp, rs.dataset.s); return; }
   if (el.closest('[data-invites]')) { openInvites_(); return; }
@@ -2804,6 +3207,7 @@ async function pushOn(btn) {
 
 function goTo(v) {
   if (v === 'home') { if (space !== 'gig') return void enterSpace('gig', 'home'); history.replaceState(null, ''); view = 'home'; closeModal(); render(); scrollTo(0, 0); return; }
+  if (v === 'admin') return void goAdmin();
   if (v === 'soc') return void enterSpace('soc', 'dash');
   if (v === 'gigdash') return void enterSpace('gig', 'dash');
   if (v === view) return;
@@ -2812,10 +3216,12 @@ function goTo(v) {
   view = v; closeModal(); render(); scrollTo(0, 0);
 }
 let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (view === 'cal') renderCal(); }, 150); });
-addEventListener('popstate', () => { view = history.state?.view || (view === 'home' ? 'home' : 'dash'); closeModal(); render(); });
-$('#meBtn').onclick = () => { me = null; save('todo.me', null); save('todo.unlock', null); if (space !== 'gig' && !SOC_ONLY) enterSpace('gig', 'dash'); else render(); };
+addEventListener('popstate', () => { view = history.state?.view || (view === 'home' || view === 'admin' ? 'home' : 'dash'); closeModal(); render(); });
+$('#meBtn').onclick = () => logout();
+function logout() { adminUntil = 0; me = null; save('todo.me', null); save('todo.unlock', null); if (space !== 'gig' && !SOC_ONLY) enterSpace('gig', 'dash'); else render(); };
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  const cb = $('.crop-back'); if (cb) { cb.remove(); return; }
   const sh = $('.sheet-back'); if (sh) { sh._commit(); return; } // erst die Uhrzeit-Auswahl schließen (Wert übernehmen)
   closeModal();
 });
@@ -2823,24 +3229,24 @@ document.addEventListener('keydown', e => {
 /* ===================== Start ===================== */
 if (!STORE_KEY) { $('#locked').classList.remove('hidden'); throw new Error('kein Einladungslink'); }
 normalize(data);
-render();
+paintCfg();
+if (!enforceCfg()) render();
 lockIfNeeded();
 pull();
-// Profilbilder einmal pro Besuch laden
-fetch(STORE_URL + '-fotos?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(txt => {
-  if (!txt.trim()) return;
-  PHOTOS = { ...PHOTOS, ...JSON.parse(txt) }; save('todo.photos', PHOTOS); render(); syncSocPhotos();
-}).catch(() => {});
+// Profilbilder beim Öffnen laden, danach nur, wenn der Admin eins ändert
+loadPhotos(); loadCfg(); sendOk();
 if (space === 'soc') loadMirror();
 // Normal alle 5 s nachsehen; eine Minute nach jeder Änderung (eigene oder fremde) alle 1,5 s
-let lastPoll = 0, lastSocPoll = 0;
+let lastPoll = 0, lastSocPoll = 0, lastCfg = 0;
 setInterval(() => {
   if (document.hidden) return;
+  if (Date.now() - lastCfg >= 4000) { lastCfg = Date.now(); loadCfg(); sendOk(); refreshAdmin(); }
+  showNotice(); reloadIfAsked();
   const busy = Object.keys(dirty.watch).length || Date.now() - lastChange < 60000;
   if (busy || Date.now() - lastPoll >= POLL_MS) { lastPoll = Date.now(); sync(); checkAnsage(); if (space === 'soc') loadMirror(); else if (Date.now() - lastSocPoll > 15000) { lastSocPoll = Date.now(); loadSocMirror(); } }
 }, 1500);
 // sofort aktualisieren, wenn die Seite/App wieder in den Vordergrund kommt (auch als App auf dem iPhone-Homebildschirm)
-const wake = () => { if (document.hidden) return; lockIfNeeded(); failDelay = 2000; sync(); checkAnsage(); checkVersion(); };
+const wake = () => { if (document.hidden) return; lockIfNeeded(); lastCfg = Date.now(); loadCfg(); failDelay = 2000; sync(); checkAnsage(); checkVersion(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) pinSeen(); });
 addEventListener('pagehide', pinSeen);
 setInterval(() => { if (!document.hidden) pinSeen(); }, 30000);
