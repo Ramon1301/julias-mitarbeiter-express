@@ -44,7 +44,7 @@ if (!m) { $('ok').style.display = 'none'; $('bad').style.display = 'block'; }
 else {
   const [, name, tok] = m;
   $('hi').textContent = 'Hallo ' + name + '! 👋';
-  $('sub').href = 'webcal://textdb.dev/api/data/rjj-cal-' + tok;
+  $('sub').href = 'webcal://textdb.dev/api/data/rjj-cal-' + tok + '?_format=json';   // ohne den Zusatz lehnt der Speicher Apples Anfrage ab (406)
   if (!/iPhone|iPad|Macintosh/.test(navigator.userAgent)) $('noapple').hidden = false;
   $('ks').onclick = async () => {
     const b = $('ks'); b.disabled = true; b.textContent = 'Lädt …';
